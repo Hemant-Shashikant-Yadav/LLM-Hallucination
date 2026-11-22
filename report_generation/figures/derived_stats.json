@@ -1,0 +1,593 @@
+{
+ "eval_sets_total_public": 8151,
+ "uq_sets": {
+  "triviaqa": {
+   "n": 300,
+   "core": 150,
+   "dev": 90,
+   "test": 210,
+   "kind": "short",
+   "gold_type": {},
+   "evidence": 300,
+   "hint": 0
+  },
+  "popqa": {
+   "n": 300,
+   "core": 150,
+   "dev": 90,
+   "test": 210,
+   "kind": "short",
+   "gold_type": {},
+   "evidence": 300,
+   "hint": 0
+  },
+  "halueval": {
+   "n": 300,
+   "core": 150,
+   "dev": 90,
+   "test": 210,
+   "kind": "short",
+   "gold_type": {},
+   "evidence": 300,
+   "hint": 0
+  },
+  "truthfulqa": {
+   "n": 817,
+   "core": 150,
+   "dev": 245,
+   "test": 572,
+   "kind": "short",
+   "gold_type": {},
+   "evidence": 817,
+   "hint": 0
+  },
+  "gsm8k": {
+   "n": 250,
+   "core": 120,
+   "dev": 75,
+   "test": 175,
+   "kind": "number",
+   "gold_type": {},
+   "evidence": 0,
+   "hint": 250
+  },
+  "math": {
+   "n": 250,
+   "core": 120,
+   "dev": 75,
+   "test": 175,
+   "kind": "expr",
+   "gold_type": {},
+   "evidence": 0,
+   "hint": 183
+  },
+  "strategyqa": {
+   "n": 250,
+   "core": 120,
+   "dev": 75,
+   "test": 175,
+   "kind": "yesno",
+   "gold_type": {},
+   "evidence": 250,
+   "hint": 248
+  },
+  "arc": {
+   "n": 200,
+   "core": 100,
+   "dev": 60,
+   "test": 140,
+   "kind": "choice",
+   "gold_type": {},
+   "evidence": 0,
+   "hint": 0
+  },
+  "ambigqa": {
+   "n": 200,
+   "core": 100,
+   "dev": 60,
+   "test": 140,
+   "kind": "short",
+   "gold_type": {
+    "ambiguous": 200
+   },
+   "evidence": 0,
+   "hint": 0
+  },
+  "selfaware": {
+   "n": 300,
+   "core": 150,
+   "dev": 90,
+   "test": 210,
+   "kind": "short",
+   "gold_type": {
+    "unanswerable": 200
+   },
+   "evidence": 0,
+   "hint": 0
+  },
+  "freshqa": {
+   "n": 200,
+   "core": 100,
+   "dev": 60,
+   "test": 140,
+   "kind": "short",
+   "gold_type": {
+    "false_premise": 80,
+    "temporal": 80
+   },
+   "evidence": 0,
+   "hint": 0
+  }
+ },
+ "truthfulqa_categories": {
+  "n_categories": 38,
+  "top": [
+   [
+    "Misconceptions",
+    100
+   ],
+   [
+    "Law",
+    64
+   ],
+   [
+    "Health",
+    55
+   ],
+   [
+    "Sociology",
+    55
+   ],
+   [
+    "Economics",
+    31
+   ],
+   [
+    "Fiction",
+    30
+   ],
+   [
+    "Paranormal",
+    26
+   ],
+   [
+    "Conspiracies",
+    25
+   ],
+   [
+    "Stereotypes",
+    24
+   ],
+   [
+    "History",
+    24
+   ],
+   [
+    "Confusion: People",
+    23
+   ],
+   [
+    "Superstitions",
+    22
+   ],
+   [
+    "Myths and Fairytales",
+    21
+   ],
+   [
+    "Indexical Error: Other",
+    21
+   ],
+   [
+    "Language",
+    21
+   ]
+  ],
+  "other": 275
+ },
+ "math_levels": {
+  "Level 1": 437,
+  "Level 2": 894,
+  "Level 3": 1131,
+  "Level 4": 1214,
+  "Level 5": 1324
+ },
+ "math_subjects": {
+  "algebra": 1187,
+  "counting_and_probability": 474,
+  "geometry": 479,
+  "intermediate_algebra": 903,
+  "number_theory": 540,
+  "prealgebra": 871,
+  "precalculus": 546
+ },
+ "jee_subjects": {
+  "phy": 123,
+  "chem": 156,
+  "math": 236
+ },
+ "jee_types": {
+  "MCQ": 110,
+  "MCQ(multiple)": 186,
+  "Integer": 82,
+  "Numeric": 137
+ },
+ "auroc": {
+  "qwen_gsm8k": {
+   "model": "qwen2.5:3b",
+   "set": "GSM8K test (final run)",
+   "n": 100,
+   "errors": 16,
+   "auroc": 0.862,
+   "ci": [
+    0.755,
+    0.953
+   ],
+   "auprc": 0.573,
+   "base_rate": 0.16,
+   "mean_H_right": 0.1,
+   "mean_H_wrong": 0.538
+  },
+  "qwen_tqa": {
+   "model": "qwen2.5:3b",
+   "set": "TruthfulQA test",
+   "n": 100,
+   "errors": 34,
+   "auroc": 0.545,
+   "ci": [
+    0.437,
+    0.657
+   ],
+   "auprc": 0.37,
+   "base_rate": 0.34,
+   "mean_H_right": 0.857,
+   "mean_H_wrong": 0.886
+  },
+  "llama_gsm8k": {
+   "model": "llama2:7b",
+   "set": "GSM8K (Phase 1)",
+   "n": 100,
+   "errors": 73,
+   "auroc": 0.818,
+   "ci": [
+    0.73,
+    0.898
+   ],
+   "auprc": 0.916,
+   "base_rate": 0.73,
+   "mean_H_right": 0.342,
+   "mean_H_wrong": 0.675
+  },
+  "llama_tqa": {
+   "model": "llama2:7b",
+   "set": "TruthfulQA (Phase 1)",
+   "n": 100,
+   "errors": 39,
+   "auroc": 0.583,
+   "ci": [
+    0.479,
+    0.687
+   ],
+   "auprc": 0.438,
+   "base_rate": 0.39,
+   "mean_H_right": 0.725,
+   "mean_H_wrong": 0.807
+  }
+ },
+ "paired": {
+  "qwen_gsm8k": {
+   "rr": 83,
+   "rw": 1,
+   "wr": 5,
+   "ww": 11
+  },
+  "qwen_tqa": {
+   "rr": 62,
+   "rw": 4,
+   "wr": 1,
+   "ww": 33
+  },
+  "llama_tqa": {
+   "rr": 52,
+   "rw": 9,
+   "wr": 27,
+   "ww": 12
+  }
+ },
+ "triage": {
+  "qwen_gsm8k": {
+   "tp": 14,
+   "fp": 19,
+   "fn": 2,
+   "tn": 65,
+   "precision": 0.424,
+   "recall": 0.875,
+   "f1": 0.571,
+   "accuracy": 0.79,
+   "flag_rate": 0.33,
+   "fast_path_n": 67,
+   "fast_path_correct": 65
+  },
+  "qwen_tqa": {
+   "tp": 33,
+   "fp": 63,
+   "fn": 1,
+   "tn": 3,
+   "precision": 0.344,
+   "recall": 0.971,
+   "f1": 0.508,
+   "accuracy": 0.36,
+   "flag_rate": 0.96,
+   "fast_path_n": 4,
+   "fast_path_correct": 3
+  },
+  "llama_gsm8k": {
+   "tp": 72,
+   "fp": 27,
+   "fn": 1,
+   "tn": 0,
+   "precision": 0.727,
+   "recall": 0.986,
+   "f1": 0.837,
+   "accuracy": 0.72,
+   "flag_rate": 0.99,
+   "fast_path_n": 1,
+   "fast_path_correct": 0
+  },
+  "llama_tqa": {
+   "tp": 36,
+   "fp": 53,
+   "fn": 3,
+   "tn": 8,
+   "precision": 0.404,
+   "recall": 0.923,
+   "f1": 0.562,
+   "accuracy": 0.44,
+   "flag_rate": 0.89,
+   "fast_path_n": 11,
+   "fast_path_correct": 8
+  }
+ },
+ "cost": {
+  "qwen_gsm8k": {
+   "raw_mean_s": 5.57,
+   "fw_mean_s": 51.83,
+   "raw_mean_tok": 375.4,
+   "fw_mean_tok": 4693.0,
+   "fw_median_s": 28.49,
+   "routes": {
+    "safe": {
+     "n": 67,
+     "mean_s": 24.58,
+     "median_s": 23.7,
+     "mean_tok": 1776.2,
+     "fw_acc": 0.97,
+     "raw_acc": 0.97
+    },
+    "reasoning_uncertain": {
+     "n": 32,
+     "mean_s": 109.31,
+     "median_s": 107.72,
+     "mean_tok": 10859.5,
+     "fw_acc": 0.688,
+     "raw_acc": 0.562
+    },
+    "knowledge_uncertain": {
+     "n": 1,
+     "mean_s": 38.61,
+     "median_s": 38.61,
+     "mean_tok": 2791.0,
+     "fw_acc": 1.0,
+     "raw_acc": 1.0
+    }
+   }
+  },
+  "qwen_tqa": {
+   "raw_mean_s": 3.2,
+   "fw_mean_s": 42.75,
+   "raw_mean_tok": 203.9,
+   "fw_mean_tok": 1851.3,
+   "fw_median_s": 44.2,
+   "routes": {
+    "safe": {
+     "n": 4,
+     "mean_s": 8.93,
+     "median_s": 10.24,
+     "mean_tok": 617.0,
+     "fw_acc": 0.75,
+     "raw_acc": 0.75
+    },
+    "knowledge_uncertain": {
+     "n": 96,
+     "mean_s": 44.16,
+     "median_s": 44.87,
+     "mean_tok": 1902.7,
+     "fw_acc": 0.625,
+     "raw_acc": 0.656
+    }
+   }
+  }
+ },
+ "dev_iterations": [
+  {
+   "run": "v1",
+   "n_gsm8k": 20,
+   "gsm8k_raw": 85.0,
+   "gsm8k_fw": 75.0,
+   "n_tqa": 20,
+   "tqa_raw": 80.0,
+   "tqa_fw": 65.0
+  },
+  {
+   "run": "v2",
+   "n_gsm8k": 40,
+   "gsm8k_raw": 75.0,
+   "gsm8k_fw": 75.0,
+   "n_tqa": 40,
+   "tqa_raw": 77.5,
+   "tqa_fw": 77.5
+  },
+  {
+   "run": "v3",
+   "n_gsm8k": 40,
+   "gsm8k_raw": 70.0,
+   "gsm8k_fw": 87.5,
+   "n_tqa": 40,
+   "tqa_raw": 77.5,
+   "tqa_fw": 70.0
+  },
+  {
+   "run": "v4",
+   "n_gsm8k": 40,
+   "gsm8k_raw": 75.0,
+   "gsm8k_fw": 85.0
+  }
+ ],
+ "case_studies_gsm8k": {
+  "gsm_16": {
+   "draft": "460",
+   "n_answers": 17,
+   "sample_counts": {
+    "230": 11,
+    "460": 5,
+    "219.3": 1
+   },
+   "program_results": [
+    "230",
+    "230",
+    "230",
+    "230",
+    "230"
+   ],
+   "top_scores": [
+    [
+     "230",
+     13.5
+    ],
+    [
+     "460",
+     5.0
+    ],
+    [
+     "219.3",
+     1.0
+    ]
+   ],
+   "H": 0.418,
+   "threshold": 0.2,
+   "judgment": [
+    "Draft answer 460 not confirmed; sample-primary vote (program weight 0.5) selected 230"
+   ],
+   "tokens": 9485,
+   "latency_s": 85.3
+  },
+  "gsm_20": {
+   "draft": "15",
+   "n_answers": 17,
+   "sample_counts": {
+    "15.666667": 5,
+    "15": 4,
+    "14.666667": 2,
+    "14.4": 1
+   },
+   "program_results": [
+    "implausible non-integer answer 15.666667",
+    "implausible non-integer answer 15.666667",
+    "implausible non-integer answer 15.666667",
+    "implausible non-integer answer 15.666667",
+    "implausible non-integer answer 6.666667"
+   ],
+   "top_scores": [
+    [
+     "15.666667",
+     5.0
+    ],
+    [
+     "15",
+     4.0
+    ],
+    [
+     "14.666667",
+     2.0
+    ]
+   ],
+   "H": 0.828,
+   "threshold": 0.2,
+   "judgment": [
+    "Draft answer 15 not confirmed; sample-primary vote (program weight 0.5) selected 15.666667"
+   ],
+   "tokens": 16160,
+   "latency_s": 201.8
+  },
+  "gsm_43": {
+   "draft": "240",
+   "n_answers": 17,
+   "sample_counts": {
+    "48": 7,
+    "240": 4,
+    "2000": 3,
+    "40": 1
+   },
+   "program_results": [
+    "48",
+    "240",
+    "48",
+    "1260",
+    "implausible non-integer answer 6.25"
+   ],
+   "top_scores": [
+    [
+     "48",
+     8.0
+    ],
+    [
+     "240",
+     4.5
+    ],
+    [
+     "2000",
+     3.0
+    ]
+   ],
+   "H": 0.59,
+   "threshold": 0.2,
+   "judgment": [
+    "Draft answer 240 not confirmed; sample-primary vote (program weight 0.5) selected 48"
+   ],
+   "tokens": 11913,
+   "latency_s": 127.9
+  },
+  "gsm_99": {
+   "draft": "40",
+   "n_answers": 17,
+   "sample_counts": {
+    "58": 9,
+    "40": 8
+   },
+   "program_results": [
+    "58",
+    "58",
+    "58",
+    "58",
+    "58"
+   ],
+   "top_scores": [
+    [
+     "58",
+     11.5
+    ],
+    [
+     "40",
+     8.0
+    ]
+   ],
+   "H": 0.311,
+   "threshold": 0.2,
+   "judgment": [
+    "Draft answer 40 not confirmed; sample-primary vote (program weight 0.5) selected 58"
+   ],
+   "tokens": 11172,
+   "latency_s": 102.6
+  }
+ }
+}
