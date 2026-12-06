@@ -2,7 +2,7 @@
 
 File: `report_generation\output\MTech_Dissertation_Report.docx`
 
-**20 of 20 checks passed.** Body words ≈ 23,809; [TODO] placeholders: 18.
+**20 of 20 checks passed.** Body words ≈ 25,857; [TODO] placeholders: 18.
 
 | Check | Result | Detail |
 |---|---|---|
@@ -15,16 +15,16 @@ File: `report_generation\output\MTech_Dissertation_Report.docx`
 | No missing or empty image embeds | PASS | 43 embeds; missing []; empty [] |
 | All Markdown figures and equations embedded | PASS | inline pictures 40; figures 19/19; equations 21/21 |
 | TOC, List of Figures and List of Tables fields present | PASS | TOC \h \z \t "Report Heading 1,1,Report Heading 2,2,Report Heading 3,3" / TOC \h \z \c "Figure" / TOC \h \z \c "Table" |
-| SEQ fields on every caption | PASS | Figure 19/19, Table 39/39 |
-| Figure/table numbers consecutive per chapter | PASS | 19 figures, 39 tables |
+| SEQ fields on every caption | PASS | Figure 19/19, Table 42/42 |
+| Figure/table numbers consecutive per chapter | PASS | 19 figures, 42 tables |
 | Every figure and table referenced in the text | PASS | [] |
 | No unresolved references or leftover Markdown | PASS | [] |
 | [TODO] placeholders counted (missing items from the repository) | PASS | 18 placeholders |
-| Citations [1]..[n] all resolve to the reference list | PASS | 55 references; highest citation [55] |
+| Citations [1]..[n] all resolve to the reference list | PASS | 56 references; highest citation [56] |
 | No bibliography entry uncited / no citation without entry | PASS | uncited []; missing [] |
 | Fonts and sizes (TNR 12/16/14/12, Consolas 9.5) | PASS | {'Report Body': 12.0, 'Report Heading 1': 16.0, 'Report Heading 2': 14.0, 'Report Heading 3': 12.0, 'Report Code': 9.5} |
 | Front-page metadata present | PASS | {'title': True, 'report_type': True, 'student': True, 'urn': True, 'guide': True, 'hod': True, 'director': True, 'pg_project_coordinator': True, 'pg_coordinator': True, 'institution': True, 'affiliation': True, 'academic_year': True} |
-| Word updated fields and paginated | PASS | ok; pages=89; pdf=MTech_Dissertation_Report.pdf |
+| Word updated fields and paginated | PASS | ok; pages=93; pdf=MTech_Dissertation_Report.pdf |
 | Abstract length 250–350 words | PASS | 329 words |
 
 ## [TODO] placeholders

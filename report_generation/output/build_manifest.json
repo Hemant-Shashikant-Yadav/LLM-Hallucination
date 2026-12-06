@@ -64,7 +64,8 @@
   "holm1979simple",
   "qwen2024qwen25",
   "touvron2023llama",
-  "dubey2024llama3"
+  "dubey2024llama3",
+  "landis1977measurement"
  ],
  "labels": {
   "tbl:lit": "1.1",
@@ -143,6 +144,9 @@
   "tbl:helped": "4.9",
   "tbl:cases": "4.10",
   "tbl:obj12todo": "4.11",
+  "tbl:expmethods": "4.12",
+  "tbl:expsets": "4.13",
+  "tbl:expderived": "4.14",
   "tbl:publication": "6.1",
   "tbl:internship": "6.2",
   "tbl:routing2": "A.1"
@@ -258,6 +262,9 @@
   "tbl:helped",
   "tbl:cases",
   "tbl:obj12todo",
+  "tbl:expmethods",
+  "tbl:expsets",
+  "tbl:expderived",
   "tbl:publication",
   "tbl:internship",
   "tbl:routing2"
@@ -317,7 +324,10 @@
   "Figure 4.10: Design Iterations on the Development Items",
   "Table 4.9: Changes That Helped and Changes That Did Not",
   "Table 4.10: Case Studies of Detected and Mitigated Hallucinations",
-  "Table 4.11: Pending Results of the Objective 1–2 Study",
+  "Table 4.11: Pending Results of the Objective 1–2 Study, with Expected Values (Estimates, Not Measured)",
+  "Table 4.12: Expected AUROC of the 17 Methods, Mean over the 11 Datasets (Estimates, Not Measured)",
+  "Table 4.13: Expected Accuracy / Semantic-Entropy AUROC per Dataset and Model (Estimates, Not Measured; † = Measured)",
+  "Table 4.14: Derived Expected Values per Model (Estimates, Not Measured)",
   "Table 6.1: Research Paper Publication Details",
   "Table 6.2: Internship Details",
   "Table A.1: Routing Breakdown of the Stored Runs"
@@ -368,7 +378,7 @@
  ],
  "uncited_bib_entries": [],
  "citations_without_entry": [],
- "references_count": 55,
+ "references_count": 56,
  "unreferenced_labels": [],
  "unreferenced_equations": [
   "eq:pc",
@@ -392,5 +402,5 @@
   "eq:prr"
  ],
  "output": "report_generation\\output\\MTech_Dissertation_Report.docx",
- "word_update": "ok; pages=89; pdf=MTech_Dissertation_Report.pdf"
+ "word_update": "ok; pages=93; pdf=MTech_Dissertation_Report.pdf"
 }
