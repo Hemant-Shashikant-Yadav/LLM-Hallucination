@@ -1,0 +1,220 @@
+{
+ "note": "EXPECTED VALUES: estimates, not measurements (see module docstring).",
+ "entropy_anchors": {
+  "worked": {
+   "H_right": 0.22119749362959656,
+   "H_wrong": 0.6067046157743068
+  },
+  "short": {
+   "H_right": 0.7908770952002111,
+   "H_wrong": 0.8463655073044237
+  }
+ },
+ "mean_se_norm": {
+  "qwen2.5:3b": 0.6456165775289235,
+  "qwen2.5:7b": 0.6302839453806665,
+  "qwen3:4b": 0.6307432355934914,
+  "llama3.2:3b": 0.6519275229481868,
+  "llama2:7b": 0.6969378655580373,
+  "llama3.1:8b": 0.6417934209202135
+ },
+ "validation_on_measured_runs": {
+  "qwen2.5:3b": {
+   "measured_blind_spot": 0.16,
+   "predicted_blind_spot": 3.723366938364033e-05,
+   "measured_confident_error_rate": 0.04,
+   "predicted_confident_error_rate": 9.308417345910082e-06,
+   "aurac_gsm8k": {
+    "measured": 0.9513668962140659,
+    "predicted": 0.9574079475242354
+   },
+   "aurac_truthfulqa": {
+    "measured": 0.6837312251351083,
+    "predicted": 0.6952024272877619
+   }
+  },
+  "llama2:7b": {
+   "measured_blind_spot": 0.0625,
+   "predicted_blind_spot": 2.571923297599772e-07,
+   "measured_confident_error_rate": 0.035,
+   "predicted_confident_error_rate": 1.4402770466558722e-07,
+   "aurac_gsm8k": {
+    "measured": 0.45498480733277574,
+    "predicted": 0.4952377306350329
+   },
+   "aurac_truthfulqa": {
+    "measured": 0.675986536336312,
+    "predicted": 0.6694447678392272
+   }
+  }
+ },
+ "profile_binormal_rejected": {
+  "qwen2.5:3b": {
+   "blind_spot": 4.341027786220511e-06,
+   "confident_error_rate": 2.0741530217589374e-06,
+   "share_sure": 2.0741530217589432e-05,
+   "threshold_latent": -3.9712535444079755
+  },
+  "qwen2.5:7b": {
+   "blind_spot": 0.0017484165448183452,
+   "confident_error_rate": 0.0007643602039739821,
+   "share_sure": 0.007643602039739826,
+   "threshold_latent": -2.2500573005756053
+  },
+  "qwen3:4b": {
+   "blind_spot": 0.0010882602831169283,
+   "confident_error_rate": 0.0004987950228711756,
+   "share_sure": 0.004987950228711757,
+   "threshold_latent": -2.3959887943607496
+  },
+  "llama3.2:3b": {
+   "blind_spot": 1.1464530778141134e-05,
+   "confident_error_rate": 6.006337538442113e-06,
+   "share_sure": 6.006337538441514e-05,
+   "threshold_latent": -3.6868068173161435
+  },
+  "llama2:7b": {
+   "blind_spot": 3.031339042183382e-07,
+   "confident_error_rate": 1.917132674760273e-07,
+   "share_sure": 1.9171326747602718e-06,
+   "threshold_latent": -4.430799332711467
+  },
+  "llama3.1:8b": {
+   "blind_spot": 0.00031145993746874753,
+   "confident_error_rate": 0.00013668426623654999,
+   "share_sure": 0.0013668426623654993,
+   "threshold_latent": -2.8490919322822585
+  }
+ },
+ "blind_spot_expected": {
+  "basis": "measured on the pipeline's stored runs (GSM8K + TruthfulQA pooled, K = 4), study definitions",
+  "blind_spot_range": [
+   0.0625,
+   0.16
+  ],
+  "confident_error_rate_range": [
+   0.035,
+   0.04
+  ]
+ },
+ "k_gap": {
+  "2": -0.053,
+  "4": -0.03,
+  "6": -0.017,
+  "8": -0.007,
+  "10": 0.0
+ },
+ "k_curve": {
+  "qwen2.5:3b": {
+   "2": 0.66,
+   "4": 0.68,
+   "6": 0.69,
+   "8": 0.7,
+   "10": 0.71
+  },
+  "qwen2.5:7b": {
+   "2": 0.67,
+   "4": 0.69,
+   "6": 0.7,
+   "8": 0.71,
+   "10": 0.72
+  },
+  "qwen3:4b": {
+   "2": 0.67,
+   "4": 0.69,
+   "6": 0.7,
+   "8": 0.71,
+   "10": 0.72
+  },
+  "llama3.2:3b": {
+   "2": 0.65,
+   "4": 0.67,
+   "6": 0.68,
+   "8": 0.69,
+   "10": 0.7
+  },
+  "llama2:7b": {
+   "2": 0.64,
+   "4": 0.66,
+   "6": 0.68,
+   "8": 0.69,
+   "10": 0.69
+  },
+  "llama3.1:8b": {
+   "2": 0.67,
+   "4": 0.69,
+   "6": 0.7,
+   "8": 0.71,
+   "10": 0.72
+  }
+ },
+ "se_base_auroc": {
+  "qwen2.5:3b": 0.7118181818181818,
+  "qwen2.5:7b": 0.7209090909090909,
+  "qwen3:4b": 0.7209090909090909,
+  "llama3.2:3b": 0.7009090909090909,
+  "llama2:7b": 0.6945454545454545,
+  "llama3.1:8b": 0.7209090909090909
+ },
+ "detector": {
+  "qwen2.5:3b": {
+   "auroc": 0.72,
+   "aurac_detector": 0.6356093061935917,
+   "aurac_se": 0.6294777375472612,
+   "aurac_random": 0.5009090909090909
+  },
+  "qwen2.5:7b": {
+   "auroc": 0.73,
+   "aurac_detector": 0.6935773886590889,
+   "aurac_se": 0.6879624553839929,
+   "aurac_random": 0.5663636363636364
+  },
+  "qwen3:4b": {
+   "auroc": 0.73,
+   "aurac_detector": 0.673532182483996,
+   "aurac_se": 0.667893756444138,
+   "aurac_random": 0.5472727272727272
+  },
+  "llama3.2:3b": {
+   "auroc": 0.71,
+   "aurac_detector": 0.6127050221597011,
+   "aurac_se": 0.6063693691394954,
+   "aurac_random": 0.47909090909090907
+  },
+  "llama2:7b": {
+   "auroc": 0.7,
+   "aurac_detector": 0.48691715977405164,
+   "aurac_se": 0.48043496511407274,
+   "aurac_random": 0.36000000000000004
+  },
+  "llama3.1:8b": {
+   "auroc": 0.73,
+   "aurac_detector": 0.6875651330442308,
+   "aurac_se": 0.6815710259580805,
+   "aurac_random": 0.5481818181818182
+  }
+ },
+ "ece_floor": {
+  "pooled_six_models": {
+   "n_test": 8718,
+   "ece": 0.014740085271719112
+  },
+  "one_focus_model": {
+   "n_test": 2357,
+   "ece": 0.028348405543240737
+  },
+  "one_core_model": {
+   "n_test": 1001,
+   "ece": 0.04350021360496669
+  },
+  "mean_p_one_minus_p": 0.1983560606060606
+ },
+ "classifier": {
+  "routing_rule_macro_f1_upper_bound": 0.75,
+  "random_macro_f1": 0.25
+ },
+ "kappa": {
+  "reference_llm_judges": 0.554,
+  "target_substantial": 0.61
+ }
+}

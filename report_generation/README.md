@@ -8,6 +8,7 @@ Every number in the report comes from a file in this repository; missing items a
 
 ```bash
 python report_generation/scripts/generate_figures.py   # 19 figures (300 DPI) + figures/derived_stats.json
+python report_generation/scripts/expected_values.py    # expected (not measured) Objective 1-2 values -> figures/expected_values.json
 python report_generation/scripts/build_docx.py         # .docx; Word updates TOC/LOF/LOT; then verification
 python report_generation/scripts/build_docx.py --no-word   # without Microsoft Word (fields update on open)
 python report_generation/scripts/verify_docx.py        # verification only
@@ -26,6 +27,7 @@ beside the `.docx` for checking.
 | `templates/first_pages.docx(.docx)` | College front pages (title, certificate, approval sheet, declaration, acknowledgement) |
 | `chapters/00_…06_*.md` | The report text, one file per part |
 | `scripts/generate_figures.py` | Diagrams drawn from the architecture; charts computed from `evaluation/results/` and `data/` |
+| `scripts/expected_values.py` | Expected (not measured) values for the pending Objective 1–2 results (Tables 4.11–4.14), with the model's validation against the stored runs |
 | `scripts/build_docx.py` | Markdown → Word, with the template's front pages first |
 | `scripts/update_fields.ps1` | Word automation: update fields, paginate, export PDF |
 | `scripts/verify_docx.py` | Checks page setup, breaks, embeds, fields, captions, references, `[TODO]` count |

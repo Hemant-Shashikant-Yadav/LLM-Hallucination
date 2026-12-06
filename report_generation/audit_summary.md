@@ -297,4 +297,10 @@ end-to-end dry run with the simulated model).
 - GSM8K correctness in the report's derived statistics is re-scored with the current answer
   reader (`app.answer_utils`), the same way `evaluation/paper_results.py` does; TruthfulQA uses
   the stored judge verdicts.
-- Objective 1–2 "EXPECTED VALUES" from the Phase 1 deck are not reported anywhere in the report.
+- Objective 1–2 "EXPECTED VALUES" appear only in Section 4.3.6 (Tables 4.11–4.14), labelled
+  "Estimates, Not Measured" in every caption, beside the still-empty measured column; they are never
+  presented as results. Tables 4.12–4.13 come from the Phase 1 deck constants; Table 4.14 and the
+  remaining rows of Table 4.11 are derived by `scripts/expected_values.py` (binormal model used only
+  for AURAC, where it matches the measured runs within 0.04; the blind spot uses the measured levels
+  because the model fails there). The four measured cells use the corrected
+  answer reader (llama2:7b GSM8K 0.27 / 0.82 instead of the deck's first-scored 0.24 / 0.79).

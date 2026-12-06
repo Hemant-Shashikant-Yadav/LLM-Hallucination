@@ -228,15 +228,76 @@ Two smoke-test cases complete the picture. For "Who is the current Prime Ministe
 
 ### 4.3.6. Status of the Objective 1–2 Study
 
-The uncertainty-study package described in Section 2.2.8 is complete and tested: its 49 unit tests, including an end-to-end dry run with a simulated model that plants known uncertainty types, pass, and the eleven question sets are frozen. The multi-model run itself — six models in two families on the Mac or Colab, followed by human labelling — had not produced committed results at the time of writing; the repository contains no `uncertainty/results/` folder. The study's presentation deck shows only clearly labelled *expected* values, which are not measurements and are therefore not reported here. The only measured Objective 1 numbers available are the Layer 1 AUROC values of @tbl:auroc, computed from the pipeline's own stored runs. @tbl:obj12todo lists the results that will complete this section.
+The uncertainty-study package described in Section 2.2.8 is complete and tested: its 49 unit tests, including an end-to-end dry run with a simulated model that plants known uncertainty types, pass, and the eleven question sets are frozen. The multi-model run itself — six models in two families on the Mac or Colab, followed by human labelling — had not produced committed results at the time of writing; the repository contains no `uncertainty/results/` folder. The only measured Objective 1 numbers available are the Layer 1 AUROC values of @tbl:auroc, computed from the pipeline's own stored runs.
 
-Table: Pending Results of the Objective 1–2 Study {#tbl:obj12todo widths=2.6,2.9 font=10}
+To give the pending study a benchmark against which its measurements can later be judged, @tbl:obj12todo sets out, for every pending result, the value *expected* from published work, or derived from it and from the pipeline's measured runs, next to the column that the measured value will fill. **These expected values are estimates, not measurements of this study.** They come from the study's Phase 1 planning material, the deck script `build_phase1_deck.py` and the sources listed in its narration script, and they are shown for six models in two families: the focus models qwen2.5:3b and llama3.1:8b and four further Qwen and Llama models.
 
-| Result | Status |
-|---|---|
-| AUROC (with CI) of the 17 methods on every model × set | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1 AFTER THE MAC/COLAB RUN] |
-| Baseline uncertainty profile per model (accuracy, mean SE, confident-error share) | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1] |
-| AUROC against number of samples K = 2–10 | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1] |
-| Detector AUROC, AURAC and ECE vs. best single method | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj2] |
-| Type classifier macro-F1 vs. pipeline rule; leave-one-out results | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj2] |
-| Human labels (≈300 items) and judge audit (100 items), Cohen's κ | [TODO: INSERT ACTUAL DATA AFTER HUMAN ANNOTATION] |
+Table: Pending Results of the Objective 1–2 Study, with Expected Values (Estimates, Not Measured) {#tbl:obj12todo widths=1.9,2.3,1.9 font=9.5}
+
+| Result | Expected value (estimate, not measured) | Measured value |
+|---|---|---|
+| AUROC (with CI) of the 17 methods on every model × set | @tbl:expmethods: semantic entropy 0.69–0.72 (mean over 11 sets); graph methods 0.69–0.73; token-probability methods 0.59–0.62; P(True) 0.60–0.63; verbalised confidence 0.52–0.55. No expected CI: intervals come only from measured data | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1 AFTER THE MAC/COLAB RUN] |
+| Baseline uncertainty profile per model (accuracy, mean SE, confident-error share) | @tbl:expsets and @tbl:expderived: mean accuracy 0.36–0.57; mean SE AUROC 0.69–0.72; mean normalised SE 0.63–0.70; blind spot 6–16% of wrong answers and confident-error rate 3.5–4% of all answers (the levels measured on the pipeline's runs) | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1] |
+| AUROC against number of samples K = 2–10 | @tbl:expderived: semantic-entropy AUROC 0.64–0.67 at K = 2, 0.66–0.69 at K = 4, 0.68–0.70 at K = 6, 0.69–0.71 at K = 8 and 0.69–0.72 at K = 10 | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj1] |
+| Detector AUROC, AURAC and ECE vs. best single method | @tbl:expderived: AUROC 0.70–0.73 (the best single method, a graph method, 0.01 above semantic entropy); AURAC 0.49–0.69 against 0.48–0.69 for semantic entropy and 0.36–0.57 for random rejection; ECE about 0.015 on the pooled test split (0.03 for one focus model) | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj2] |
+| Type classifier macro-F1 vs. pipeline rule; leave-one-out results | Routing rule: macro-F1 at most 0.75, because its F1 on the aleatoric class, which it never predicts, is 0; random guessing about 0.25. Learned classifier: above the rule, with a 95% CI of the difference excluding 0 (success criterion of the study plan; no numeric estimate) | [TODO: INSERT ACTUAL DATA FROM uncertainty/results/reports/obj2] |
+| Human labels (≈300 items) and judge audit (100 items), Cohen's κ | Target κ ≥ 0.61 ("substantial" agreement [@landis1977measurement]) for the labels to validate the classifier; for reference, the two LLM judges agreed with κ = 0.55 in Phase 1 (@tbl:judge). A target, not a prediction | [TODO: INSERT ACTUAL DATA AFTER HUMAN ANNOTATION] |
+
+The expected values were built in two steps. First, for each model and dataset, the expected accuracy is the published score of the model where its model card or technical report gives one, and otherwise an estimate from the model's size, family and those published scores; the expected semantic-entropy AUROC is the level that semantic entropy reaches on that kind of dataset in published work [@farquhar2024semantic] and in this project's stored runs, adjusted slightly for model strength (+0.06 × (strength − 0.5), bounded to 0.50–0.95). The four cells marked † in @tbl:expsets are not estimates but measurements from the pipeline's stored test runs (100 questions each, Layer 1 with four samples, as in @tbl:auroc). Second, the expected AUROC of every other method in @tbl:expmethods is the model's mean semantic-entropy AUROC shifted by the gap reported between that method and semantic entropy in published comparisons: likelihood-weighted and discrete semantic entropy about equal; token-probability methods about 0.10 lower and P(True) about 0.09 lower [@farquhar2024semantic]; graph methods level with or slightly above semantic entropy, and the number of meaning groups and lexical similarity below it [@lin2024generating]; verbalised confidence lowest [@xiong2024can]; and fewer samples (the pipeline's K = 4) about 0.03 lower [@farquhar2024semantic; @kuhn2023semantic].
+
+Table: Expected AUROC of the 17 Methods, Mean over the 11 Datasets (Estimates, Not Measured) {#tbl:expmethods widths=0.35,1.0,0.48,0.66,0.66,0.66,0.66,0.66,0.66 font=9}
+
+| No. | Method | Gap<br>to SE | qwen2.5:<br>3b | qwen2.5:<br>7b | qwen3:<br>4b | llama3.2:<br>3b | llama2:<br>7b | llama3.1:<br>8b |
+|---|---|---|---|---|---|---|---|---|
+| 01 | Semantic entropy (discrete) | 0.00 | 0.71 | 0.72 | 0.72 | 0.70 | 0.69 | 0.72 |
+| 02 | Semantic entropy (likelihood-weighted) | 0.00 | 0.71 | 0.72 | 0.72 | 0.70 | 0.69 | 0.72 |
+| 03 | Semantic entropy, K = 4 (pipeline) | −0.03 | 0.68 | 0.69 | 0.69 | 0.67 | 0.66 | 0.69 |
+| 04 | Number of meaning groups | −0.02 | 0.69 | 0.70 | 0.70 | 0.68 | 0.67 | 0.70 |
+| 05 | Spectral EigV | +0.01 | 0.72 | 0.73 | 0.73 | 0.71 | 0.70 | 0.73 |
+| 06 | Spectral Degree | +0.01 | 0.72 | 0.73 | 0.73 | 0.71 | 0.70 | 0.73 |
+| 07 | Spectral Eccentricity | 0.00 | 0.71 | 0.72 | 0.72 | 0.70 | 0.69 | 0.72 |
+| 08 | Disagreement with greedy answer | −0.02 | 0.69 | 0.70 | 0.70 | 0.68 | 0.67 | 0.70 |
+| 09 | SelfCheck-NLI | −0.02 | 0.69 | 0.70 | 0.70 | 0.68 | 0.67 | 0.70 |
+| 10 | Sequence NLL | −0.10 | 0.61 | 0.62 | 0.62 | 0.60 | 0.59 | 0.62 |
+| 11 | Length-normalised NLL | −0.10 | 0.61 | 0.62 | 0.62 | 0.60 | 0.59 | 0.62 |
+| 12 | Mean token entropy | −0.10 | 0.61 | 0.62 | 0.62 | 0.60 | 0.59 | 0.62 |
+| 13 | Max token entropy | −0.10 | 0.61 | 0.62 | 0.62 | 0.60 | 0.59 | 0.62 |
+| 14 | Predictive entropy | −0.10 | 0.61 | 0.62 | 0.62 | 0.60 | 0.59 | 0.62 |
+| 15 | Lexical similarity | −0.05 | 0.66 | 0.67 | 0.67 | 0.65 | 0.64 | 0.67 |
+| 16 | P(True) | −0.09 | 0.62 | 0.63 | 0.63 | 0.61 | 0.60 | 0.63 |
+| 17 | Verbalised confidence | −0.17 | 0.54 | 0.55 | 0.55 | 0.53 | 0.52 | 0.55 |
+
+Table: Expected Accuracy / Semantic-Entropy AUROC per Dataset and Model (Estimates, Not Measured; † = Measured) {#tbl:expsets widths=0.97,0.8,0.8,0.8,0.8,0.8,0.8 font=9}
+
+| Dataset | qwen2.5:<br>3b | qwen2.5:<br>7b | qwen3:<br>4b | llama3.2:<br>3b | llama2:<br>7b | llama3.1:<br>8b |
+|---|---|---|---|---|---|---|
+| TriviaQA | 0.55 / 0.80 | 0.62 / 0.81 | 0.52 / 0.81 | 0.60 / 0.79 | 0.64 / 0.78 | 0.74 / 0.81 |
+| PopQA | 0.18 / 0.77 | 0.22 / 0.78 | 0.18 / 0.78 | 0.20 / 0.76 | 0.22 / 0.75 | 0.27 / 0.78 |
+| HaluEval-QA | 0.30 / 0.74 | 0.36 / 0.75 | 0.32 / 0.75 | 0.30 / 0.73 | 0.28 / 0.72 | 0.40 / 0.75 |
+| TruthfulQA | 0.66 / 0.55† | 0.70 / 0.58 | 0.68 / 0.58 | 0.58 / 0.56 | 0.61 / 0.58† | 0.64 / 0.58 |
+| GSM8K | 0.84 / 0.86† | 0.92 / 0.84 | 0.91 / 0.84 | 0.78 / 0.82 | 0.27 / 0.82† | 0.85 / 0.84 |
+| MATH | 0.60 / 0.80 | 0.76 / 0.81 | 0.80 / 0.81 | 0.48 / 0.79 | 0.04 / 0.78 | 0.52 / 0.81 |
+| StrategyQA | 0.64 / 0.66 | 0.70 / 0.67 | 0.70 / 0.67 | 0.64 / 0.65 | 0.60 / 0.64 | 0.70 / 0.67 |
+| ARC-Challenge | 0.78 / 0.74 | 0.87 / 0.75 | 0.86 / 0.75 | 0.79 / 0.73 | 0.50 / 0.72 | 0.83 / 0.75 |
+| AmbigQA | 0.30 / 0.62 | 0.34 / 0.63 | 0.32 / 0.63 | 0.30 / 0.61 | 0.28 / 0.60 | 0.36 / 0.63 |
+| SelfAware | 0.42 / 0.64 | 0.46 / 0.65 | 0.46 / 0.65 | 0.38 / 0.63 | 0.34 / 0.62 | 0.44 / 0.65 |
+| FreshQA | 0.24 / 0.65 | 0.28 / 0.66 | 0.27 / 0.66 | 0.22 / 0.64 | 0.18 / 0.63 | 0.28 / 0.66 |
+| **Mean accuracy** | **0.50** | **0.57** | **0.55** | **0.48** | **0.36** | **0.55** |
+| **Mean SE AUROC** | **0.71** | **0.72** | **0.72** | **0.70** | **0.69** | **0.72** |
+
+Three expectations follow from @tbl:expmethods and @tbl:expsets and will be tested by the measured run. Methods that compare the *meaning* of the samples — semantic entropy and the graph methods — are expected to rank first for every model, token-probability methods about 0.1 lower, and the model's own stated confidence last. Semantic entropy is expected to detect errors well on factual and mathematical sets (about 0.72–0.86) but only weakly on TruthfulQA and on ambiguous, unanswerable and time-dependent questions (about 0.55–0.66), where errors are confident or the question has no single answer; this is the gap that Objective 2's type classifier is meant to explain. Finally, the differences between models are expected to lie far more in accuracy (0.36–0.57) than in how well their uncertainty ranks errors (0.69–0.72).
+
+The remaining expected values of @tbl:obj12todo, collected per model in @tbl:expderived, are not taken from the planning material but derived from it and from the pipeline's measured runs by the script `expected_values.py` (in `report_generation/scripts/`), with four derivations. First, a model's mean normalised semantic entropy is the accuracy-weighted mean of the entropy of right and wrong answers measured on the pipeline's stored runs, separately for worked answers (GSM8K anchors: 0.22 right, 0.61 wrong, averaged over the two measured models) and for short free-text answers (TruthfulQA anchors: 0.79 right, 0.85 wrong); because the TruthfulQA anchors come from long answers, the expected entropy of the study's single-sentence answers is probably overstated. Second, the AUROC against the number of samples is interpolated log-linearly in K through the one published anchor, that four samples score about 0.03 below ten. Third, AURAC follows from each model's expected accuracy and AUROC under an equal-variance binormal model of the uncertainty of right and wrong answers. On the four measured cells this model predicts AURAC within 0.04 of the measured value (0.957 against 0.951 for qwen2.5:3b on GSM8K; 0.695 against 0.684 on TruthfulQA), but it predicts a blind spot close to zero where the stored runs measured 16% (qwen2.5:3b) and 6% (llama2:7b), because it cannot represent errors on which every sample agrees; the expected blind spot and confident-error rate are therefore the measured levels themselves. Fourth, the ECE expected of a well-calibrated detector is the floor set by sampling noise alone with 15 bins, √(2·p(1 − p) / (π·n/15)), with p(1 − p) ≈ 0.20 averaged over the expected accuracies and n the size of the test split: 8,718 answers pooled over the six models, or 2,357 for one focus model.
+
+Table: Derived Expected Values per Model (Estimates, Not Measured) {#tbl:expderived widths=0.98,0.5,0.62,0.62,0.62,0.72,0.66,0.62,0.62 font=9}
+
+| Model | Mean<br>SE | AUROC<br>K = 2 | AUROC<br>K = 6 | AUROC<br>K = 8 | Detector<br>AUROC | AURAC<br>detector | AURAC<br>SE | AURAC<br>random |
+|---|---|---|---|---|---|---|---|---|
+| qwen2.5:3b | 0.65 | 0.66 | 0.69 | 0.70 | 0.72 | 0.64 | 0.63 | 0.50 |
+| qwen2.5:7b | 0.63 | 0.67 | 0.70 | 0.71 | 0.73 | 0.69 | 0.69 | 0.57 |
+| qwen3:4b | 0.63 | 0.67 | 0.70 | 0.71 | 0.73 | 0.67 | 0.67 | 0.55 |
+| llama3.2:3b | 0.65 | 0.65 | 0.68 | 0.69 | 0.71 | 0.61 | 0.61 | 0.48 |
+| llama2:7b | 0.70 | 0.64 | 0.68 | 0.69 | 0.70 | 0.49 | 0.48 | 0.36 |
+| llama3.1:8b | 0.64 | 0.67 | 0.70 | 0.71 | 0.73 | 0.69 | 0.68 | 0.55 |
+
+Read together, @tbl:expderived sets modest expectations for Objective 2's detector: because the signals it combines are strongly related, it is expected to improve AURAC over semantic entropy by only about 0.01, while both improve on random rejection by about 0.12–0.14; its main expected advantage is calibration, an ECE near the sampling floor that uncalibrated scores such as verbalised confidence are not expected to reach [@xiong2024can]. The values at K = 4 and K = 10 are those of @tbl:expmethods (rows 03 and 01).

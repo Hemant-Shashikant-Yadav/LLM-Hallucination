@@ -643,6 +643,12 @@ class Renderer:
         return ", ".join(parts)
 
     def inline(self, p, text: str, size=None, base_bold=False, base_italic=False, font=FONT):
+        if "<br>" in text:  # explicit line break (e.g. long table headers)
+            for n, part in enumerate(text.split("<br>")):
+                if n:
+                    p.add_run().add_break()
+                self.inline(p, part, size=size, base_bold=base_bold, base_italic=base_italic, font=font)
+            return
         for k, v in ESC.items():
             text = text.replace(k, v)
         pos = 0
