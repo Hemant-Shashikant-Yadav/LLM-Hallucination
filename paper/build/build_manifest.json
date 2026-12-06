@@ -1,0 +1,151 @@
+{
+  "out_docx": "paper\\build\\Scopus_Manuscript.docx",
+  "title": "Defense-in-Depth Hallucination Mitigation for Local Small Language Models via Semantic Entropy and Program Voting",
+  "authors": [
+    "Sakshi Sunil Chougule",
+    "A. J. Shikalgar"
+  ],
+  "figures_embedded": [
+    "fig1_architecture.png",
+    "fig2_paired_outcomes.png",
+    "fig3_l1_uncertainty.png",
+    "fig4_cost_by_route.png",
+    "fig5_ladder_and_failures.png"
+  ],
+  "tables_built": [
+    "tab_related",
+    "tab_headline",
+    "tab_l1",
+    "tab_ablation",
+    "tab_cases"
+  ],
+  "equations_built": 4,
+  "headings_built": [
+    [
+      "H1",
+      "Introduction"
+    ],
+    [
+      "H1",
+      "Related Work"
+    ],
+    [
+      "H2",
+      "Internal and Sampling-Based Uncertainty Estimation"
+    ],
+    [
+      "H2",
+      "Retrieval-Augmented and NLI-Based Factual Verification"
+    ],
+    [
+      "H2",
+      "Reasoning Verification and Self-Correction"
+    ],
+    [
+      "H1",
+      "Proposed Defense-in-Depth Architecture"
+    ],
+    [
+      "H2",
+      "Task-Type Classification and Symbolic Pre-Solver"
+    ],
+    [
+      "H2",
+      "Layer 1: Sampled Semantic Entropy Triage"
+    ],
+    [
+      "H2",
+      "Layer 2: Conflict-Aware Evidence-Gated NLI-RAG"
+    ],
+    [
+      "H2",
+      "Layer 3: Sample-Primary Program-Verified Voting"
+    ],
+    [
+      "H1",
+      "Experimental Setup"
+    ],
+    [
+      "H2",
+      "Models, Parameters, and Hardware"
+    ],
+    [
+      "H2",
+      "Frozen Benchmarks and Splits"
+    ],
+    [
+      "H2",
+      "Paired Statistical Protocol and Answer Scoring"
+    ],
+    [
+      "H1",
+      "Results and Quantitative Analysis"
+    ],
+    [
+      "H2",
+      "End-to-End Mitigation Performance"
+    ],
+    [
+      "H2",
+      "Layer 1 Triage Calibration and the Confident-Myth Blind Spot"
+    ],
+    [
+      "H2",
+      "Ablation, Design Evolution, and Scoring-Audit Analysis"
+    ],
+    [
+      "H2",
+      "Computational Cost and Route-Wise Latency Breakdown"
+    ],
+    [
+      "H2",
+      "Error Taxonomy and Qualitative Case Studies"
+    ],
+    [
+      "H1",
+      "Discussion, Limitations, and Threats to Validity"
+    ],
+    [
+      "H1",
+      "Conclusion and Future Work"
+    ],
+    [
+      "H5",
+      "Acknowledgment"
+    ]
+  ],
+  "references_count": 30,
+  "reference_order": [
+    "qwen2024qwen25",
+    "touvron2023llama2",
+    "ji2023survey",
+    "huang2025survey",
+    "lin2022truthfulqa",
+    "lewis2020rag",
+    "dhuliawala2024cove",
+    "huang2024cannot",
+    "kuhn2023semantic",
+    "farquhar2024semantic",
+    "mcnemar1947note",
+    "cohen1960kappa",
+    "lin2004rouge",
+    "manakul2023selfcheckgpt",
+    "lin2024generating",
+    "kossen2024sep",
+    "gao2023rarr",
+    "min2023factscore",
+    "he2023debertav3",
+    "wang2023selfconsistency",
+    "gao2023pal",
+    "zhao2025halluclean",
+    "toh2024prove",
+    "chen2024selfdebug",
+    "cobbe2021gsm8k",
+    "hendrycks2021math",
+    "clark2018arc",
+    "geva2021strategyqa",
+    "hendrycks2021mmlu",
+    "dubey2024llama3"
+  ],
+  "uncited_references": []
+}
