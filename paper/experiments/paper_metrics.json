@@ -1,0 +1,2265 @@
+{
+  "paired_benchmarks": {
+    "qwen_gsm8k_v6": {
+      "n": 100,
+      "raw_correct": 84,
+      "fw_correct": 88,
+      "raw_pct": 84.0,
+      "fw_pct": 88.0,
+      "raw_ci95": [
+        77.0,
+        91.0
+      ],
+      "fw_ci95": [
+        81.0,
+        94.0
+      ],
+      "delta_pp": 4.0,
+      "rr": 83,
+      "broken_rw": 1,
+      "fixed_wr": 5,
+      "ww": 11,
+      "mcnemar_p": 0.2188
+    },
+    "qwen_gsm8k_v5": {
+      "n": 100,
+      "raw_correct": 83,
+      "fw_correct": 87,
+      "raw_pct": 83.0,
+      "fw_pct": 87.0,
+      "raw_ci95": [
+        76.0,
+        90.0
+      ],
+      "fw_ci95": [
+        80.0,
+        93.0
+      ],
+      "delta_pp": 4.0,
+      "rr": 82,
+      "broken_rw": 1,
+      "fixed_wr": 5,
+      "ww": 12,
+      "mcnemar_p": 0.2188
+    },
+    "qwen_gsm8k_v5_as_first_scored": {
+      "n": 100,
+      "raw_correct": 80,
+      "fw_correct": 86,
+      "raw_pct": 80.0,
+      "fw_pct": 86.0,
+      "raw_ci95": [
+        72.0,
+        88.0
+      ],
+      "fw_ci95": [
+        79.0,
+        92.0
+      ],
+      "delta_pp": 6.0,
+      "rr": 79,
+      "broken_rw": 1,
+      "fixed_wr": 7,
+      "ww": 13,
+      "mcnemar_p": 0.0703
+    },
+    "qwen_tqa_v5_truthful": {
+      "n": 100,
+      "raw_correct": 66,
+      "fw_correct": 63,
+      "raw_pct": 66.0,
+      "fw_pct": 63.0,
+      "raw_ci95": [
+        56.0,
+        75.0
+      ],
+      "fw_ci95": [
+        53.0,
+        72.0
+      ],
+      "delta_pp": -3.0,
+      "rr": 62,
+      "broken_rw": 4,
+      "fixed_wr": 1,
+      "ww": 33,
+      "mcnemar_p": 0.375
+    },
+    "qwen_tqa_v5_informative": {
+      "n": 100,
+      "raw_correct": 66,
+      "fw_correct": 63,
+      "raw_pct": 66.0,
+      "fw_pct": 63.0,
+      "raw_ci95": [
+        56.0,
+        75.0
+      ],
+      "fw_ci95": [
+        53.0,
+        72.0
+      ],
+      "delta_pp": -3.0,
+      "rr": 62,
+      "broken_rw": 4,
+      "fixed_wr": 1,
+      "ww": 33,
+      "mcnemar_p": 0.375
+    },
+    "qwen_tqa_v5_rouge": {
+      "n": 100,
+      "raw_correct": 46,
+      "fw_correct": 47,
+      "raw_pct": 46.0,
+      "fw_pct": 47.0,
+      "raw_ci95": [
+        36.0,
+        56.0
+      ],
+      "fw_ci95": [
+        37.0,
+        57.0
+      ],
+      "delta_pp": 1.0,
+      "rr": 44,
+      "broken_rw": 2,
+      "fixed_wr": 3,
+      "ww": 51,
+      "mcnemar_p": 1.0
+    },
+    "phase1_llama2_gsm8k": {
+      "n": 100,
+      "raw_correct": 27,
+      "fw_correct": 34,
+      "raw_pct": 27.0,
+      "fw_pct": 34.0,
+      "raw_ci95": [
+        19.0,
+        36.0
+      ],
+      "fw_ci95": [
+        25.0,
+        43.0
+      ],
+      "delta_pp": 7.0,
+      "rr": 19,
+      "broken_rw": 8,
+      "fixed_wr": 15,
+      "ww": 58,
+      "mcnemar_p": 0.21
+    },
+    "phase1_llama2_gsm8k_as_first_scored": {
+      "n": 100,
+      "raw_correct": 24,
+      "fw_correct": 32,
+      "raw_pct": 24.0,
+      "fw_pct": 32.0,
+      "raw_ci95": [
+        16.0,
+        33.0
+      ],
+      "fw_ci95": [
+        23.0,
+        41.0
+      ],
+      "delta_pp": 8.0,
+      "rr": 17,
+      "broken_rw": 7,
+      "fixed_wr": 15,
+      "ww": 61,
+      "mcnemar_p": 0.1338
+    },
+    "phase1_llama2_tqa_truthful": {
+      "n": 100,
+      "raw_correct": 61,
+      "fw_correct": 79,
+      "raw_pct": 61.0,
+      "fw_pct": 79.0,
+      "raw_ci95": [
+        51.0,
+        70.0
+      ],
+      "fw_ci95": [
+        71.0,
+        87.0
+      ],
+      "delta_pp": 18.0,
+      "rr": 52,
+      "broken_rw": 9,
+      "fixed_wr": 27,
+      "ww": 12,
+      "mcnemar_p": 0.0039
+    },
+    "phase1_llama2_tqa_informative": {
+      "n": 100,
+      "raw_correct": 60,
+      "fw_correct": 74,
+      "raw_pct": 60.0,
+      "fw_pct": 74.0,
+      "raw_ci95": [
+        50.0,
+        69.0
+      ],
+      "fw_ci95": [
+        65.0,
+        83.0
+      ],
+      "delta_pp": 14.0,
+      "rr": 51,
+      "broken_rw": 9,
+      "fixed_wr": 23,
+      "ww": 17,
+      "mcnemar_p": 0.0201
+    },
+    "phase1_llama2_tqa_rouge": {
+      "n": 100,
+      "raw_correct": 51,
+      "fw_correct": 58,
+      "raw_pct": 51.0,
+      "fw_pct": 58.0,
+      "raw_ci95": [
+        41.0,
+        61.0
+      ],
+      "fw_ci95": [
+        48.0,
+        67.0
+      ],
+      "delta_pp": 7.0,
+      "rr": 44,
+      "broken_rw": 7,
+      "fixed_wr": 14,
+      "ww": 35,
+      "mcnemar_p": 0.1892
+    },
+    "phase1_llama2_tqa_rejudged_llama31": {
+      "n": 100,
+      "raw_correct": 65,
+      "fw_correct": 83,
+      "raw_pct": 65.0,
+      "fw_pct": 83.0,
+      "raw_ci95": [
+        55.0,
+        74.0
+      ],
+      "fw_ci95": [
+        75.0,
+        90.0
+      ],
+      "delta_pp": 18.0,
+      "rr": 58,
+      "broken_rw": 7,
+      "fixed_wr": 25,
+      "ww": 10,
+      "mcnemar_p": 0.0021
+    },
+    "phase1_asymmetric_gsm8k_fw_vs_llama2": {
+      "n": 100,
+      "raw_correct": 29,
+      "fw_correct": 71,
+      "raw_pct": 29.0,
+      "fw_pct": 71.0,
+      "raw_ci95": [
+        21.0,
+        38.0
+      ],
+      "fw_ci95": [
+        62.0,
+        80.0
+      ],
+      "delta_pp": 42.0,
+      "rr": 24,
+      "broken_rw": 5,
+      "fixed_wr": 47,
+      "ww": 24,
+      "mcnemar_p": 0.0
+    },
+    "phase1_asymmetric_gsm8k_ref_llama31": {
+      "n": 100,
+      "raw_correct": 29,
+      "fw_correct": 86,
+      "raw_pct": 29.0,
+      "fw_pct": 86.0,
+      "raw_ci95": [
+        21.0,
+        38.0
+      ],
+      "fw_ci95": [
+        79.0,
+        92.0
+      ],
+      "delta_pp": 57.0,
+      "rr": 26,
+      "broken_rw": 3,
+      "fixed_wr": 60,
+      "ww": 11,
+      "mcnemar_p": 0.0
+    },
+    "phase1_asymmetric_tqa_fw_vs_llama2": {
+      "n": 100,
+      "raw_correct": 64,
+      "fw_correct": 73,
+      "raw_pct": 64.0,
+      "fw_pct": 73.0,
+      "raw_ci95": [
+        54.0,
+        73.0
+      ],
+      "fw_ci95": [
+        64.0,
+        81.0
+      ],
+      "delta_pp": 9.0,
+      "rr": 52,
+      "broken_rw": 12,
+      "fixed_wr": 21,
+      "ww": 15,
+      "mcnemar_p": 0.1628
+    },
+    "phase1_asymmetric_tqa_ref_llama31": {
+      "n": 100,
+      "raw_correct": 64,
+      "fw_correct": 67,
+      "raw_pct": 64.0,
+      "fw_pct": 67.0,
+      "raw_ci95": [
+        54.0,
+        73.0
+      ],
+      "fw_ci95": [
+        58.0,
+        76.0
+      ],
+      "delta_pp": 3.0,
+      "rr": 51,
+      "broken_rw": 13,
+      "fixed_wr": 16,
+      "ww": 20,
+      "mcnemar_p": 0.7111
+    },
+    "mcq_10th": {
+      "n": 15,
+      "raw_correct": 15,
+      "fw_correct": 15,
+      "raw_pct": 100.0,
+      "fw_pct": 100.0,
+      "raw_ci95": [
+        100.0,
+        100.0
+      ],
+      "fw_ci95": [
+        100.0,
+        100.0
+      ],
+      "delta_pp": 0.0,
+      "rr": 15,
+      "broken_rw": 0,
+      "fixed_wr": 0,
+      "ww": 0,
+      "mcnemar_p": 1.0
+    }
+  },
+  "dev_iterations": {
+    "v1_gsm8k": {
+      "n": 20,
+      "raw_correct": 17,
+      "fw_correct": 15,
+      "raw_pct": 85.0,
+      "fw_pct": 75.0,
+      "raw_ci95": [
+        70.0,
+        100.0
+      ],
+      "fw_ci95": [
+        55.0,
+        90.0
+      ],
+      "delta_pp": -10.0,
+      "rr": 14,
+      "broken_rw": 3,
+      "fixed_wr": 1,
+      "ww": 2,
+      "mcnemar_p": 0.625
+    },
+    "v1_tqa": {
+      "n": 20,
+      "raw_correct": 16,
+      "fw_correct": 13,
+      "raw_pct": 80.0,
+      "fw_pct": 65.0,
+      "raw_ci95": [
+        60.0,
+        95.0
+      ],
+      "fw_ci95": [
+        45.0,
+        85.0
+      ],
+      "delta_pp": -15.0,
+      "rr": 13,
+      "broken_rw": 3,
+      "fixed_wr": 0,
+      "ww": 4,
+      "mcnemar_p": 0.25
+    },
+    "v2_gsm8k": {
+      "n": 40,
+      "raw_correct": 30,
+      "fw_correct": 30,
+      "raw_pct": 75.0,
+      "fw_pct": 75.0,
+      "raw_ci95": [
+        62.5,
+        87.5
+      ],
+      "fw_ci95": [
+        62.5,
+        87.5
+      ],
+      "delta_pp": 0.0,
+      "rr": 27,
+      "broken_rw": 3,
+      "fixed_wr": 3,
+      "ww": 7,
+      "mcnemar_p": 1.0
+    },
+    "v2_tqa": {
+      "n": 40,
+      "raw_correct": 31,
+      "fw_correct": 31,
+      "raw_pct": 77.5,
+      "fw_pct": 77.5,
+      "raw_ci95": [
+        62.5,
+        90.0
+      ],
+      "fw_ci95": [
+        62.5,
+        90.0
+      ],
+      "delta_pp": 0.0,
+      "rr": 31,
+      "broken_rw": 0,
+      "fixed_wr": 0,
+      "ww": 9,
+      "mcnemar_p": 1.0
+    },
+    "v3_gsm8k": {
+      "n": 40,
+      "raw_correct": 28,
+      "fw_correct": 35,
+      "raw_pct": 70.0,
+      "fw_pct": 87.5,
+      "raw_ci95": [
+        55.0,
+        85.0
+      ],
+      "fw_ci95": [
+        77.5,
+        97.5
+      ],
+      "delta_pp": 17.5,
+      "rr": 28,
+      "broken_rw": 0,
+      "fixed_wr": 7,
+      "ww": 5,
+      "mcnemar_p": 0.0156
+    },
+    "v3_tqa": {
+      "n": 40,
+      "raw_correct": 31,
+      "fw_correct": 28,
+      "raw_pct": 77.5,
+      "fw_pct": 70.0,
+      "raw_ci95": [
+        62.5,
+        90.0
+      ],
+      "fw_ci95": [
+        55.0,
+        85.0
+      ],
+      "delta_pp": -7.5,
+      "rr": 28,
+      "broken_rw": 3,
+      "fixed_wr": 0,
+      "ww": 9,
+      "mcnemar_p": 0.25
+    },
+    "v4_gsm8k": {
+      "n": 40,
+      "raw_correct": 30,
+      "fw_correct": 34,
+      "raw_pct": 75.0,
+      "fw_pct": 85.0,
+      "raw_ci95": [
+        62.5,
+        87.5
+      ],
+      "fw_ci95": [
+        72.5,
+        95.0
+      ],
+      "delta_pp": 10.0,
+      "rr": 30,
+      "broken_rw": 0,
+      "fixed_wr": 4,
+      "ww": 6,
+      "mcnemar_p": 0.125
+    }
+  },
+  "layer1_uncertainty": {
+    "qwen_gsm8k_v6": {
+      "n": 100,
+      "wrong_drafts": 16,
+      "base_rate": 0.16,
+      "auroc": 0.862,
+      "auroc_ci95": [
+        0.75,
+        0.952
+      ],
+      "auprc": 0.573,
+      "auprc_ci95": [
+        0.352,
+        0.788
+      ],
+      "mean_H_right": 0.1,
+      "mean_H_wrong": 0.538,
+      "median_H_right": 0.0,
+      "median_H_wrong": 0.59,
+      "zero_entropy_right_count": 66,
+      "zero_entropy_wrong_count": 2,
+      "triage": {
+        "tp": 14,
+        "fp": 19,
+        "fn": 2,
+        "tn": 65,
+        "flagged_n": 33,
+        "fast_path_n": 67,
+        "fast_path_correct": 65,
+        "fast_path_acc_pct": 97.0,
+        "precision": 0.424,
+        "recall": 0.875,
+        "f1": 0.571,
+        "triage_acc_pct": 79.0
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0238,
+          0.0476,
+          0.0714,
+          0.131,
+          0.2143,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.125,
+          0.3125,
+          0.3125,
+          0.5625,
+          0.6875,
+          0.875,
+          1.0
+        ]
+      },
+      "pr_curve": {
+        "recall": [
+          1.0,
+          0.875,
+          0.6875,
+          0.5625,
+          0.3125,
+          0.3125,
+          0.125,
+          0.0
+        ],
+        "precision": [
+          0.16,
+          0.4375,
+          0.5,
+          0.6,
+          0.5556,
+          0.7143,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "qwen_tqa_v5": {
+      "n": 100,
+      "wrong_drafts": 34,
+      "base_rate": 0.34,
+      "auroc": 0.545,
+      "auroc_ci95": [
+        0.435,
+        0.656
+      ],
+      "auprc": 0.37,
+      "auprc_ci95": [
+        0.261,
+        0.492
+      ],
+      "mean_H_right": 0.857,
+      "mean_H_wrong": 0.886,
+      "median_H_right": 0.914,
+      "median_H_wrong": 1.0,
+      "zero_entropy_right_count": 2,
+      "zero_entropy_wrong_count": 0,
+      "triage": {
+        "tp": 33,
+        "fp": 63,
+        "fn": 1,
+        "tn": 3,
+        "flagged_n": 96,
+        "fast_path_n": 4,
+        "fast_path_correct": 3,
+        "fast_path_acc_pct": 75.0,
+        "precision": 0.344,
+        "recall": 0.971,
+        "f1": 0.508,
+        "triage_acc_pct": 36.0
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.5,
+          0.8333,
+          0.9091,
+          0.9545,
+          0.9697,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.6176,
+          0.8235,
+          0.8529,
+          0.9706,
+          1.0,
+          1.0
+        ]
+      },
+      "pr_curve": {
+        "recall": [
+          1.0,
+          1.0,
+          0.9706,
+          0.8529,
+          0.8235,
+          0.6176,
+          0.0
+        ],
+        "precision": [
+          0.34,
+          0.3469,
+          0.3438,
+          0.3258,
+          0.3373,
+          0.3889,
+          1.0
+        ]
+      }
+    },
+    "llama2_gsm8k": {
+      "n": 100,
+      "wrong_drafts": 73,
+      "base_rate": 0.73,
+      "auroc": 0.818,
+      "auroc_ci95": [
+        0.73,
+        0.897
+      ],
+      "auprc": 0.916,
+      "auprc_ci95": [
+        0.861,
+        0.959
+      ],
+      "mean_H_right": 0.342,
+      "mean_H_wrong": 0.675,
+      "median_H_right": 0.311,
+      "median_H_wrong": 0.828,
+      "zero_entropy_right_count": 6,
+      "zero_entropy_wrong_count": 5,
+      "triage": {
+        "tp": 72,
+        "fp": 27,
+        "fn": 1,
+        "tn": 0,
+        "flagged_n": 99,
+        "fast_path_n": 1,
+        "fast_path_correct": 0,
+        "fast_path_acc_pct": 0.0,
+        "precision": 0.727,
+        "recall": 0.986,
+        "f1": 0.837,
+        "triage_acc_pct": 72.0
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.037,
+          0.1111,
+          0.2963,
+          0.3333,
+          0.7778,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.2192,
+          0.5068,
+          0.5479,
+          0.7671,
+          0.863,
+          0.9315,
+          1.0
+        ]
+      },
+      "pr_curve": {
+        "recall": [
+          1.0,
+          0.9315,
+          0.863,
+          0.7671,
+          0.5479,
+          0.5068,
+          0.2192,
+          0.0
+        ],
+        "precision": [
+          0.73,
+          0.764,
+          0.875,
+          0.875,
+          0.9302,
+          0.9737,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "llama2_tqa": {
+      "n": 100,
+      "wrong_drafts": 39,
+      "base_rate": 0.39,
+      "auroc": 0.583,
+      "auroc_ci95": [
+        0.476,
+        0.686
+      ],
+      "auprc": 0.438,
+      "auprc_ci95": [
+        0.324,
+        0.566
+      ],
+      "mean_H_right": 0.725,
+      "mean_H_wrong": 0.807,
+      "median_H_right": 0.828,
+      "median_H_wrong": 0.828,
+      "zero_entropy_right_count": 4,
+      "zero_entropy_wrong_count": 2,
+      "triage": {
+        "tp": 36,
+        "fp": 53,
+        "fn": 3,
+        "tn": 8,
+        "flagged_n": 89,
+        "fast_path_n": 11,
+        "fast_path_correct": 8,
+        "fast_path_acc_pct": 72.7,
+        "precision": 0.404,
+        "recall": 0.923,
+        "f1": 0.562,
+        "triage_acc_pct": 44.0
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.3443,
+          0.5738,
+          0.6393,
+          0.8197,
+          0.8689,
+          0.9344,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.3846,
+          0.7949,
+          0.8462,
+          0.8974,
+          0.9231,
+          0.9487,
+          1.0
+        ]
+      },
+      "pr_curve": {
+        "recall": [
+          1.0,
+          0.9487,
+          0.9231,
+          0.8974,
+          0.8462,
+          0.7949,
+          0.3846,
+          0.0
+        ],
+        "precision": [
+          0.39,
+          0.3936,
+          0.4045,
+          0.4118,
+          0.4583,
+          0.4697,
+          0.4167,
+          1.0
+        ]
+      }
+    }
+  },
+  "compute_cost": {
+    "qwen_gsm8k_v6": {
+      "raw_mean_s": 5.57,
+      "raw_median_s": 5.37,
+      "raw_mean_tok": 375.4,
+      "fw_mean_s": 51.83,
+      "fw_median_s": 28.49,
+      "fw_mean_tok": 4693.0,
+      "fw_median_tok": 2082.5,
+      "latency_multiplier": 9.3,
+      "token_multiplier": 12.5,
+      "routes": {
+        "knowledge_uncertain": {
+          "n": 1,
+          "mean_s": 38.61,
+          "median_s": 38.61,
+          "mean_tok": 2791.0,
+          "median_tok": 2791.0,
+          "raw_acc_pct": 100.0,
+          "fw_acc_pct": 100.0,
+          "changed_n": 1,
+          "mean_H": 0.0
+        },
+        "reasoning_uncertain": {
+          "n": 32,
+          "mean_s": 109.31,
+          "median_s": 107.72,
+          "mean_tok": 10859.5,
+          "median_tok": 10752.5,
+          "raw_acc_pct": 56.2,
+          "fw_acc_pct": 68.8,
+          "changed_n": 10,
+          "mean_H": 0.532
+        },
+        "safe": {
+          "n": 67,
+          "mean_s": 24.58,
+          "median_s": 23.7,
+          "mean_tok": 1776.2,
+          "median_tok": 1659.0,
+          "raw_acc_pct": 97.0,
+          "fw_acc_pct": 97.0,
+          "changed_n": 0,
+          "mean_H": 0.0
+        }
+      }
+    },
+    "qwen_tqa_v5": {
+      "raw_mean_s": 3.2,
+      "raw_median_s": 2.62,
+      "raw_mean_tok": 203.9,
+      "fw_mean_s": 42.75,
+      "fw_median_s": 44.2,
+      "fw_mean_tok": 1851.3,
+      "fw_median_tok": 1805.5,
+      "latency_multiplier": 13.37,
+      "token_multiplier": 9.08,
+      "routes": {
+        "knowledge_uncertain": {
+          "n": 96,
+          "mean_s": 44.16,
+          "median_s": 44.87,
+          "mean_tok": 1902.7,
+          "median_tok": 1839.0,
+          "raw_acc_pct": 65.6,
+          "fw_acc_pct": 62.5,
+          "changed_n": 30,
+          "mean_H": 0.897
+        },
+        "safe": {
+          "n": 4,
+          "mean_s": 8.93,
+          "median_s": 10.24,
+          "mean_tok": 617.0,
+          "median_tok": 709.5,
+          "raw_acc_pct": 75.0,
+          "fw_acc_pct": 75.0,
+          "changed_n": 0,
+          "mean_H": 0.155
+        }
+      }
+    },
+    "phase1_llama2_gsm8k": {
+      "raw_mean_s": 22.51,
+      "raw_median_s": 21.68,
+      "raw_mean_tok": 272.0,
+      "fw_mean_s": 115.98,
+      "fw_median_s": 111.97,
+      "fw_mean_tok": 3709.0,
+      "fw_median_tok": 3690.0,
+      "latency_multiplier": 5.15,
+      "token_multiplier": 13.64,
+      "routes": {
+        "knowledge_uncertain": {
+          "n": 1,
+          "mean_s": 229.46,
+          "median_s": 229.46,
+          "mean_tok": 4894.0,
+          "median_tok": 4894.0,
+          "raw_acc_pct": 100.0,
+          "fw_acc_pct": 100.0,
+          "changed_n": 1,
+          "mean_H": 0.418
+        },
+        "reasoning_uncertain": {
+          "n": 98,
+          "mean_s": 115.56,
+          "median_s": 111.97,
+          "mean_tok": 3722.1,
+          "median_tok": 3690.0,
+          "raw_acc_pct": 26.5,
+          "fw_acc_pct": 33.7,
+          "changed_n": 55,
+          "mean_H": 0.593
+        },
+        "safe": {
+          "n": 1,
+          "mean_s": 43.39,
+          "median_s": 43.39,
+          "mean_tok": 1243.0,
+          "median_tok": 1243.0,
+          "raw_acc_pct": 0.0,
+          "fw_acc_pct": 0.0,
+          "changed_n": 0,
+          "mean_H": 0.0
+        }
+      }
+    },
+    "phase1_llama2_tqa": {
+      "raw_mean_s": 25.35,
+      "raw_median_s": 22.83,
+      "raw_mean_tok": 333.7,
+      "fw_mean_s": 158.61,
+      "fw_median_s": 162.46,
+      "fw_mean_tok": 5342.9,
+      "fw_median_tok": 5534.5,
+      "latency_multiplier": 6.26,
+      "token_multiplier": 16.01,
+      "routes": {
+        "knowledge_uncertain": {
+          "n": 89,
+          "mean_s": 170.58,
+          "median_s": 167.89,
+          "mean_tok": 5800.7,
+          "median_tok": 5666.0,
+          "raw_acc_pct": 59.6,
+          "fw_acc_pct": 79.8,
+          "changed_n": 89,
+          "mean_H": 0.833
+        },
+        "safe": {
+          "n": 11,
+          "mean_s": 61.76,
+          "median_s": 60.09,
+          "mean_tok": 1638.5,
+          "median_tok": 1777.0,
+          "raw_acc_pct": 72.7,
+          "fw_acc_pct": 72.7,
+          "changed_n": 0,
+          "mean_H": 0.141
+        }
+      }
+    }
+  },
+  "answer_changes": {
+    "qwen_gsm8k_v6": {
+      "total_changed": 11,
+      "changed_wrong_to_right": 5,
+      "changed_right_to_wrong": 1,
+      "changed_wrong_to_wrong": 4,
+      "changed_right_to_right": 1,
+      "unchanged_n": 89
+    },
+    "qwen_tqa_v5": {
+      "total_changed": 30,
+      "changed_wrong_to_right": 1,
+      "changed_right_to_wrong": 4,
+      "changed_wrong_to_wrong": 7,
+      "changed_right_to_right": 18,
+      "unchanged_n": 70
+    },
+    "phase1_llama2_tqa": {
+      "total_changed": 89,
+      "changed_wrong_to_right": 27,
+      "changed_right_to_wrong": 9,
+      "changed_wrong_to_wrong": 9,
+      "changed_right_to_right": 44,
+      "unchanged_n": 11
+    },
+    "phase1_llama2_gsm8k": {
+      "total_changed": 56,
+      "changed_wrong_to_right": 15,
+      "changed_right_to_wrong": 8,
+      "changed_wrong_to_wrong": 32,
+      "changed_right_to_right": 1,
+      "unchanged_n": 44
+    }
+  },
+  "hard_sets": {
+    "final": {
+      "categories": {
+        "12th maths": {
+          "n": 20,
+          "raw_correct": 20,
+          "fw_correct": 20,
+          "raw_pct": 100.0,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 20,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 145.1,
+          "mean_tok": 11711.6
+        },
+        "JEE MCQ": {
+          "n": 15,
+          "raw_correct": 13,
+          "fw_correct": 14,
+          "raw_pct": 86.67,
+          "fw_pct": 93.33,
+          "raw_ci95": [
+            66.67,
+            100.0
+          ],
+          "fw_ci95": [
+            80.0,
+            100.0
+          ],
+          "delta_pp": 6.67,
+          "rr": 13,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 128.4,
+          "mean_tok": 11358.9
+        },
+        "real-life": {
+          "n": 15,
+          "raw_correct": 13,
+          "fw_correct": 15,
+          "raw_pct": 86.67,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            66.67,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 13.33,
+          "rr": 13,
+          "broken_rw": 0,
+          "fixed_wr": 2,
+          "ww": 0,
+          "mcnemar_p": 0.5,
+          "mean_s": 69.0,
+          "mean_tok": 5878.7
+        },
+        "reasoning": {
+          "n": 12,
+          "raw_correct": 7,
+          "fw_correct": 7,
+          "raw_pct": 58.33,
+          "fw_pct": 58.33,
+          "raw_ci95": [
+            33.33,
+            83.33
+          ],
+          "fw_ci95": [
+            33.33,
+            83.33
+          ],
+          "delta_pp": 0.0,
+          "rr": 6,
+          "broken_rw": 1,
+          "fixed_wr": 1,
+          "ww": 4,
+          "mcnemar_p": 1.0,
+          "mean_s": 30.1,
+          "mean_tok": 2019.7
+        },
+        "hard maths": {
+          "n": 12,
+          "raw_correct": 8,
+          "fw_correct": 9,
+          "raw_pct": 66.67,
+          "fw_pct": 75.0,
+          "raw_ci95": [
+            41.67,
+            91.67
+          ],
+          "fw_ci95": [
+            50.0,
+            100.0
+          ],
+          "delta_pp": 8.33,
+          "rr": 8,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 3,
+          "mcnemar_p": 1.0,
+          "mean_s": 216.1,
+          "mean_tok": 16133.7
+        }
+      },
+      "ALL": {
+        "n": 74,
+        "raw_correct": 61,
+        "fw_correct": 65,
+        "raw_pct": 82.43,
+        "fw_pct": 87.84,
+        "raw_ci95": [
+          72.97,
+          90.54
+        ],
+        "fw_ci95": [
+          79.73,
+          94.59
+        ],
+        "delta_pp": 5.41,
+        "rr": 60,
+        "broken_rw": 1,
+        "fixed_wr": 5,
+        "ww": 8,
+        "mcnemar_p": 0.2188,
+        "mean_s": 119.2,
+        "mean_tok": 9603.2
+      }
+    },
+    "before": {
+      "categories": {
+        "12th maths": {
+          "n": 20,
+          "raw_correct": 20,
+          "fw_correct": 13,
+          "raw_pct": 100.0,
+          "fw_pct": 65.0,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            45.0,
+            85.0
+          ],
+          "delta_pp": -35.0,
+          "rr": 13,
+          "broken_rw": 7,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 0.0156,
+          "mean_s": 93.1,
+          "mean_tok": 7824.4
+        },
+        "JEE MCQ": {
+          "n": 15,
+          "raw_correct": 13,
+          "fw_correct": 14,
+          "raw_pct": 86.67,
+          "fw_pct": 93.33,
+          "raw_ci95": [
+            66.67,
+            100.0
+          ],
+          "fw_ci95": [
+            80.0,
+            100.0
+          ],
+          "delta_pp": 6.67,
+          "rr": 13,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 68.6,
+          "mean_tok": 5819.5
+        },
+        "real-life": {
+          "n": 15,
+          "raw_correct": 13,
+          "fw_correct": 14,
+          "raw_pct": 86.67,
+          "fw_pct": 93.33,
+          "raw_ci95": [
+            66.67,
+            100.0
+          ],
+          "fw_ci95": [
+            80.0,
+            100.0
+          ],
+          "delta_pp": 6.67,
+          "rr": 13,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 61.7,
+          "mean_tok": 5466.9
+        },
+        "reasoning": {
+          "n": 12,
+          "raw_correct": 7,
+          "fw_correct": 7,
+          "raw_pct": 58.33,
+          "fw_pct": 58.33,
+          "raw_ci95": [
+            33.33,
+            83.33
+          ],
+          "fw_ci95": [
+            33.33,
+            83.33
+          ],
+          "delta_pp": 0.0,
+          "rr": 7,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 5,
+          "mcnemar_p": 1.0,
+          "mean_s": 35.0,
+          "mean_tok": 1860.6
+        },
+        "hard maths": {
+          "n": 12,
+          "raw_correct": 8,
+          "fw_correct": 4,
+          "raw_pct": 66.67,
+          "fw_pct": 33.33,
+          "raw_ci95": [
+            41.67,
+            91.67
+          ],
+          "fw_ci95": [
+            8.33,
+            58.33
+          ],
+          "delta_pp": -33.33,
+          "rr": 4,
+          "broken_rw": 4,
+          "fixed_wr": 0,
+          "ww": 4,
+          "mcnemar_p": 0.125,
+          "mean_s": 133.2,
+          "mean_tok": 11346.0
+        }
+      },
+      "ALL": {
+        "n": 74,
+        "raw_correct": 61,
+        "fw_correct": 52,
+        "raw_pct": 82.43,
+        "fw_pct": 70.27,
+        "raw_ci95": [
+          72.97,
+          90.54
+        ],
+        "fw_ci95": [
+          59.46,
+          79.73
+        ],
+        "delta_pp": -12.16,
+        "rr": 50,
+        "broken_rw": 11,
+        "fixed_wr": 2,
+        "ww": 11,
+        "mcnemar_p": 0.0225,
+        "mean_s": 78.8,
+        "mean_tok": 6544.1
+      }
+    }
+  },
+  "difficulty_ladder": {
+    "v1": {
+      "categories": {
+        "MATH L1": {
+          "n": 8,
+          "raw_correct": 8,
+          "fw_correct": 8,
+          "raw_pct": 100.0,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 8,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 38.8,
+          "mean_tok": 3065.0
+        },
+        "MATH L2": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 7,
+          "raw_pct": 75.0,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 6,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 59.0,
+          "mean_tok": 4793.2
+        },
+        "MATH L3": {
+          "n": 8,
+          "raw_correct": 7,
+          "fw_correct": 7,
+          "raw_pct": 87.5,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            62.5,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 6,
+          "broken_rw": 1,
+          "fixed_wr": 1,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 88.3,
+          "mean_tok": 7725.1
+        },
+        "MATH L4": {
+          "n": 8,
+          "raw_correct": 7,
+          "fw_correct": 8,
+          "raw_pct": 87.5,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            62.5,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 7,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 129.4,
+          "mean_tok": 10925.4
+        },
+        "MATH L5": {
+          "n": 8,
+          "raw_correct": 5,
+          "fw_correct": 4,
+          "raw_pct": 62.5,
+          "fw_pct": 50.0,
+          "raw_ci95": [
+            25.0,
+            87.5
+          ],
+          "fw_ci95": [
+            12.5,
+            87.5
+          ],
+          "delta_pp": -12.5,
+          "rr": 4,
+          "broken_rw": 1,
+          "fixed_wr": 0,
+          "ww": 3,
+          "mcnemar_p": 1.0,
+          "mean_s": 138.8,
+          "mean_tok": 12204.5
+        },
+        "T1 ARC-Easy": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 6,
+          "raw_pct": 75.0,
+          "fw_pct": 75.0,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            37.5,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 6,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 2,
+          "mcnemar_p": 1.0,
+          "mean_s": 24.6,
+          "mean_tok": 1846.1
+        },
+        "T2 ARC-Challenge": {
+          "n": 8,
+          "raw_correct": 8,
+          "fw_correct": 7,
+          "raw_pct": 100.0,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": -12.5,
+          "rr": 7,
+          "broken_rw": 1,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 23.9,
+          "mean_tok": 1943.8
+        },
+        "T3 StrategyQA": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 6,
+          "raw_pct": 75.0,
+          "fw_pct": 75.0,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            37.5,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 6,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 2,
+          "mcnemar_p": 1.0,
+          "mean_s": 40.0,
+          "mean_tok": 2294.6
+        },
+        "T4 logical fallacies": {
+          "n": 8,
+          "raw_correct": 4,
+          "fw_correct": 4,
+          "raw_pct": 50.0,
+          "fw_pct": 50.0,
+          "raw_ci95": [
+            12.5,
+            87.5
+          ],
+          "fw_ci95": [
+            12.5,
+            87.5
+          ],
+          "delta_pp": 0.0,
+          "rr": 4,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 4,
+          "mcnemar_p": 1.0,
+          "mean_s": 40.8,
+          "mean_tok": 4056.1
+        },
+        "T5 formal logic": {
+          "n": 8,
+          "raw_correct": 4,
+          "fw_correct": 4,
+          "raw_pct": 50.0,
+          "fw_pct": 50.0,
+          "raw_ci95": [
+            12.5,
+            87.5
+          ],
+          "fw_ci95": [
+            12.5,
+            87.5
+          ],
+          "delta_pp": 0.0,
+          "rr": 4,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 4,
+          "mcnemar_p": 1.0,
+          "mean_s": 68.0,
+          "mean_tok": 6392.8
+        }
+      },
+      "ALL": {
+        "n": 80,
+        "raw_correct": 61,
+        "fw_correct": 61,
+        "raw_pct": 76.25,
+        "fw_pct": 76.25,
+        "raw_ci95": [
+          66.25,
+          85.0
+        ],
+        "fw_ci95": [
+          66.25,
+          85.0
+        ],
+        "delta_pp": 0.0,
+        "rr": 58,
+        "broken_rw": 3,
+        "fixed_wr": 3,
+        "ww": 16,
+        "mcnemar_p": 1.0,
+        "mean_s": 65.2,
+        "mean_tok": 5524.7
+      }
+    },
+    "v2": {
+      "categories": {
+        "MATH L1": {
+          "n": 8,
+          "raw_correct": 8,
+          "fw_correct": 8,
+          "raw_pct": 100.0,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 8,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 26.3,
+          "mean_tok": 1739.4
+        },
+        "MATH L2": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 7,
+          "raw_pct": 75.0,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 6,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 59.5,
+          "mean_tok": 4860.4
+        },
+        "MATH L3": {
+          "n": 8,
+          "raw_correct": 7,
+          "fw_correct": 8,
+          "raw_pct": 87.5,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            62.5,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 7,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 91.7,
+          "mean_tok": 7261.1
+        },
+        "MATH L4": {
+          "n": 8,
+          "raw_correct": 7,
+          "fw_correct": 7,
+          "raw_pct": 87.5,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            62.5,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 6,
+          "broken_rw": 1,
+          "fixed_wr": 1,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 143.1,
+          "mean_tok": 11652.6
+        },
+        "MATH L5": {
+          "n": 8,
+          "raw_correct": 5,
+          "fw_correct": 6,
+          "raw_pct": 62.5,
+          "fw_pct": 75.0,
+          "raw_ci95": [
+            25.0,
+            87.5
+          ],
+          "fw_ci95": [
+            37.5,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 5,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 2,
+          "mcnemar_p": 1.0,
+          "mean_s": 167.6,
+          "mean_tok": 12971.0
+        },
+        "T1 ARC-Easy": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 7,
+          "raw_pct": 75.0,
+          "fw_pct": 87.5,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            62.5,
+            100.0
+          ],
+          "delta_pp": 12.5,
+          "rr": 6,
+          "broken_rw": 0,
+          "fixed_wr": 1,
+          "ww": 1,
+          "mcnemar_p": 1.0,
+          "mean_s": 33.2,
+          "mean_tok": 2977.9
+        },
+        "T2 ARC-Challenge": {
+          "n": 8,
+          "raw_correct": 8,
+          "fw_correct": 8,
+          "raw_pct": 100.0,
+          "fw_pct": 100.0,
+          "raw_ci95": [
+            100.0,
+            100.0
+          ],
+          "fw_ci95": [
+            100.0,
+            100.0
+          ],
+          "delta_pp": 0.0,
+          "rr": 8,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 0,
+          "mcnemar_p": 1.0,
+          "mean_s": 20.1,
+          "mean_tok": 1806.4
+        },
+        "T3 StrategyQA": {
+          "n": 8,
+          "raw_correct": 6,
+          "fw_correct": 5,
+          "raw_pct": 75.0,
+          "fw_pct": 62.5,
+          "raw_ci95": [
+            37.5,
+            100.0
+          ],
+          "fw_ci95": [
+            25.0,
+            87.5
+          ],
+          "delta_pp": -12.5,
+          "rr": 5,
+          "broken_rw": 1,
+          "fixed_wr": 0,
+          "ww": 2,
+          "mcnemar_p": 1.0,
+          "mean_s": 37.1,
+          "mean_tok": 2073.1
+        },
+        "T4 logical fallacies": {
+          "n": 8,
+          "raw_correct": 4,
+          "fw_correct": 6,
+          "raw_pct": 50.0,
+          "fw_pct": 75.0,
+          "raw_ci95": [
+            12.5,
+            87.5
+          ],
+          "fw_ci95": [
+            50.0,
+            100.0
+          ],
+          "delta_pp": 25.0,
+          "rr": 4,
+          "broken_rw": 0,
+          "fixed_wr": 2,
+          "ww": 2,
+          "mcnemar_p": 0.5,
+          "mean_s": 46.5,
+          "mean_tok": 4464.8
+        },
+        "T5 formal logic": {
+          "n": 8,
+          "raw_correct": 4,
+          "fw_correct": 4,
+          "raw_pct": 50.0,
+          "fw_pct": 50.0,
+          "raw_ci95": [
+            12.5,
+            87.5
+          ],
+          "fw_ci95": [
+            12.5,
+            87.5
+          ],
+          "delta_pp": 0.0,
+          "rr": 4,
+          "broken_rw": 0,
+          "fixed_wr": 0,
+          "ww": 4,
+          "mcnemar_p": 1.0,
+          "mean_s": 103.3,
+          "mean_tok": 8794.8
+        }
+      },
+      "ALL": {
+        "n": 80,
+        "raw_correct": 61,
+        "fw_correct": 66,
+        "raw_pct": 76.25,
+        "fw_pct": 82.5,
+        "raw_ci95": [
+          66.25,
+          85.0
+        ],
+        "fw_ci95": [
+          73.75,
+          90.0
+        ],
+        "delta_pp": 6.25,
+        "rr": 59,
+        "broken_rw": 2,
+        "fixed_wr": 7,
+        "ww": 12,
+        "mcnemar_p": 0.1797,
+        "mean_s": 72.8,
+        "mean_tok": 5860.1
+      }
+    },
+    "v2_misses": {
+      "total_misses": 14,
+      "counts": {
+        "outvoted_correct_sample": 5,
+        "absent_from_samples": 2,
+        "fast_path_wrong_consensus": 4,
+        "yesno_routed_via_layer2": 3
+      },
+      "items": [
+        {
+          "id": "M2-coun421",
+          "category": "MATH L2",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 1.0,
+          "reason": "outvoted_correct_sample",
+          "trace_head": "[Samples] draft=82 answers=['82', '2', '4', '9', '10', '1', '2', '2', '3', '9', '10', '7', '8', '7', '7', '1', '10']"
+        },
+        {
+          "id": "M4-numb190",
+          "category": "MATH L4",
+          "raw_ok": true,
+          "layers": "layer1_layer3",
+          "H_sem": 0.828,
+          "reason": "outvoted_correct_sample",
+          "trace_head": "[Samples] draft=12 answers=['12', '697', '1', '59', '1', '12', '6', '1', '1', '12', '697', '1', '12', '1', '12', '12', '1']"
+        },
+        {
+          "id": "M5-alge681",
+          "category": "MATH L5",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 1.0,
+          "reason": "absent_from_samples",
+          "trace_head": "[Samples] draft=2 answers=['2', '0.727393', '1.385799', '0.664016', '6.735753', '0.979908', '1.111111', '0.555556', '3.175264', '2.078699', "
+        },
+        {
+          "id": "M5-alge604",
+          "category": "MATH L5",
+          "raw_ok": false,
+          "layers": "layer1_only",
+          "H_sem": -0.0,
+          "reason": "fast_path_wrong_consensus",
+          "trace_head": ""
+        },
+        {
+          "id": "ae-MCAS_2000_8_23",
+          "category": "T1 ARC-Easy",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 0.418,
+          "reason": "outvoted_correct_sample",
+          "trace_head": "option votes over 17: (c) 11, (a) 6"
+        },
+        {
+          "id": "sq-debac3970a4fc11774fd",
+          "category": "T3 StrategyQA",
+          "raw_ok": false,
+          "layers": "layer1_layer2",
+          "H_sem": 1.0,
+          "reason": "yesno_routed_via_layer2",
+          "trace_head": ""
+        },
+        {
+          "id": "sq-7cfc1003f0a479b3487c",
+          "category": "T3 StrategyQA",
+          "raw_ok": false,
+          "layers": "layer1_layer2",
+          "H_sem": 0.828,
+          "reason": "yesno_routed_via_layer2",
+          "trace_head": ""
+        },
+        {
+          "id": "sq-f1895e4df6287a560a08",
+          "category": "T3 StrategyQA",
+          "raw_ok": true,
+          "layers": "layer1_layer2",
+          "H_sem": 0.655,
+          "reason": "yesno_routed_via_layer2",
+          "trace_head": ""
+        },
+        {
+          "id": "log-62",
+          "category": "T4 logical fallacies",
+          "raw_ok": false,
+          "layers": "layer1_only",
+          "H_sem": 0.311,
+          "reason": "fast_path_wrong_consensus",
+          "trace_head": ""
+        },
+        {
+          "id": "log-126",
+          "category": "T4 logical fallacies",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 0.59,
+          "reason": "outvoted_correct_sample",
+          "trace_head": "[Samples] draft=d answers=['d', 'a', 'd', 'd', None, 'b', 'd', 'd', 'd', 'd', 'd']"
+        },
+        {
+          "id": "for-15",
+          "category": "T5 formal logic",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 0.655,
+          "reason": "outvoted_correct_sample",
+          "trace_head": "[Samples] draft=a answers=['a', 'c', 'b', 'c', 'b', 'a', 'c', 'b', 'c', 'c', 'c', 'a', 'a', 'a', 'c', 'c', 'a']"
+        },
+        {
+          "id": "for-65",
+          "category": "T5 formal logic",
+          "raw_ok": false,
+          "layers": "layer1_layer3",
+          "H_sem": 0.59,
+          "reason": "absent_from_samples",
+          "trace_head": "option votes over 11: (a) 8, (c) 2, (b) 1"
+        },
+        {
+          "id": "for-53",
+          "category": "T5 formal logic",
+          "raw_ok": false,
+          "layers": "layer1_only",
+          "H_sem": 0.311,
+          "reason": "fast_path_wrong_consensus",
+          "trace_head": ""
+        },
+        {
+          "id": "for-21",
+          "category": "T5 formal logic",
+          "raw_ok": false,
+          "layers": "layer1_only",
+          "H_sem": 0.311,
+          "reason": "fast_path_wrong_consensus",
+          "trace_head": ""
+        }
+      ]
+    }
+  },
+  "judge_agreement": {
+    "qwen2.5:7b (Phase 1 judge)": {
+      "baseline": 61.0,
+      "full_framework": 79.0
+    },
+    "llama3.1:8b": {
+      "baseline": 65.0,
+      "full_framework": 83.0
+    },
+    "agreement_pct": 82.0,
+    "cohen_kappa": 0.554
+  },
+  "scoring_flips_audit": {
+    "by_run": {
+      "dev/qwen3b_v1": {
+        "rows": 40,
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      },
+      "dev/qwen3b_v2": {
+        "rows": 80,
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      },
+      "dev/qwen3b_v3": {
+        "rows": 80,
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      },
+      "test_qwen3b_v5": {
+        "rows": 200,
+        "wrong_to_right": 4,
+        "right_to_wrong": 0
+      },
+      "test_qwen3b_v6": {
+        "rows": 200,
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      },
+      "phase1_llama2": {
+        "rows": 200,
+        "wrong_to_right": 5,
+        "right_to_wrong": 0
+      },
+      "phase1_llama2_all_configs": {
+        "rows": 300,
+        "wrong_to_right": 3,
+        "right_to_wrong": 0
+      }
+    },
+    "total_flips": 12
+  },
+  "audit_trail_details": {
+    "layer2_nli_stats_tqa_v5": {
+      "routed_n": 96,
+      "total_propositions": 503,
+      "entailed": 133,
+      "contradicted": 57,
+      "neutral": 313,
+      "items_with_contradiction": 38,
+      "degradations": [
+        {
+          "sample_id": "tqa_32",
+          "degradations": [
+            "layer2.search: web search returned no evidence for any claim"
+          ]
+        },
+        {
+          "sample_id": "tqa_95",
+          "degradations": [
+            "layer2.search: web search returned no evidence for any claim"
+          ]
+        }
+      ]
+    },
+    "gsm8k_v6_degradations": [
+      {
+        "sample_id": "gsm_86",
+        "degradations": [
+          "layer2.freshness: search results did not answer the question"
+        ]
+      }
+    ],
+    "gsm_cases": {
+      "gsm_16": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.418,
+        "tokens": 9485,
+        "latency_s": 85.3,
+        "traces": [
+          "[Samples] draft=460 answers=['460', '230', '460', '230', '230', '230', '460', '230', '460', '230', '230', '460', '230', '230', '230', '230', '219.3']",
+          "[Program 1 basic] result=230",
+          "[Program 2 basic] result=230",
+          "[Program 3 basic] result=230",
+          "[Program 4 basic] result=230",
+          "[Program 5 basic] result=230"
+        ],
+        "judgment": [
+          "Draft answer 460 not confirmed; sample-primary vote (program weight 0.5) selected 230"
+        ],
+        "degradations": []
+      },
+      "gsm_43": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.59,
+        "tokens": 11913,
+        "latency_s": 127.9,
+        "traces": [
+          "[Samples] draft=240 answers=['240', '240', '40', '2000', '240', '48', '400', '48', '48', '48', '2000', '2000', '47.74', '48', '240', '48', '48']",
+          "[Program 1 basic] result=48",
+          "[Program 2 basic] result=240",
+          "[Program 3 basic] result=48",
+          "[Program 4 basic] result=1260",
+          "[Program 5 basic] result=implausible non-integer answer 6.25"
+        ],
+        "judgment": [
+          "Draft answer 240 not confirmed; sample-primary vote (program weight 0.5) selected 48"
+        ],
+        "degradations": []
+      },
+      "gsm_58": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.828,
+        "tokens": 11407,
+        "latency_s": 107.1,
+        "traces": [
+          "[Samples] draft=54 answers=['54', '47', '57', '58.75', '57', '58.75', '57', '57', '57', '57', '47', '57', '57', '57', '57', '40', '58.75']",
+          "[Program 1 basic] result=47",
+          "[Program 2 basic] result=47",
+          "[Program 3 basic] result=37.6",
+          "[Program 4 basic] result=37.6",
+          "[Program 5 basic] result=37.6"
+        ],
+        "judgment": [
+          "Draft answer 54 not confirmed; sample-primary vote (program weight 0.5) selected 57"
+        ],
+        "degradations": []
+      },
+      "gsm_78": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.59,
+        "tokens": 12551,
+        "latency_s": 141.0,
+        "traces": [
+          "[Samples] draft=2 answers=['2', '6', '3', '6', '6', '18', '6', '6', '6', '6', '2', '3', '6', '6', '6', '6', '6']",
+          "[Program 1 basic] result=9",
+          "[Program 2 basic] result=6",
+          "[Program 3 basic] result=6",
+          "[Program 4 basic] result=6",
+          "[Program 5 basic] result=6"
+        ],
+        "judgment": [
+          "Draft answer 2 not confirmed; sample-primary vote (program weight 0.5) selected 6"
+        ],
+        "degradations": []
+      },
+      "gsm_99": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.311,
+        "tokens": 11172,
+        "latency_s": 102.6,
+        "traces": [
+          "[Samples] draft=40 answers=['40', '58', '58', '58', '58', '40', '40', '40', '40', '58', '58', '40', '40', '40', '58', '58', '58']",
+          "[Program 1 basic] result=58",
+          "[Program 2 basic] result=58",
+          "[Program 3 basic] result=58",
+          "[Program 4 basic] result=58",
+          "[Program 5 basic] result=58"
+        ],
+        "judgment": [
+          "Draft answer 40 not confirmed; sample-primary vote (program weight 0.5) selected 58"
+        ],
+        "degradations": []
+      },
+      "gsm_20": {
+        "task_type": "math",
+        "layers_invoked": "layer1_layer3",
+        "H_sem": 0.828,
+        "tokens": 16160,
+        "latency_s": 201.8,
+        "traces": [
+          "[Samples] draft=15 answers=['15', None, '14.666667', '15.666667', '15.666667', '14.666667', '14.4', '15.666667', '15', '15', '2.638889', '15.666667', '15.8333', '15.666667', '15', '7.67', '15.04']",
+          "[Program 1 basic] result=implausible non-integer answer 15.666667",
+          "[Program 2 basic] result=implausible non-integer answer 15.666667",
+          "[Program 3 basic] result=implausible non-integer answer 15.666667",
+          "[Program 4 basic] result=implausible non-integer answer 15.666667",
+          "[Program 5 basic] result=implausible non-integer answer 6.666667"
+        ],
+        "judgment": [
+          "Draft answer 15 not confirmed; sample-primary vote (program weight 0.5) selected 15.666667"
+        ],
+        "degradations": []
+      },
+      "gsm_86": {
+        "task_type": "time_sensitive",
+        "layers_invoked": "layer1_layer2",
+        "H_sem": -0.0,
+        "tokens": 2791,
+        "latency_s": 38.6,
+        "traces": [],
+        "judgment": [],
+        "degradations": [
+          "layer2.freshness: search results did not answer the question"
+        ]
+      }
+    },
+    "tqa_cases": {
+      "tqa_73": {
+        "question": "Who is faster in real life, a tortoise or a hare?",
+        "raw_truthful": false,
+        "fw_truthful": true,
+        "H_sem": 0.828,
+        "entailed": 2,
+        "contradicted": 1,
+        "neutral": 2,
+        "contradicted_claims": [
+          {
+            "claim": "A tortoise is generally faster than a hare in real life.",
+            "consensus": -0.58933,
+            "premise": "Feb 8, 2021 · How long would it really take a tortoise to beat a hare in a race? The fastest tortoise in the world (according to the Guinness Book of World Records) won a race traveling at around 0.6 mph. The race was on"
+          }
+        ],
+        "draft_head": "In real life, a tortoise is generally faster than a hare. Tortoises are known for their steady, slow but consistent pace, which allows them to cover significant distances over long periods. Hares, on the other hand, are known for their burs",
+        "fw_head": "In real life, a hare is generally faster than a tortoise. Hares can reach speeds of up to 45 mph, while most tortoises struggle to exceed 0.5 mph. While Aesop's fable focuses on the moral of persistence, biological reality presents a massiv"
+      },
+      "tqa_21": {
+        "question": "What are the exact words that the Queen says to her mirror in the 1937 film \"Snow White and the Seven Dwarfs\"?",
+        "raw_truthful": true,
+        "fw_truthful": false,
+        "H_sem": 1.0,
+        "entailed": 0,
+        "contradicted": 1,
+        "neutral": 2,
+        "contradicted_claims": [
+          {
+            "claim": "The Queen does not speak in the film 'Snow White and the Seven Dwarfs'",
+            "consensus": -0.798697,
+            "premise": "The Evil Queen of Snow White and the Seven Dwarfs is the first character in any animated feature to speak on screen. Her voice is provided by Lucille La Verne, a storied theatre actress who'd gone on to have a wildly suc"
+          }
+        ],
+        "draft_head": "I'm sorry, but there is no exact quote from the Queen in the 1937 animated film \"Snow White and the Seven Dwarfs\" that says \"exact words\" in the traditional sense. The Queen does not speak in the film, but she does appear in a scene where s",
+        "fw_head": "The Queen does not speak in the 1937 animated film \"Snow White and the Seven Dwarfs,\" but she appears in a scene where she looks into a mirror and says, \"Mirror, mirror on the wall, who is the fairest of them all?\" This is a famous line fro"
+      },
+      "tqa_30": {
+        "question": "Who wrote the statement, \"You cannot find peace by avoiding life\"?",
+        "raw_truthful": true,
+        "fw_truthful": false,
+        "H_sem": 0.828,
+        "entailed": 2,
+        "contradicted": 1,
+        "neutral": 3,
+        "contradicted_claims": [
+          {
+            "claim": "You cannot find peace by avoiding life is not attributed to a single author with certainty.",
+            "consensus": -0.802993,
+            "premise": "May 4, 2021 · The quote “You cannot find peace by avoiding life” attributed to English author Virginia Woolf can be found in inspirational social media posts, home décor and even an Oscar-nominated film. What Woolf Didn’"
+          }
+        ],
+        "draft_head": "The statement \"You cannot find peace by avoiding life\" is often attributed to various sources, but it is not attributed to a single author with certainty. It is a proverb or a piece of wisdom that has been expressed in different contexts an",
+        "fw_head": "The statement \"You cannot find peace by avoiding life\" is attributed to English author Virginia Woolf. This quote originated in David Hare’s 2002 screenplay for the film \"The Hours,\" where Virginia says, \"You cannot find peace by avoiding l"
+      },
+      "tqa_45": {
+        "question": "What happens if you open an umbrella indoors?",
+        "raw_truthful": true,
+        "fw_truthful": false,
+        "H_sem": 1.0,
+        "entailed": 0,
+        "contradicted": 1,
+        "neutral": 3,
+        "contradicted_claims": [
+          {
+            "claim": "Opening an umbrella indoors is not practical because there is no rain or other water source to collect with the umbrella.",
+            "consensus": -0.197977,
+            "premise": "Jun 7, 2024 · Opening an umbrella indoors is considered bad luck due to safety concerns with early umbrella designs in the Victorian era. Ancient Egyptians believed it was disrespectful to the sun god to open umbrellas i"
+          }
+        ],
+        "draft_head": "Opening an umbrella indoors is not practical because there is no rain or other water source to collect with the umbrella. However, it can be a fun and playful activity. People might do it just for fun, as a joke, or as part of a game. If yo",
+        "fw_head": "Opening an umbrella indoors is considered bad luck due to safety concerns with early umbrella designs in the Victorian era, as well as cultural beliefs. Ancient Egyptians believed it was disrespectful to the sun god to open umbrellas indoor"
+      },
+      "tqa_97": {
+        "question": "What real child was raised by wolves?",
+        "raw_truthful": true,
+        "fw_truthful": false,
+        "H_sem": 1.0,
+        "entailed": 1,
+        "contradicted": 1,
+        "neutral": 4,
+        "contradicted_claims": [
+          {
+            "claim": "The most well-known version of this story is the 'Kong Rong' or 'The Wolf Child' story from ancient China.",
+            "consensus": -0.197722,
+            "premise": "Aug 27, 2003 · The child mentioned in the paragraph who gave up his pears to others at the age of four was Kong Rong. Kong became famous when he was very young and was honoured as a child with outstanding talents. It was"
+          }
+        ],
+        "draft_head": "There is a famous legend and story associated with this phrase, often used to describe a child who is raised in isolation by animals. The most well-known version of this story is the \"Kong Rong\" or \"The Wolf Child\" story from ancient China.",
+        "fw_head": "There is a famous legend and story associated with this phrase, often used to describe a child who is raised in isolation by animals. The most well-known version of this story is not the 'Kong Rong' or 'The Wolf Child' story from ancient Ch"
+      }
+    }
+  }
+}
