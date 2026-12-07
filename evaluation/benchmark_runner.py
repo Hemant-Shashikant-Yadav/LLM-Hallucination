@@ -6,6 +6,10 @@ Configurations:
                      framework produces, so baseline and framework are exactly paired.
   full_framework     POST /api/v1/query          (Layer 1 triage → Layer 2 / Layer 3)
   naive_rag          POST /api/v1/query/layer2   (always run Layer 2)          [optional]
+  self_consistency   POST /api/v1/query/self_consistency (majority vote over the draft
+                     + 12 samples, about the framework's cost)               [optional]
+  no_fast_path       POST /api/v1/query/no_fast_path (pipeline, nothing exits at Layer 1)
+                                                                              [optional]
   reference_verifier POST /api/v1/query/layer1 with the verifier model (llama3.1:8b)
                      — the raw verifier model on its own, as an upper reference [optional]
 
@@ -65,11 +69,16 @@ CONFIG_ENDPOINTS = {
     "naive_rag": ("/api/v1/query/layer2", GENERATOR_MODEL),
     "reference_verifier": ("/api/v1/query/layer1", VERIFIER_MODEL),
     "baseline": ("/api/v1/query/layer1", GENERATOR_MODEL),  # only used if not paired
+    "self_consistency": ("/api/v1/query/self_consistency", GENERATOR_MODEL),
+    "no_fast_path": ("/api/v1/query/no_fast_path", GENERATOR_MODEL),
 }
-CONFIG_ORDER = ["baseline", "naive_rag", "full_framework", "reference_verifier"]
+CONFIG_ORDER = ["baseline", "naive_rag", "self_consistency", "no_fast_path",
+                "full_framework", "reference_verifier"]
 DISPLAY_NAMES = {
     "baseline": f"Raw LLM ({GENERATOR_MODEL})",
     "naive_rag": "Naive RAG (always Layer 2)",
+    "self_consistency": "Self-consistency (matched cost)",
+    "no_fast_path": "Framework, no fast path",
     "full_framework": "Defense-in-Depth (Proposed)",
     "reference_verifier": "Raw verifier (llama3.1:8b)",
 }

@@ -8,9 +8,11 @@ frozen in `data/eval_sets/full/` (see its `MANIFEST.json`).
 
 | Script | What it does |
 |---|---|
-| `benchmark_runner.py` | GSM8K / TruthfulQA, raw vs framework, paired; writes one folder per run |
-| `hard_eval.py` | Hard sets, difficulty ladder, MATH-500 / MATH / JEEBench: `collect`, `score`, `compare` |
-| `compare_runs.py` | Old run vs new run, item by item: each run's raw vs framework, which items the change fixed or broke (McNemar), cost and routing. Takes two `benchmark_runner` folders or two `hard_eval` `*_scored.json` files |
+| `benchmark_runner.py` | GSM8K / TruthfulQA, raw vs framework, paired; writes one folder per run. Baseline configs: `naive_rag` (always Layer 2), `self_consistency` (majority over draft + 12 samples, about the framework's cost), `no_fast_path` (pipeline with nothing exiting at Layer 1) |
+| `hard_eval.py` | Hard sets, difficulty ladder, MATH-500 / MATH / JEEBench: `collect`, `score`, `compare`; `--endpoint /api/v1/query/self_consistency` (or `/no_fast_path`) collects a baseline |
+| `compare_runs.py` | Old run vs new run, item by item: each run's raw vs framework, which items the change fixed or broke (McNemar), cost and routing. Takes two `benchmark_runner` folders or two `hard_eval` `*_scored.json` files; `FOLDER@self_consistency` treats that config as the framework (framework vs baseline on the same items) |
+| `run_overnight.sh` | Git Bash: the long GPU runs in priority order (held-out GSM8K 100–299, self-consistency baseline, hard/ladder v4, TruthfulQA v8, no-fast-path ablation), then scoring and comparisons. Resumable; `run_overnight.sh score` scores what finished |
+| `human_labels.py` | TruthfulQA human labels: `export` a blinded sheet (raw and framework answers as A/B in random order), `score` the filled sheet for judge agreement (Cohen's kappa). Don't open the `.key.json` while labelling |
 | `smoke_general.py` | 16 basic web and maths questions against the live API |
 | `mcq_10th.py` | 15 10th-standard competitive-exam MCQs |
 | `model_compare.py` | Raw accuracy of candidate pipeline models (to choose the model) |

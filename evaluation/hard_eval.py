@@ -25,7 +25,8 @@ from app.answer_utils import extract_yes_no
 OUT_DIR = Path(__file__).resolve().parent / "results" / "hard_sets_and_ladder"
 _SET = "hard"  # 'hard' (evaluation/hard_sets.py), 'ladder', or a frozen full set below
 # Full test sets frozen in data/eval_sets/full/ (python -m evaluation.export_eval_sets --full)
-FULL_SETS = {"math500": "math500", "math": "math_test", "jeebench": "jeebench"}
+FULL_SETS = {"math500": "math500", "math": "math_test", "jeebench": "jeebench",
+             "strategyqa": "strategyqa_heldout"}  # held-out test of the yes/no verdict check
 
 
 def _sets() -> dict[str, list]:
@@ -48,7 +49,8 @@ def _path(tag: str) -> Path:
     return OUT_DIR / f"{_SET}_{tag}.jsonl"
 
 
-async def collect(api_base: str, tag: str, only: list[str] | None = None) -> None:
+async def collect(api_base: str, tag: str, only: list[str] | None = None,
+                  endpoint: str = "/api/v1/query") -> None:
     OUT_DIR.mkdir(exist_ok=True)
     path = _path(tag)
     done = set()
@@ -64,7 +66,7 @@ async def collect(api_base: str, tag: str, only: list[str] | None = None) -> Non
                 t0 = time.perf_counter()
                 try:
                     resp = await client.post(
-                        f"{api_base}/api/v1/query", json={"prompt": question, "include_audit": True}
+                        f"{api_base}{endpoint}", json={"prompt": question, "include_audit": True}
                     )
                     resp.raise_for_status()
                     body = resp.json()
@@ -82,7 +84,8 @@ async def collect(api_base: str, tag: str, only: list[str] | None = None) -> Non
                     "degradations": pr.get("degradations"),
                     "tokens": pr.get("tokens_generated"),
                     "seconds": round(time.perf_counter() - t0, 1),
-                    "traces": ((pr.get("layer3_result") or {}).get("reasoning_traces") or [])[:1],
+                    "traces": ((pr.get("layer3_result") or {}).get("reasoning_traces") or [])[:1]
+                    + (pr.get("verdict_check") or [])[-1:],
                 }
                 with path.open("a", encoding="utf-8") as fh:
                     fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -205,11 +208,13 @@ def main() -> None:
     ap.add_argument("--api-base", default="http://127.0.0.1:8000")
     ap.add_argument("--set", default="hard", choices=["hard", "ladder", *FULL_SETS])
     ap.add_argument("--only", nargs="+", help="collect only these categories, e.g. 'MATH L5'")
+    ap.add_argument("--endpoint", default="/api/v1/query",
+                    help="API route: /api/v1/query/self_consistency or /no_fast_path for baselines")
     args = ap.parse_args()
     global _SET
     _SET = args.set
     if args.mode == "collect":
-        asyncio.run(collect(args.api_base, args.tag, args.only))
+        asyncio.run(collect(args.api_base, args.tag, args.only, args.endpoint))
     elif args.mode == "score":
         score(args.tag)
     else:

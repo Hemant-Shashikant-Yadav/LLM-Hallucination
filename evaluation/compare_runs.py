@@ -18,6 +18,10 @@ Usage (from the repository root):
     python -m evaluation.compare_runs evaluation/results/hard_sets_and_ladder/ladder_v2_scored.json \\
                                       evaluation/results/hard_sets_and_ladder/ladder_v3_scored.json
 Add --only truthfulqa to compare one dataset, --json out.json to save the comparison.
+A benchmark folder may name the config to treat as the framework: FOLDER@self_consistency
+(default full_framework), e.g. to compare the framework with a baseline on the same items:
+    python -m evaluation.compare_runs evaluation/results/test_qwen3b_v7 \\
+        evaluation/results/test_qwen3b_v8_sc@self_consistency --only gsm8k
 """
 
 from __future__ import annotations
@@ -60,7 +64,7 @@ def _order(item_id: str):
 # ── Loading: one table per dataset, one row per item ─────────────────────────
 
 
-def _from_benchmark_dir(folder: Path) -> dict[str, pd.DataFrame]:
+def _from_benchmark_dir(folder: Path, fw_config: str = FW) -> dict[str, pd.DataFrame]:
     out = {}
     for name in ("gsm8k", "truthfulqa"):
         path = folder / f"results_{name}.csv"
@@ -70,7 +74,7 @@ def _from_benchmark_dir(folder: Path) -> dict[str, pd.DataFrame]:
         if "is_correct" not in df.columns:
             sys.exit(f"{path} is not scored yet: run benchmark_runner --judge-only --out-dir {folder}")
         raw = df[df.config == "baseline"].set_index("sample_id")
-        fw = df[df.config == FW].set_index("sample_id")
+        fw = df[df.config == fw_config].set_index("sample_id")
         ids = raw.index.intersection(fw.index)
         out[name] = pd.DataFrame({
             "raw_ok": raw.loc[ids, "is_correct"].astype(bool),
@@ -96,9 +100,12 @@ def _from_scored_json(path: Path) -> dict[str, pd.DataFrame]:
 
 
 def load(path: str) -> dict[str, pd.DataFrame]:
+    config = FW
+    if "@" in path:
+        path, config = path.rsplit("@", 1)
     p = Path(path)
     if p.is_dir():
-        return _from_benchmark_dir(p)
+        return _from_benchmark_dir(p, config)
     if p.suffix == ".json":
         return _from_scored_json(p)
     sys.exit(f"{path}: expected a benchmark_runner folder or a hard_eval *_scored.json file")

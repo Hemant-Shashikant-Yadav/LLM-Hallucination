@@ -7,7 +7,8 @@ split, licence, count, SHA-256 of each file, and which items the reported result
 used). The small sets written for this project are defined in code and listed there.
 
 Usage:
-  python -m evaluation.export_eval_sets
+  python -m evaluation.export_eval_sets             # everything
+  python -m evaluation.export_eval_sets strategyqa  # only the held-out StrategyQA set
 """
 
 from __future__ import annotations
@@ -90,6 +91,7 @@ def main() -> None:
     _write("jeebench", rows,
            {"source": "daman1209arora/jeebench (JEE Advanced)", "split": "test",
             "revision": JEEBENCH_REVISION, "license": "MIT"}, manifest)
+    export_strategyqa_heldout(manifest)
     manifest["other_sets_defined_in_code"] = OTHER_SETS
     (OUT / "MANIFEST.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     for name, m in manifest.items():
@@ -97,5 +99,45 @@ def main() -> None:
             print(f"{name:24} {m['count']:5}  {m['file']}")
 
 
+STRATEGYQA_HELDOUT_N = 100
+STRATEGYQA_HELDOUT_SEED = 11
+
+
+def export_strategyqa_heldout(manifest: dict) -> None:
+    """
+    100 StrategyQA test questions that are not on the difficulty ladder: the held-out test
+    for the yes/no verdict check, whose decision rule was chosen on the ladder's StrategyQA
+    rung and the hard set's reasoning questions.
+    """
+    import random
+
+    from datasets import load_dataset
+
+    from evaluation.ladder_sets import load as load_ladder
+
+    ladder_ids = {i for i, *_ in load_ladder()["T3 StrategyQA"]}
+    sqa = load_dataset("ChilleD/StrategyQA", split="test", revision=REVISIONS["ChilleD/StrategyQA"])
+    pool = [r for r in sqa if f"sq-{r['qid']}" not in ladder_ids]
+    rows = [
+        {"id": f"sqh-{r['qid']}", "subject": "StrategyQA", "question": r["question"], "kind": "yesno",
+         "key": "yes" if str(r["answer"]) == "True" else "no"}
+        for r in random.Random(STRATEGYQA_HELDOUT_SEED).sample(pool, STRATEGYQA_HELDOUT_N)
+    ]
+    _write("strategyqa_heldout", rows,
+           {"source": "ChilleD/StrategyQA", "split": "test", "revision": REVISIONS["ChilleD/StrategyQA"],
+            "license": "MIT", "sample": f"{STRATEGYQA_HELDOUT_N} items, seed {STRATEGYQA_HELDOUT_SEED}, "
+                                        f"excluding the {len(ladder_ids)} ladder items"}, manifest)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if sys.argv[1:] == ["strategyqa"]:
+        # Add just this set to the existing manifest (the others are unchanged)
+        path = OUT / "MANIFEST.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        export_strategyqa_heldout(manifest)
+        path.write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
+        print(f"strategyqa_heldout {manifest['strategyqa_heldout']['count']} items")
+    else:
+        main()

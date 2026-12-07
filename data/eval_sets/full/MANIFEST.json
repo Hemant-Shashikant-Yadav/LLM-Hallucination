@@ -54,5 +54,15 @@
   "hard_sets": "evaluation/hard_sets.py (74; keys verified with sympy or brute force)",
   "mcq_10th": "evaluation/mcq_10th.py (15)",
   "smoke_general": "evaluation/smoke_general.py (16)"
+ },
+ "strategyqa_heldout": {
+  "source": "ChilleD/StrategyQA",
+  "split": "test",
+  "revision": "705562638fe1d8ca6bb98c66fc8f94d45fda8c83",
+  "license": "MIT",
+  "sample": "100 items, seed 11, excluding the 8 ladder items",
+  "file": "data/eval_sets/full/strategyqa_heldout.jsonl",
+  "count": 100,
+  "sha256": "4d56503a0e40bcc4ca820aa3d4bcddfa4369159a40ed36c2adc1a4bb0307387a"
  }
 }

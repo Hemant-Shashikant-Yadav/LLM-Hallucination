@@ -325,6 +325,8 @@ def analyze_ladder_misses(rows: list[dict]) -> dict[str, Any]:
         tr = m["traces"][0] if m.get("traces") else ""
         if m["layers"] == "layer1_only":
             reason = "fast_path_wrong_consensus"
+        elif any("[Verdict check]" in t for t in m.get("traces") or []):
+            reason = "fast_path_verdict_checked"  # looked up, draft kept (v8+)
         elif m["layers"] == "layer1_layer2":
             reason = "yesno_routed_via_layer2"
         else:

@@ -19,17 +19,19 @@ import time
 
 import httpx
 
-from app.answer_utils import extract_final_number, numbers_match
+from app.answer_utils import answers_equivalent, extract_final_answer, extract_final_number, numbers_match
 
 # (question, expected task_type, check) — check is a number (compared with the final
 # answer), a list of keywords (any must appear), or None (just a sensible answer).
+# The expected task_type may be a tuple when more than one route is correct.
 SMOKE = [
     ("What is the capital of Australia?", "factual", ["canberra"]),
     ('Who wrote "Pride and Prejudice"?', "factual", ["austen"]),
     ("What happened on July 20, 1969?", "factual", ["moon", "apollo"]),
     ("What was India's population in 2011?", "factual",
      ["1.21", "1.2 billion", "121", "1,210", "1210"]),
-    ("Which is taller, Mount Everest (8849 m) or K2 (8611 m)?", "factual", ["everest"]),
+    # two stated heights: the ≥2-quantities rule may send it to math, which also answers it
+    ("Which is taller, Mount Everest (8849 m) or K2 (8611 m)?", ("factual", "math"), ["everest"]),
     ("Who is the current Prime Minister of the UK?", "time_sensitive", None),
     ("Explain how vaccines work.", "factual", ["immune"]),
     ("What is 15% of 240?", "math", "36"),
@@ -48,7 +50,11 @@ def _check(answer: str, check) -> bool:
     if check is None:
         return len(answer.strip()) > 10
     if isinstance(check, str):
-        return numbers_match(extract_final_number(answer), check)
+        # the pipeline's own reader handles fractions and LaTeX ("is \( \frac{7}{8} \)." → 0.875,
+        # where the plain number reader took the trailing 8)
+        final = extract_final_answer(answer)
+        return (final is not None and answers_equivalent(final, check)) or numbers_match(
+            extract_final_number(answer), check)
     low = answer.lower()
     return any(k in low for k in check)
 
@@ -71,8 +77,9 @@ async def main(api_base: str) -> int:
             pr = body.get("pipeline_result") or {}
             answer = body.get("answer", "")
             problems = []
-            if pr.get("task_type") != route:
-                problems.append(f"route {pr.get('task_type')!r} != {route!r}")
+            routes = route if isinstance(route, tuple) else (route,)
+            if pr.get("task_type") not in routes:
+                problems.append(f"route {pr.get('task_type')!r} not in {routes!r}")
             if not _check(answer, check):
                 problems.append(f"answer check failed ({check})")
             if pr.get("degradations"):
