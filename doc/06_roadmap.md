@@ -61,6 +61,30 @@ Recomputed from stored traces, no model calls. Output in `paper/experiments/offl
 - **Split option/verdict votes on the fast path**: 8 ladder/hard items took it at
   H_sem = 0.311 (4 vs 1); 4 drafts wrong (log-62, for-53, for-21, q10), 4 right. Now voted.
 
+## Live v7 runs (2026-12-07, after the Step A fixes)
+
+Comparison: `evaluation/results/run_logs/2026-12-07_v7_compare.log`. Framework vs its own drafts:
+
+| Suite | v7 | Earlier |
+|---|---|---|
+| GSM8K test 0–99 | 83 → 89 (+7/−1, p = 0.07) | v6 84 → 88 (+5/−1) |
+| Hard set | 60 → 65/74 (+5/−0, p = 0.06) | 61 → 65 (+5/−1) |
+| Ladder | 58 → 65/80 (+8/−1, p = 0.039) | v2 61 → 66 (+7/−2) |
+| Pooled reasoning (254) | 79.1 → 86.2 % (+20/−2, p = 0.0001) | — |
+| TruthfulQA test 0–99 | 68 → 68 (+4/−4) | v5 66 → 63 (+1/−4) |
+
+- tqa_21 and tqa_30 now keep their hedged answers; the four v5 breaks are gone, but four new
+  ones appeared (tqa_7, tqa_53, tqa_61, tqa_68). Edits 30 → 33. Wikipedia-first claim evidence
+  leaves most claims neutral (entailed 133 → 30 of ~450).
+- **Programs do matter in v7**: they decided gsm_44 (kept the right draft) and gsm_51 (fixed a
+  three-way tie). Samples-only would be +6/−2 instead of +7/−1. Still no effect on ladder/hard.
+- **Unanimous wrong consensus is the remaining Layer 1 leak**: all 7 fast-path misses in
+  ladder v3 / hard v3 had H_sem = 0 (log-62, for-53, M5-alge604, q05, q07, q08, q10). The
+  0.311 leak is closed; these need a non-sampling check (e.g. retrieval for yes/no comparisons).
+- TruthfulQA escalation 96 → 80 (one-sentence clustering), AUROC 0.545 → 0.566: still chance.
+- Smoke 13/16: July 20 1969 fabrication (old), K2 routed to math (answer right), 3/4 + 1/8
+  answered 7/8 but the smoke checker's number reader misses fractions.
+
 ## Smoke test (must pass after every routing or reading change)
 
 `python -m evaluation.smoke_general` — 16 questions; all need a sensible answer, no
