@@ -1,0 +1,19 @@
+[17:25:24] START checks
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[17:25:48] server healthy
+[17:25:48] START smoke
+[17:31:05] END smoke (exit 1)
+[17:31:05] START hard_yn
+[17:36:21] END hard_yn (exit 0)
+[17:36:21] START ladder_yn
+[17:41:15] END ladder_yn (exit 0)
+[17:41:16] START gsm_base
+[17:57:32] END gsm_base (exit 0)
+[17:57:32] stopping server
+[17:57:32] START score_hard
+[17:57:34] END score_hard (exit 0)
+[17:57:34] START score_ladder
+[17:57:51] END score_ladder (exit 0)
+[17:57:51] START score_gsm
+[17:58:00] END score_gsm (exit 0)
+[17:58:00] ALL DONE

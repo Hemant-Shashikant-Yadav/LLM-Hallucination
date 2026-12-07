@@ -1,0 +1,6 @@
+
+v4check: category       n     raw  framework  fixed  broken  avg s
+         T3 StrategyQA   8   6/8       7/8         1       0     37
+         ALL            8   6/8       7/8         1       0     37
+
+framework wrong: sq-debac3970a4fc11774fd

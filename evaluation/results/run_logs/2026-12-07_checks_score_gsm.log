@@ -1,0 +1,38 @@
+[32m17:57:59.680[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\checks_baselines[0m
+
+================================================================================
+  GSM8K summary
+================================================================================
+dataset                                       gsm8k             gsm8k           gsm8k           gsm8k
+config                                     baseline  self_consistency    no_fast_path  full_framework
+n                                                 5                 5               5               5
+is_correct_pct                                100.0             100.0           100.0           100.0
+is_correct_ci95                      [100.0, 100.0]    [100.0, 100.0]  [100.0, 100.0]  [100.0, 100.0]
+is_correct_legacy_pct                         100.0             100.0           100.0           100.0
+is_correct_legacy_ci95               [100.0, 100.0]    [100.0, 100.0]  [100.0, 100.0]  [100.0, 100.0]
+avg_latency_s                                  5.83             67.73           77.34           47.34
+avg_tokens                                    385.2            4880.8          8842.6          4767.8
+is_correct_delta_vs_baseline                    NaN               0.0             0.0             0.0
+is_correct_mcnemar_p                            NaN               1.0             1.0             1.0
+is_correct_legacy_delta_vs_baseline             NaN               0.0             0.0             0.0
+is_correct_legacy_mcnemar_p                     NaN               1.0             1.0             1.0
+
+Routing breakdown (full_framework):
+    triage_decision  n  framework_acc  baseline_acc  changed  mean_entropy
+reasoning_uncertain  2            1.0           1.0      0.0         0.451
+               safe  3            1.0           1.0      0.0         0.000
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=5)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 100.000000 & [100.0, 100.0] & 5.830000 & 385.200000 \\
+Self-consistency (matched cost) & 100.000000 & [100.0, 100.0] & 67.730000 & 4880.800000 \\
+Framework, no fast path & 100.000000 & [100.0, 100.0] & 77.340000 & 8842.600000 \\
+Defense-in-Depth (Proposed) & 100.000000 & [100.0, 100.0] & 47.340000 & 4767.800000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

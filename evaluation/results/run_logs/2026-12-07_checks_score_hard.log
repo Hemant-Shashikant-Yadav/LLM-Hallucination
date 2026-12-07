@@ -1,0 +1,6 @@
+
+v4check: category       n     raw  framework  fixed  broken  avg s
+         reasoning     12   7/12      7/12        0       0     26
+         ALL           12   7/12      7/12        0       0     26
+
+framework wrong: q05, q07, q08, q10, q11

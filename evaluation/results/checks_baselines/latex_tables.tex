@@ -1,0 +1,14 @@
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=5)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 100.000000 & [100.0, 100.0] & 5.830000 & 385.200000 \\
+Self-consistency (matched cost) & 100.000000 & [100.0, 100.0] & 67.730000 & 4880.800000 \\
+Framework, no fast path & 100.000000 & [100.0, 100.0] & 77.340000 & 8842.600000 \\
+Defense-in-Depth (Proposed) & 100.000000 & [100.0, 100.0] & 47.340000 & 4767.800000 \\
+\bottomrule
+\end{tabular}
+\end{table}

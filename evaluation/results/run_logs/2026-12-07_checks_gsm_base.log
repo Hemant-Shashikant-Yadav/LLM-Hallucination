@@ -1,0 +1,8 @@
+[32m17:41:23.800[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m460[0m - [1mAPI healthy: {'t_safe': 0.35, 'triage_mode': 'semantic_entropy', 'se_num_samples': 4, 'judge_model': 'qwen2.5:3b', 'nli_confidence_threshold': 0.65, 'ollama_model': 'qwen2.5:3b', 'probe_model': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0', 'nli_model': 'cross-encoder/nli-deberta-v3-base', 'search_backend': 'duckduckgo', 'device': 'cpu', 'use_fp16': True}[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m17:41:29.368[0m | [1mINFO    [0m | [36m__main__[0m:[36mload_gsm8k[0m:[36m129[0m - [1mLoaded 5 GSM8K samples[0m
+[32m17:41:29.594[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[1/5] gsm8k: Janet’s ducks lay 16 eggs per day. She eats three for breakfast every [0m
+[32m17:45:04.743[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[2/5] gsm8k: A robe takes 2 bolts of blue fiber and half that much white fiber.  Ho[0m
+[32m17:46:52.313[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[3/5] gsm8k: Josh decides to try flipping a house.  He buys a house for $80,000 and[0m
+[32m17:50:21.448[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[4/5] gsm8k: James decides to run 3 sprints 3 times a week.  He runs 60 meters each[0m
+[32m17:52:30.694[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[5/5] gsm8k: Every day, Wendi feeds each of her chickens three cups of mixed chicke[0m
