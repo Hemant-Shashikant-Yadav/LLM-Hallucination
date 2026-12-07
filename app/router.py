@@ -40,6 +40,7 @@ from app.layer2_nli_rag.nli_verifier import NLIVerifier
 from app.layer2_nli_rag.proposition_parser import PropositionParser
 from app.layer2_nli_rag.reviser import EvidenceReviser
 from app.layer2_nli_rag.search_retriever import SearchRetriever
+from app.layer2_nli_rag.verdict_checker import VerdictChecker
 from app.layer3_halluclean.executor import HalluCleanExecutor
 from app.layer3_halluclean.judge import HalluCleanJudge
 from app.layer3_halluclean.planner import HalluCleanPlanner
@@ -104,6 +105,7 @@ class DefenseInDepthRouter:
             device=settings.device,
         )
         self._reviser = EvidenceReviser(self._judge_ollama)
+        self._verdict_checker = VerdictChecker(self._judge_ollama, self._search_retriever)
 
         # Layer 1 (primary): sampled semantic entropy over the generator
         self._se_triage = SemanticEntropyTriage(self._ollama, self._nli_verifier)
@@ -279,6 +281,10 @@ class DefenseInDepthRouter:
             return await self._process_forced_layer(
                 request, draft_response, draft_result, start
             )
+        if request.baseline == "self_consistency":
+            return await self._process_self_consistency(
+                request, draft_response, draft_result, start
+            )
 
         # Step 2a: What kind of question is this? (math / factual / time_sensitive)
         async with stage("layer1.task_route") as out:
@@ -304,6 +310,12 @@ class DefenseInDepthRouter:
                 extract_final_answer(draft_response), exact.value
             ):
                 triage_result.decision = TriageDecision.REASONING_UNCERTAIN
+            if request.baseline == "no_fast_path" and triage_result.decision == TriageDecision.SAFE:
+                # Ablation: verify everything, so the cost and accuracy of triage show
+                triage_result.decision = (
+                    TriageDecision.REASONING_UNCERTAIN if task_type == "math"
+                    else TriageDecision.KNOWLEDGE_UNCERTAIN
+                )
             out.update(
                 decision=triage_result.decision.value,
                 H_sem=round(triage_result.semantic_entropy, 4),
@@ -312,14 +324,27 @@ class DefenseInDepthRouter:
         # Step 3: Route based on triage decision
         if triage_result.decision == TriageDecision.SAFE:
             # Fast path — bypass external verification
+            answer, layers, check_traces = draft_response, PipelineLayer.LAYER1_ONLY, []
+            if (settings.verdict_check and task_type == "factual"
+                    and is_yes_no_question(request.prompt) and extract_yes_no(draft_response)):
+                # All samples agree on a yes/no verdict: the one case sampling cannot
+                # check (every remaining fast-path miss was such a unanimous wrong
+                # verdict), so look the facts up before answering
+                async with stage("verdict_check") as out:
+                    check = await self._verdict_checker.check(request.prompt, draft_response)
+                    out.update(changed=check.changed)
+                answer, check_traces = check.answer, check.traces
+                layers = PipelineLayer.LAYER1_LAYER2
             total_ms = (time.perf_counter() - start) * 1000
 
             pipeline_result = PipelineResult(
                 query=request.prompt,
-                layers_invoked=PipelineLayer.LAYER1_ONLY,
+                layers_invoked=layers,
                 triage_result=triage_result,
-                final_answer=draft_response,
+                final_answer=answer,
                 total_latency_ms=total_ms,
+                layer_answer_changed=answer != draft_response,
+                verdict_check=check_traces,
                 **self._cost_fields(draft_result),
             )
 
@@ -331,7 +356,7 @@ class DefenseInDepthRouter:
             )
 
             return QueryResponse(
-                answer=draft_response,
+                answer=answer,
                 pipeline_result=pipeline_result if request.include_audit else None,
             )
 
@@ -736,6 +761,78 @@ class DefenseInDepthRouter:
         return QueryResponse(
             answer=layer3_result.refined_response,
             pipeline_result=pipeline_result if request.include_audit else None,
+        )
+
+    # -------------------------------------------------------------------------
+    # Baseline: self-consistency at matched cost (for the paper's comparison)
+    # -------------------------------------------------------------------------
+
+    async def _process_self_consistency(
+        self, request, draft_response, draft_result, start
+    ) -> QueryResponse:
+        """
+        Plain self-consistency: the greedy draft plus `sc_baseline_samples` samples, the
+        most common answer wins and a tie keeps the draft's. No triage, retrieval or
+        programs. Answers with nothing to vote on (open text) return the draft.
+        """
+        from app.models.schemas import TriageResult
+
+        sc_start = time.perf_counter()
+        options = parse_options(request.prompt)
+        if options:
+            key = lambda t: extract_choice(t, options)  # noqa: E731
+        elif is_yes_no_question(request.prompt):
+            key = extract_yes_no
+        else:
+            key = extract_final_answer
+        async with stage("baseline.self_consistency", n=settings.sc_baseline_samples) as out:
+            samples = await self._se_triage.sample(
+                request.prompt, request.model, n=settings.sc_baseline_samples,
+                seed_base=1000, max_tokens=math_sample_tokens(request.prompt),
+            )
+            out.update(usable=len(samples))
+        candidates = [draft_response, *samples]
+        keys = [key(c) for c in candidates]
+        if key is extract_final_answer:
+            keys = canonicalize(keys)  # 7/8 and 0.875 are one answer
+        counts = Counter(k for k in keys if k is not None)
+        winner = keys[0]
+        if counts:
+            top = counts.most_common(1)[0][1]
+            leaders = [k for k, v in counts.items() if v == top]
+            if winner not in leaders and len(leaders) == 1:
+                winner = leaders[0]
+        refined = draft_response if winner == keys[0] else candidates[keys.index(winner)]
+        votes = ", ".join(f"{k} x{v}" for k, v in counts.most_common()) or "no answer read"
+        graph = ExecutionGraph(
+            query=request.prompt,
+            steps=[PlanNode(step_id=1, description="Majority vote over samples",
+                            dependencies=[], status="completed", output=votes)],
+            total_steps=1,
+        )
+        changed = winner != keys[0]
+        layer3_result = Layer3Result(
+            execution_graph=graph,
+            reasoning_traces=[f"[SC baseline] draft={keys[0]} answers={keys}"],
+            judgment=JudgmentResult(
+                is_consistent=not changed,
+                violations=[f"draft {keys[0]}; majority {winner}"] if changed else [],
+                confidence=counts[winner] / len(candidates) if winner in counts else 0.0,
+            ),
+            refined_response=refined,
+            latency_ms=0.0,
+        )
+        triage = TriageResult(
+            decision=TriageDecision.REASONING_UNCERTAIN,
+            semantic_entropy=0.0,
+            hallucination_probability=0.5,
+            error_classification=None,
+            threshold_used=settings.t_safe,
+            draft_response=draft_response,
+            latency_ms=0.0,
+        )
+        return self._finish_layer3(
+            request, draft_response, draft_result, triage, start, sc_start, graph, layer3_result,
         )
 
     # -------------------------------------------------------------------------

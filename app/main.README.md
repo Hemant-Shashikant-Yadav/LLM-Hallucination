@@ -19,8 +19,9 @@ Run it with `uvicorn app.main:app --port 8000` (or `python -m app.main`).
 | 144–159 | **`_ready_router`**: used by every query endpoint. 503 if no router exists; if start-up initialization failed, it retries once and returns 503 with the reason if it fails again. This is why a slow Ollama start no longer breaks the server permanently. |
 | 162–175 | **`POST /api/v1/query`**: the main entry. Runs the full pipeline (Layer 1 triage, then Layer 2 or Layer 3) and returns `QueryResponse`. Any exception is logged with its stack trace and returned as HTTP 500 with the message. |
 | 178–226 | **`/query/layer1`, `/layer2`, `/layer3`**: same as `/query` but set `request.force_layer` so the router skips triage and runs one layer only. Used for ablations and benchmarking. |
-| 234–248 | `run_server`: starts Uvicorn with host, port, reload (debug) and log level from settings. Entry point of the `did-serve` command in `pyproject.toml`. |
-| 251–252 | Allows `python -m app.main`. |
+| 229–262 | **`/query/self_consistency`, `/query/no_fast_path`** (paper baselines): set `request.baseline`. The first is a majority vote over the draft and 12 samples, no triage or verification (about the framework's cost); the second is the full pipeline with the Layer 1 fast path off. |
+| 270–284 | `run_server`: starts Uvicorn with host, port, reload (debug) and log level from settings. Entry point of the `did-serve` command in `pyproject.toml`. |
+| 287–288 | Allows `python -m app.main`. |
 
 **Request body** (`QueryRequest`): `prompt` (required), `model` (defaults to `DID_OLLAMA_MODEL`),
 `include_audit` (return the full `PipelineResult` trace), `force_layer`.

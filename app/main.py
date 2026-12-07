@@ -226,6 +226,42 @@ async def process_layer3(request: QueryRequest) -> QueryResponse:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
+@app.post("/api/v1/query/self_consistency", response_model=QueryResponse)
+async def process_self_consistency(request: QueryRequest) -> QueryResponse:
+    """
+    Baseline — self-consistency at about the framework's cost.
+
+    Majority vote over the greedy draft and `sc_baseline_samples` samples, with no
+    triage, retrieval or programs (for the compute-matched comparison).
+    """
+    router = await _ready_router()
+
+    request.baseline = "self_consistency"
+    try:
+        return await router.process_query(request)
+    except Exception as exc:
+        logger.exception("Self-consistency baseline error: {}", exc)
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/query/no_fast_path", response_model=QueryResponse)
+async def process_no_fast_path(request: QueryRequest) -> QueryResponse:
+    """
+    Ablation — the full pipeline with the Layer 1 fast path switched off.
+
+    Every query is verified (Layer 2, Layer 3 or the option/verdict vote), which
+    measures what triage saves and whether it costs accuracy.
+    """
+    router = await _ready_router()
+
+    request.baseline = "no_fast_path"
+    try:
+        return await router.process_query(request)
+    except Exception as exc:
+        logger.exception("No-fast-path ablation error: {}", exc)
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
 # ---------------------------------------------------------------------------
 # Server Runner
 # ---------------------------------------------------------------------------

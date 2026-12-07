@@ -344,6 +344,37 @@ class FrameworkSettings(BaseSettings):
             "instead of Layer 2's web edit, which rewrote a correct 'no' on the ladder."
         ),
     )
+    verdict_check: bool = Field(
+        default=True,
+        description=(
+            "A factual yes/no answer on the fast path (all samples agree) is looked up before "
+            "it is returned: the facts it depends on are searched and the model re-answers "
+            "from them. All 7 remaining fast-path misses on the hard set and ladder (v3) were "
+            "unanimous wrong verdicts that no entropy threshold can catch."
+        ),
+    )
+    verdict_check_samples: int = Field(
+        default=3,
+        ge=1,
+        le=6,
+        description="Evidence-based answers drawn; a majority against the draft replaces it.",
+    )
+    verdict_check_queries: int = Field(
+        default=3,
+        ge=1,
+        le=5,
+        description="Fact searches planned per yes/no question in the verdict check.",
+    )
+    sc_baseline_samples: int = Field(
+        default=12,
+        ge=1,
+        le=40,
+        description=(
+            "Samples for the self-consistency baseline (/api/v1/query/self_consistency): "
+            "majority vote over the draft plus this many samples, no triage. 12 matches the "
+            "framework's mean token cost on GSM8K (~12.5x a draft)."
+        ),
+    )
     verify_advanced_math: bool = Field(
         default=True,
         description=(

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import time
 from enum import Enum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -80,6 +80,14 @@ class QueryRequest(BaseModel):
     include_audit: bool = Field(
         default=True,
         description="Include detailed audit trail in response",
+    )
+    baseline: Literal["self_consistency", "no_fast_path"] | None = Field(
+        default=None,
+        description=(
+            "Comparison runs for the paper: 'self_consistency' = majority vote over the draft "
+            "and sc_baseline_samples samples, no triage or verification; 'no_fast_path' = the "
+            "full pipeline but nothing exits at Layer 1. None = the normal pipeline."
+        ),
     )
 
 
@@ -385,6 +393,10 @@ class PipelineResult(BaseModel):
     degradations: list[str] = Field(
         default_factory=list,
         description="Stages that fell back instead of running normally ('stage: reason')",
+    )
+    verdict_check: list[str] = Field(
+        default_factory=list,
+        description="Trace of the yes/no look-up check on the fast path (empty if it did not run)",
     )
     timestamp: float = Field(default_factory=time.time)
 

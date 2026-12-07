@@ -32,11 +32,13 @@ prefix `DID_` and the field name in capitals: `t_safe` → `DID_T_SAFE`. Import 
 | 304–319 | Token budgets for maths samples: 1,024 normal, 1,536 advanced. Cut-off samples are dropped, so short limits silenced hard questions. |
 | 320–330 | `question_search_retries` (2): retry the question search when DuckDuckGo returns nothing. |
 | 331–346 | `mcq_vote`, `yes_no_vote`: uncertain non-maths multiple-choice and yes/no questions are settled by a vote over the samples instead of Layer 2. |
-| 347–353 | `verify_advanced_math`: calculus, matrices, probability, counting never take the fast path. |
-| 354–366 | Old plan-and-judge Layer 3 options (executor mode, temperature). |
-| 371–382 | **Ollama**: server URL, `ollama_model` (pipeline model), `ollama_judge_model` (its in-pipeline judging role; set equal to the pipeline model). |
-| 383–417 | Call limits: timeout 600 s, context window 4,096 tokens, 1 request at a time (matches Ollama's parallelism), 2 retries on transient errors, keep the model loaded 10 minutes. |
-| 418–424 | `ollama_think`: send `think=false` to thinking models so samples stay short. |
-| 429–432 | API server host, port, debug reload, log level. |
-| 437–440 | Default folder for evaluation output. |
-| 444 | `settings`: the single instance everyone imports. |
+| 347–366 | `verdict_check` (on), `verdict_check_samples` (3), `verdict_check_queries` (3): a factual yes/no answer on the fast path is looked up before it is returned (`verdict_checker.py`); it is replaced when most evidence-based answers (2 of 3) give the other verdict. |
+| 368–377 | `sc_baseline_samples` (12): samples in the self-consistency baseline (`/api/v1/query/self_consistency`), about the framework's GSM8K token cost. |
+| 378–384 | `verify_advanced_math`: calculus, matrices, probability, counting never take the fast path. |
+| 385–397 | Old plan-and-judge Layer 3 options (executor mode, temperature). |
+| 402–413 | **Ollama**: server URL, `ollama_model` (pipeline model), `ollama_judge_model` (its in-pipeline judging role; set equal to the pipeline model). |
+| 414–448 | Call limits: timeout 600 s, context window 4,096 tokens, 1 request at a time (matches Ollama's parallelism), 2 retries on transient errors, keep the model loaded 10 minutes. |
+| 449–455 | `ollama_think`: send `think=false` to thinking models so samples stay short. |
+| 460–463 | API server host, port, debug reload, log level. |
+| 468–471 | Default folder for evaluation output. |
+| 475 | `settings`: the single instance everyone imports. |
