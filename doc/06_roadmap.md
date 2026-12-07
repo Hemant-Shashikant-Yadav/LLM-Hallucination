@@ -85,6 +85,31 @@ Comparison: `evaluation/results/run_logs/2026-12-07_v7_compare.log`. Framework v
 - Smoke 13/16: July 20 1969 fabrication (old), K2 routed to math (answer right), 3/4 + 1/8
   answered 7/8 but the smoke checker's number reader misses fractions.
 
+## Code for the reviewer items (2026-12-07, v8 = v7 + verdict check)
+
+- **Verdict check** (`app/layer2_nli_rag/verdict_checker.py`, `verdict_check` on): a factual
+  yes/no answer on the fast path is looked up (facts as searches, Wikipedia first, 3 answers
+  from the evidence without the draft); a majority against the draft replaces it. Targets the
+  unanimous wrong verdicts (q05, q07, q08, q10). Development run on the 20 hard-set/ladder
+  yes/no questions: nothing broken; the all-agree rule fixed none (look-ups split 2:1 for the
+  right answer on q07, q08, q10), so the rule is now majority, chosen on those 20 items.
+  Held-out test: `data/eval_sets/full/strategyqa_heldout.jsonl` (100 StrategyQA, not on the
+  ladder), `hard_eval --set strategyqa`.
+- **Baselines**: `/api/v1/query/self_consistency` (draft + 12 samples, majority; 4,881 tokens
+  per GSM8K question vs the framework's 4,768) and `/api/v1/query/no_fast_path` (triage
+  ablation). Runner configs `self_consistency`, `no_fast_path`; `hard_eval --endpoint`;
+  `compare_runs FOLDER@config`.
+- **Smoke checker** reads fractions with the pipeline's reader and accepts either route for
+  the Everest/K2 question: smoke 15/16 (only the July 20 1969 fabrication fails).
+- **Human labels**: `evaluation/human_labels.py`; blinded sheet for 100 TruthfulQA v7
+  questions in `evaluation/results/human_labels/tqa_v7_sheet.csv` (fill A/B with 1/0, don't
+  open the `.key.json`), then `score`.
+- **Overnight**: `bash evaluation/run_overnight.sh` (Git Bash), ~13.5 h in priority order:
+  held-out GSM8K 100–299, self-consistency, StrategyQA held-out, hard v4, ladder v4,
+  TruthfulQA v8, no-fast-path. Resumable; `run_overnight.sh score` scores what finished.
+- Not done: a second 3B model (needs `ollama pull llama3.2:3b`), Layer 2 claim coverage
+  (TruthfulQA stays a documented negative result for now).
+
 ## Smoke test (must pass after every routing or reading change)
 
 `python -m evaluation.smoke_general` — 16 questions; all need a sensible answer, no

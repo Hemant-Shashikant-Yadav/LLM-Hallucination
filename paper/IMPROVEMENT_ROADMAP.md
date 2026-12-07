@@ -150,3 +150,19 @@ What this settles and what it doesn't:
 - **P2.1 closed the 0.311 leak, but not the targets.** `log-62`, `for-53`, `q10` (and `q08`) are now unanimous wrong (H = 0). All 7 remaining fast-path misses are unanimous; a non-sampling check is needed.
 - **Programs matter a little in v7**: they decided `gsm_44` and `gsm_51` (+7/−1 vs +6/−2 without them). §5's "programs change no outcome" holds for v6, ladder and hard only.
 - **Still open from §3**: B1 (GSM8K N ≥ 400), B3 (compute-matched self-consistency and naive-RAG rows), B5 (second 3B model), and full TruthfulQA N = 817.
+
+---
+
+## 7. Code for the reviewer items (2026-12-07, v8)
+
+| §-ref | Item | Status |
+|---|---|---|
+| B3 | Compute-matched self-consistency baseline | **Code done**: `/api/v1/query/self_consistency` (draft + 12 samples, majority). Same token cost as the framework on GSM8K (4,881 vs 4,768 per question). Overnight run on GSM8K 0–99. |
+| B3 | Triage ablation | **Code done**: `/api/v1/query/no_fast_path` (8,843 tokens per GSM8K question). Overnight run on GSM8K 0–99. |
+| B1 | Fresh held-out test set | **No code needed**: GSM8K 100–299 overnight (items never used in development). |
+| new | Unanimous wrong verdicts (all 7 v3 fast-path misses) | **Code done**: `verdict_checker.py`. Rule chosen on 20 development yes/no questions (majority of 3 look-ups; all-agree fixed none). Held-out test: 100 StrategyQA questions not on the ladder (`strategyqa_heldout.jsonl`). Hard v4 / ladder v4 include the development items, so report the check's effect from the held-out set. |
+| — | Human labels | **Script done**: `evaluation/human_labels.py`; the sheet needs ~2 h of labelling by a person. |
+| B5 | Second 3B model | Not started: needs `ollama pull llama3.2:3b` (2 GB download). |
+| P1 | Layer 2 claim coverage | Not started; TruthfulQA stays a documented negative result unless this is done. |
+
+Overnight: `bash evaluation/run_overnight.sh` (see the script header for the order and times).
