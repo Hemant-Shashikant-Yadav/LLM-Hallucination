@@ -10,6 +10,7 @@ frozen in `data/eval_sets/full/` (see its `MANIFEST.json`).
 |---|---|
 | `benchmark_runner.py` | GSM8K / TruthfulQA, raw vs framework, paired; writes one folder per run |
 | `hard_eval.py` | Hard sets, difficulty ladder, MATH-500 / MATH / JEEBench: `collect`, `score`, `compare` |
+| `compare_runs.py` | Old run vs new run, item by item: each run's raw vs framework, which items the change fixed or broke (McNemar), cost and routing. Takes two `benchmark_runner` folders or two `hard_eval` `*_scored.json` files |
 | `smoke_general.py` | 16 basic web and maths questions against the live API |
 | `mcq_10th.py` | 15 10th-standard competitive-exam MCQs |
 | `model_compare.py` | Raw accuracy of candidate pipeline models (to choose the model) |
