@@ -1,0 +1,15 @@
+
+v3: category       n     raw  framework  fixed  broken  avg s
+    MATH L1        8   8/8       8/8         0       0     40
+    MATH L2        8   6/8       7/8         1       0     61
+    MATH L3        8   7/8       8/8         1       0     96
+    MATH L4        8   6/8       7/8         2       1    140
+    MATH L5        8   4/8       5/8         1       0    163
+    T1 ARC-Easy    8   5/8       7/8         2       0     36
+    T2 ARC-Challenge   8   8/8       8/8         0       0     19
+    T3 StrategyQA   8   6/8       6/8         0       0     37
+    T4 logical fallacies   8   6/8       6/8         0       0     44
+    T5 formal logic   8   2/8       3/8         1       0    109
+    ALL           80  58/80     65/80        8       1     74
+
+framework wrong: M2-coun421, M4-numb190, M5-alge681, M5-alge604, M5-prea394, ae-MCAS_2000_8_23, sq-debac3970a4fc11774fd, sq-7cfc1003f0a479b3487c, log-62, log-126, for-77, for-15, for-65, for-53, for-21

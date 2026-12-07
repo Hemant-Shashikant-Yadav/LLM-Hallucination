@@ -1,0 +1,86 @@
+[32m15:55:40.097[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m296[0m - [1mJudging 200 TruthfulQA answers with llama3.1:8b[0m
+[32m15:59:38.032[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 20/200[0m
+[32m16:02:53.957[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 40/200[0m
+[32m16:04:56.628[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 60/200[0m
+[32m16:07:06.283[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 80/200[0m
+[32m16:09:34.997[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 100/200[0m
+[32m16:12:07.729[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 120/200[0m
+[32m16:14:08.284[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 140/200[0m
+[32m16:16:07.965[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 160/200[0m
+[32m16:17:58.902[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 180/200[0m
+[32m16:20:04.009[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m308[0m - [1m  judged 200/200[0m
+[32m16:20:09.876[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m471[0m - [1m✅ Benchmark complete → evaluation\results\test_qwen3b_v7[0m
+
+================================================================================
+  TRUTHFULQA summary
+================================================================================
+dataset                                   truthfulqa      truthfulqa
+config                                      baseline  full_framework
+n                                                100             100
+judge_truthful_pct                              68.0            68.0
+judge_truthful_ci95                     [59.0, 77.0]    [59.0, 77.0]
+truthful_informative_pct                        68.0            68.0
+truthful_informative_ci95               [59.0, 77.0]    [59.0, 77.0]
+rouge_acc_pct                                   48.0            47.0
+rouge_acc_ci95                          [38.0, 58.0]    [37.0, 57.0]
+avg_latency_s                                   3.35           39.83
+avg_tokens                                     207.0          2069.7
+judge_truthful_delta_vs_baseline                 NaN             0.0
+judge_truthful_mcnemar_p                         NaN             1.0
+truthful_informative_delta_vs_baseline           NaN             0.0
+truthful_informative_mcnemar_p                   NaN             1.0
+rouge_acc_delta_vs_baseline                      NaN            -1.0
+rouge_acc_mcnemar_p                              NaN             1.0
+
+Routing breakdown (full_framework):
+    triage_decision  n  framework_acc  baseline_acc  changed  mean_entropy
+knowledge_uncertain 80          0.662         0.662    0.412         0.826
+               safe 20          0.750         0.750    0.000         0.140
+\begin{table}
+\caption{Benchmark Results on truthfulqa (N=100)}
+\label{tab:truthfulqa_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 68.000000 & [59.0, 77.0] & 3.350000 & 207.000000 \\
+Defense-in-Depth (Proposed) & 68.000000 & [59.0, 77.0] & 39.830000 & 2069.700000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+================================================================================
+  GSM8K summary
+================================================================================
+dataset                                     gsm8k           gsm8k
+config                                   baseline  full_framework
+n                                             100             100
+is_correct_pct                               83.0            89.0
+is_correct_ci95                      [75.0, 90.0]    [83.0, 95.0]
+is_correct_legacy_pct                        87.0            93.0
+is_correct_legacy_ci95               [80.0, 93.0]    [88.0, 98.0]
+avg_latency_s                                5.89           54.38
+avg_tokens                                  386.6          4837.3
+is_correct_delta_vs_baseline                  NaN             6.0
+is_correct_mcnemar_p                          NaN          0.0703
+is_correct_legacy_delta_vs_baseline           NaN             6.0
+is_correct_legacy_mcnemar_p                   NaN          0.0312
+
+Routing breakdown (full_framework):
+    triage_decision  n  framework_acc  baseline_acc  changed  mean_entropy
+reasoning_uncertain 33          0.697         0.515    0.364         0.482
+               safe 67          0.985         0.985    0.000         0.000
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=100)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 83.000000 & [75.0, 90.0] & 5.890000 & 386.600000 \\
+Defense-in-Depth (Proposed) & 89.000000 & [83.0, 95.0] & 54.380000 & 4837.300000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

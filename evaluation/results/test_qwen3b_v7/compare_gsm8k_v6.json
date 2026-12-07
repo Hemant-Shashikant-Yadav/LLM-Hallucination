@@ -1,0 +1,80 @@
+{
+  "gsm8k": {
+    "old": {
+      "n": 100,
+      "before": 84,
+      "after": 88,
+      "fixed": [
+        "gsm_16",
+        "gsm_43",
+        "gsm_58",
+        "gsm_78",
+        "gsm_99"
+      ],
+      "broken": [
+        "gsm_20"
+      ],
+      "mcnemar_p": 0.2188,
+      "mean_tokens": 4693.0,
+      "mean_seconds": 51.8,
+      "layers": {
+        "layer1_layer3": 32,
+        "layer1_only": 67,
+        "layer1_layer2": 1
+      },
+      "answers_changed": 11
+    },
+    "new": {
+      "n": 100,
+      "before": 83,
+      "after": 89,
+      "fixed": [
+        "gsm_16",
+        "gsm_39",
+        "gsm_43",
+        "gsm_46",
+        "gsm_51",
+        "gsm_60",
+        "gsm_64"
+      ],
+      "broken": [
+        "gsm_20"
+      ],
+      "mcnemar_p": 0.0703,
+      "mean_tokens": 4837.3,
+      "mean_seconds": 54.4,
+      "layers": {
+        "layer1_layer3": 33,
+        "layer1_only": 67
+      },
+      "answers_changed": 12
+    },
+    "framework_old_vs_new": {
+      "n": 100,
+      "before": 88,
+      "after": 89,
+      "fixed": [
+        "gsm_51"
+      ],
+      "broken": [],
+      "mcnemar_p": 1.0
+    },
+    "raw_old_vs_new": {
+      "n": 100,
+      "before": 84,
+      "after": 83,
+      "fixed": [
+        "gsm_58",
+        "gsm_78",
+        "gsm_99"
+      ],
+      "broken": [
+        "gsm_39",
+        "gsm_46",
+        "gsm_60",
+        "gsm_64"
+      ],
+      "mcnemar_p": 1.0
+    }
+  }
+}
