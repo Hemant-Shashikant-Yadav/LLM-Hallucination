@@ -150,24 +150,28 @@ def main() -> int:
     pb = metrics["paired_benchmarks"]
     dev = metrics["dev_iterations"]
     l1 = metrics["layer1_uncertainty"]
-    cc = metrics["compute_cost"]["qwen_gsm8k_v6"]
+    cc = metrics["compute_cost"]["qwen_gsm8k_v7"]
     expected_tokens = [
-        f"{pb['qwen_gsm8k_v6']['raw_pct']:.1f}",
-        f"{pb['qwen_gsm8k_v6']['fw_pct']:.1f}",
+        f"{pb['qwen_gsm8k_v7']['raw_pct']:.1f}",
+        f"{pb['qwen_gsm8k_v7']['fw_pct']:.1f}",
+        f"{pb['qwen_reasoning_pooled_v7']['fw_pct']:.1f}",
         f"{dev['v3_gsm8k']['fw_pct']:.1f}",
+        f"{pb['qwen_tqa_v7_truthful']['raw_pct']:.1f}",
         f"{pb['qwen_tqa_v5_truthful']['raw_pct']:.1f}",
         f"{pb['qwen_tqa_v5_truthful']['fw_pct']:.1f}",
         f"{pb['phase1_llama2_tqa_truthful']['raw_pct']:.1f}",
         f"{pb['phase1_llama2_tqa_truthful']['fw_pct']:.1f}",
-        f"{l1['qwen_gsm8k_v6']['auroc']:.3f}",
-        f"{l1['qwen_tqa_v5']['auroc']:.3f}",
+        f"{l1['qwen_gsm8k_v7']['auroc']:.3f}",
+        f"{l1['qwen_tqa_v7']['auroc']:.3f}",
         f"{l1['llama2_gsm8k']['auroc']:.3f}",
         f"{l1['llama2_tqa']['auroc']:.3f}",
         f"{cc['fw_mean_s']:.2f}",
         f"{cc['routes']['safe']['fw_acc_pct']:.1f}",
         f"{metrics['scoring_flips_audit']['total_flips']}",
     ]
-    missing_vals = [v for v in expected_tokens if v not in compact_txt]
+    # Inline math is split into several Word runs, so also search the paragraph text.
+    body_compact = re.sub(r"\s+", " ", body_txt)
+    missing_vals = [v for v in expected_tokens if v not in compact_txt and v not in body_compact]
     check("All headline metrics match paper_metrics.json ground truth", len(missing_vals) == 0,
           f"checked={len(expected_tokens)}, missing={missing_vals}")
 

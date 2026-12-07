@@ -94,16 +94,16 @@ def top_share(nl: list[str | None]) -> tuple[float, list[str]]:
     return ranked[0][1] / len(nl), [k for k, _ in ranked[:2]]
 
 
-# ── A1 + A3: GSM8K test v6, full program traces ──────────────────────────────
+# ── A1 + A3: GSM8K test runs (v6, v7), full program traces ──────────────────────────────
 
 
-def gsm8k_v6() -> dict:
+def gsm8k_run(run: str = "test_qwen3b_v6") -> dict:
     gold, base_ok = {}, {}
-    for r in csv.DictReader((RES / "test_qwen3b_v6" / "results_gsm8k.csv").open(encoding="utf-8")):
+    for r in csv.DictReader((RES / run / "results_gsm8k.csv").open(encoding="utf-8")):
         gold[r["sample_id"]] = r["numerical_answer"]
         if r["config"] == "baseline":
             base_ok[r["sample_id"]] = r["is_correct"] == "True"
-    audit = [json.loads(l) for l in (RES / "test_qwen3b_v6" / "results_gsm8k_audit.jsonl").open(encoding="utf-8")]
+    audit = [json.loads(l) for l in (RES / run / "results_gsm8k_audit.jsonl").open(encoding="utf-8")]
 
     items, replay_mismatch, nonint = [], [], []
     for row in audit:
@@ -320,29 +320,33 @@ def truthfulqa_gate(run: Path) -> dict:
 
 def main() -> None:
     out = {
-        "gsm8k_test_v6": gsm8k_v6(),
+        "gsm8k_test_v6": gsm8k_run("test_qwen3b_v6"),
+        "gsm8k_test_v7": gsm8k_run("test_qwen3b_v7"),
         "ladder_v2": hard_and_ladder("ladder_v2"),
         "hard_final": hard_and_ladder("hard_final"),
+        "ladder_v3": hard_and_ladder("ladder_v3"),
+        "hard_v3": hard_and_ladder("hard_v3"),
         "truthfulqa_test_v5_gate": truthfulqa_gate(RES / "test_qwen3b_v5"),
         "truthfulqa_dev_v2_gate": truthfulqa_gate(RES / "dev" / "qwen3b_v2"),
         "truthfulqa_dev_v3_gate": truthfulqa_gate(RES / "dev" / "qwen3b_v3"),
     }
     OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
 
-    g = out["gsm8k_test_v6"]
-    print(f"A1 GSM8K v6: {g['layer3_voted_items']} voted items, replay matches log on "
-          f"{g['replay_matches_logged_final']} (mismatch {g['replay_mismatches']})")
-    print(f"   draft {g['draft_correct']} | hybrid {g['hybrid_w0.5']} | samples-only {g['samples_only_w0']}")
-    print(f"   right only with programs {g['right_only_with_programs']}, "
-          f"only without {g['right_only_without_programs']}")
-    f = g["integer_filter"]
-    print(f"A3 integer filter: {f['rejected_programs']} programs rejected on "
-          f"{f['items_with_rejected_programs']} items, {f['rejected_programs_that_were_right']} were right; "
-          f"without filter {f['without_filter']}")
-    for x in f["items"]:
-        print("   ", x)
-    print(f"A5 GSM8K low margin: {g['low_margin_lt_0.55']}")
-    for tag in ("ladder_v2", "hard_final"):
+    for gkey in ("gsm8k_test_v6", "gsm8k_test_v7"):
+        g = out[gkey]
+        print(f"A1 {gkey}: {g['layer3_voted_items']} voted items, replay matches log on "
+              f"{g['replay_matches_logged_final']} (mismatch {g['replay_mismatches']})")
+        print(f"   draft {g['draft_correct']} | hybrid {g['hybrid_w0.5']} | samples-only {g['samples_only_w0']}")
+        print(f"   right only with programs {g['right_only_with_programs']}, "
+              f"only without {g['right_only_without_programs']}")
+        f = g["integer_filter"]
+        print(f"A3 integer filter: {f['rejected_programs']} programs rejected on "
+              f"{f['items_with_rejected_programs']} items, {f['rejected_programs_that_were_right']} were right; "
+              f"without filter {f['without_filter']}")
+        for x in f["items"]:
+            print("   ", x)
+        print(f"A5 {gkey} low margin: {g['low_margin_lt_0.55']}")
+    for tag in ("ladder_v2", "hard_final", "ladder_v3", "hard_v3"):
         h = out[tag]
         print(f"{tag}: raw {h['raw_correct']} fw {h['fw_correct']} / {h['items']}")
         print(f"   A1 value items {h['A1_value_items_voted']}: fw {h['A1_fw_correct']} vs samples-only "

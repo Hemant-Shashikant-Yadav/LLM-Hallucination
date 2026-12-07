@@ -127,3 +127,26 @@ Step A is done: [offline_ablations.py](experiments/offline_ablations.py) replays
 - **Programs change no Layer 3 outcome.** Samples-only self-consistency (w_prog = 0) gets the same items right as the hybrid vote (w_prog = 0.5): GSM8K v6 22/32, ladder 13/16 and hard set 36/39 voted maths items. `gsm_99` (58 ×9 vs 40 ×8) was decided by the samples, not by the programs. The Layer 3 gain should be attributed to adaptive self-consistency. Run B3 live anyway, because the programs could have changed how many samples were drawn.
 - The threshold was chosen after looking at the test items, so report it as tuned post hoc. The dev v2/v3 replay is the held-out support.
 - The remaining TruthfulQA breaks (`tqa_21`, `tqa_30`, S ≈ −0.80) are not threshold problems. B2, with Wikipedia-first claim evidence, is the test for them.
+
+---
+
+## 6. Live results after Step A (v7, 2026-12-07)
+
+Run with the Step A code on `qwen2.5:3b` (judge `llama3.1:8b`); outputs in `evaluation/results/test_qwen3b_v7/` and `hard_sets_and_ladder/*_v3*`. The manuscript, Tables II–V and Figs. 2–5 now report these as the final configuration, with v5/v6 as the earlier one.
+
+| Suite | v7 (framework vs its own drafts) | Earlier |
+|---|---|---|
+| GSM8K test 0–99 | 83 → 89 (+7/−1, p = 0.070) | v6 84 → 88 (+5/−1, p = 0.22) |
+| Hard Sets | 60 → 65/74 (+5/−0, p = 0.063) | 61 → 65 (+5/−1) |
+| Difficulty Ladder | 58 → 65/80 (+8/−1, **p = 0.039**) | v2 61 → 66 (+7/−2, p = 0.18) |
+| Pooled reasoning, N = 254 | 79.1 → 86.2 % (**+20/−2, p = 0.0001**) | — |
+| TruthfulQA test 0–99 | 68 → 68 (+4/−4) | v5 66 → 63 (+1/−4) |
+| Layer 1 AUROC, GSM8K / TQA | 0.916 / 0.566 | 0.862 / 0.545 |
+
+What this settles and what it doesn't:
+
+- **The §1 "underpowered" objection is partly answered**: the pooled reasoning result is significant. Single suites are still not, and these items were all seen during development, so a fresh held-out set (B1, GSM8K N ≥ 400) is still the most valuable next run.
+- **TruthfulQA regression removed, no gain.** The v5 breaks (`tqa_21`, `tqa_30`, `tqa_45`, `tqa_97`) are gone, but four new ones appeared (`tqa_7`, `tqa_53`, `tqa_61`, `tqa_68`). Wikipedia-first evidence leaves most claims neutral (entailed 133 → 30). Several settings changed at once, so the paper cannot attribute this to one fix.
+- **P2.1 closed the 0.311 leak, but not the targets.** `log-62`, `for-53`, `q10` (and `q08`) are now unanimous wrong (H = 0). All 7 remaining fast-path misses are unanimous; a non-sampling check is needed.
+- **Programs matter a little in v7**: they decided `gsm_44` and `gsm_51` (+7/−1 vs +6/−2 without them). §5's "programs change no outcome" holds for v6, ladder and hard only.
+- **Still open from §3**: B1 (GSM8K N ≥ 400), B3 (compute-matched self-consistency and naive-RAG rows), B5 (second 3B model), and full TruthfulQA N = 817.

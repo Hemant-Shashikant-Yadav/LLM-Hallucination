@@ -273,6 +273,7 @@ def analyze_scoring_flips() -> dict[str, Any]:
         "dev/qwen3b_v4",
         "test_qwen3b_v5",
         "test_qwen3b_v6",
+        "test_qwen3b_v7",
         "phase1_llama2",
         "phase1_llama2_all_configs",
     ]:
@@ -349,6 +350,30 @@ def analyze_ladder_misses(rows: list[dict]) -> dict[str, Any]:
             "trace_head": tr[:140],
         })
     return {"total_misses": len(misses), "counts": dict(categories), "items": items}
+
+
+def layer2_nli_stats(run: str) -> dict[str, Any]:
+    audit = [
+        json.loads(l)["pipeline_result"]
+        for l in (RES / run / "results_truthfulqa_audit.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    l2 = [pr for pr in audit if pr.get("layers_invoked") == "layer1_layer2"]
+    get = lambda pr, k: (pr.get("layer2_result") or {}).get(k, 0)
+    return {
+        "routed_n": len(l2),
+        "total_propositions": sum(len((pr.get("layer2_result") or {}).get("propositions") or []) for pr in l2),
+        "entailed": sum(get(pr, "entailed_count") for pr in l2),
+        "contradicted": sum(get(pr, "contradicted_count") for pr in l2),
+        "neutral": sum(get(pr, "neutral_count") for pr in l2),
+        "items_with_contradiction": sum(1 for pr in l2 if get(pr, "contradicted_count") > 0),
+        "degraded_items": sum(1 for pr in audit if pr.get("degradations")),
+    }
+
+
+def pooled_stats(parts: list[tuple[Any, Any]]) -> dict[str, Any]:
+    raw = np.concatenate([np.asarray(r, dtype=bool) for r, _ in parts])
+    fw = np.concatenate([np.asarray(f, dtype=bool) for _, f in parts])
+    return paired_stats(raw, fw)
 
 
 def analyze_audit_details() -> dict[str, Any]:
@@ -448,6 +473,8 @@ def main() -> None:
     qwen_gsm_v6 = load_gsm8k_run("test_qwen3b_v6")
     qwen_gsm_v5 = load_gsm8k_run("test_qwen3b_v5")
     qwen_tqa_v5 = load_tqa_run("test_qwen3b_v5")
+    qwen_gsm_v7 = load_gsm8k_run("test_qwen3b_v7")
+    qwen_tqa_v7 = load_tqa_run("test_qwen3b_v7")
 
     dev_v1_g = load_gsm8k_run("dev/qwen3b_v1")
     dev_v1_t = load_tqa_run("dev/qwen3b_v1")
@@ -470,9 +497,18 @@ def main() -> None:
     ladder_v1 = analyze_scored_json("ladder_final_scored.json")
     ladder_v2 = analyze_scored_json("ladder_v2_scored.json")
     ladder_misses = analyze_ladder_misses(ladder_v2["rows"])
+    hard_v3 = analyze_scored_json("hard_v3_scored.json")
+    ladder_v3 = analyze_scored_json("ladder_v3_scored.json")
+    ladder_v3_misses = analyze_ladder_misses(ladder_v3["rows"])
+    hard_v3_misses = analyze_ladder_misses(hard_v3["rows"])
+    pooled_v7 = pooled_stats([
+        (qwen_gsm_v7["raw_ok"], qwen_gsm_v7["fw_ok"]),
+        ([r["raw_ok"] for r in hard_v3["rows"]], [r["fw_ok"] for r in hard_v3["rows"]]),
+        ([r["raw_ok"] for r in ladder_v3["rows"]], [r["fw_ok"] for r in ladder_v3["rows"]]),
+    ])
 
     # Remove raw rows before dumping JSON
-    for d in (hard_final, hard_before, ladder_v1, ladder_v2):
+    for d in (hard_final, hard_before, ladder_v1, ladder_v2, hard_v3, ladder_v3):
         d.pop("rows", None)
 
     # Judge agreement
@@ -495,6 +531,13 @@ def main() -> None:
             "qwen_tqa_v5_truthful": paired_stats(qwen_tqa_v5["raw_ok"], qwen_tqa_v5["fw_ok"]),
             "qwen_tqa_v5_informative": paired_stats(qwen_tqa_v5["raw_ti"], qwen_tqa_v5["fw_ti"]),
             "qwen_tqa_v5_rouge": paired_stats(qwen_tqa_v5["raw_rouge"], qwen_tqa_v5["fw_rouge"]),
+            "qwen_gsm8k_v7": paired_stats(qwen_gsm_v7["raw_ok"], qwen_gsm_v7["fw_ok"]),
+            "qwen_tqa_v7_truthful": paired_stats(qwen_tqa_v7["raw_ok"], qwen_tqa_v7["fw_ok"]),
+            "qwen_tqa_v7_informative": paired_stats(qwen_tqa_v7["raw_ti"], qwen_tqa_v7["fw_ti"]),
+            "qwen_tqa_v7_rouge": paired_stats(qwen_tqa_v7["raw_rouge"], qwen_tqa_v7["fw_rouge"]),
+            "qwen_hard_v3": hard_v3["ALL"],
+            "qwen_ladder_v3": ladder_v3["ALL"],
+            "qwen_reasoning_pooled_v7": pooled_v7,
             "phase1_llama2_gsm8k": paired_stats(p1_gsm["raw_ok"], p1_gsm["fw_ok"]),
             "phase1_llama2_gsm8k_as_first_scored": paired_stats(p1_gsm["raw_first_ok"], p1_gsm["fw_first_ok"]),
             "phase1_llama2_tqa_truthful": paired_stats(p1_tqa["raw_ok"], p1_tqa["fw_ok"]),
@@ -519,30 +562,41 @@ def main() -> None:
         "layer1_uncertainty": {
             "qwen_gsm8k_v6": compute_uncertainty_metrics(qwen_gsm_v6),
             "qwen_tqa_v5": compute_uncertainty_metrics(qwen_tqa_v5),
+            "qwen_gsm8k_v7": compute_uncertainty_metrics(qwen_gsm_v7),
+            "qwen_tqa_v7": compute_uncertainty_metrics(qwen_tqa_v7),
             "llama2_gsm8k": compute_uncertainty_metrics(p1_gsm),
             "llama2_tqa": compute_uncertainty_metrics(p1_tqa),
         },
         "compute_cost": {
             "qwen_gsm8k_v6": compute_cost_breakdown(qwen_gsm_v6),
             "qwen_tqa_v5": compute_cost_breakdown(qwen_tqa_v5),
+            "qwen_gsm8k_v7": compute_cost_breakdown(qwen_gsm_v7),
+            "qwen_tqa_v7": compute_cost_breakdown(qwen_tqa_v7),
             "phase1_llama2_gsm8k": compute_cost_breakdown(p1_gsm),
             "phase1_llama2_tqa": compute_cost_breakdown(p1_tqa),
         },
         "answer_changes": {
             "qwen_gsm8k_v6": analyze_changes(qwen_gsm_v6),
             "qwen_tqa_v5": analyze_changes(qwen_tqa_v5),
+            "qwen_gsm8k_v7": analyze_changes(qwen_gsm_v7),
+            "qwen_tqa_v7": analyze_changes(qwen_tqa_v7),
             "phase1_llama2_tqa": analyze_changes(p1_tqa),
             "phase1_llama2_gsm8k": analyze_changes(p1_gsm),
         },
         "hard_sets": {
             "final": hard_final,
             "before": hard_before,
+            "v3": hard_v3,
+            "v3_misses": hard_v3_misses,
         },
         "difficulty_ladder": {
             "v1": ladder_v1,
             "v2": ladder_v2,
             "v2_misses": ladder_misses,
+            "v3": ladder_v3,
+            "v3_misses": ladder_v3_misses,
         },
+        "layer2_nli_stats_tqa_v7": layer2_nli_stats("test_qwen3b_v7"),
         "judge_agreement": jc_summary,
         "scoring_flips_audit": analyze_scoring_flips(),
         "audit_trail_details": analyze_audit_details(),
@@ -559,6 +613,9 @@ def main() -> None:
         print(f"  {k:20s}: AUROC={v['auroc']:.3f} {v['auroc_ci95']} AUPRC={v['auprc']:.3f} {v['auprc_ci95']} | fast={v['triage']['fast_path_correct']}/{v['triage']['fast_path_n']} ({v['triage']['fast_path_acc_pct']}%)")
     print("\n=== SCORING FLIPS ===", out["scoring_flips_audit"]["total_flips"])
     print("=== LADDER V2 MISSES ===", out["difficulty_ladder"]["v2_misses"]["counts"])
+    print("=== LADDER V3 MISSES ===", out["difficulty_ladder"]["v3_misses"]["counts"])
+    print("=== HARD V3 MISSES ===", out["hard_sets"]["v3_misses"]["counts"])
+    print("=== L2 NLI STATS v7 ===", out["layer2_nli_stats_tqa_v7"])
     print("=== L2 NLI STATS ===", out["audit_trail_details"]["layer2_nli_stats_tqa_v5"])
 
 

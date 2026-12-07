@@ -165,15 +165,15 @@ def make_fig1() -> None:
 def make_fig2() -> None:
     pb = M["paired_benchmarks"]
     dev = M["dev_iterations"]
-    hs = M["hard_sets"]["final"]["ALL"]
-    ld = M["difficulty_ladder"]["v2"]["ALL"]
+    hs = M["hard_sets"]["v3"]["ALL"]
+    ld = M["difficulty_ladder"]["v3"]["ALL"]
 
     entries = [
-        ("GSM8K Test v6\n(Qwen, N=100)", pb["qwen_gsm8k_v6"]),
+        ("GSM8K Test v7\n(Qwen, N=100)", pb["qwen_gsm8k_v7"]),
         ("GSM8K Dev v3\n(Qwen, N=40)", dev["v3_gsm8k"]),
-        ("Hard Sets\n(Qwen, N=74)", hs),
-        ("Diff. Ladder v2\n(Qwen, N=80)", ld),
-        ("TruthfulQA Test\n(Qwen, N=100)", pb["qwen_tqa_v5_truthful"]),
+        ("Hard Sets v3\n(Qwen, N=74)", hs),
+        ("Diff. Ladder v3\n(Qwen, N=80)", ld),
+        ("TruthfulQA v7\n(Qwen, N=100)", pb["qwen_tqa_v7_truthful"]),
         ("GSM8K Ph. 1\n(Llama2, N=100)", pb["phase1_llama2_gsm8k"]),
         ("TruthfulQA Ph. 1\n(Llama2, N=100)", pb["phase1_llama2_tqa_truthful"]),
     ]
@@ -226,11 +226,11 @@ def make_fig2() -> None:
     broken = np.array([e[1]["broken_rw"] for e in entries])
     pvals = [e[1]["mcnemar_p"] for e in entries]
     short_lbls = [
-        "GSM8K Test v6",
+        "GSM8K Test v7",
         "GSM8K Dev v3",
-        "Hard Sets",
-        "Diff. Ladder v2",
-        "TruthfulQA Test",
+        "Hard Sets v3",
+        "Diff. Ladder v3",
+        "TruthfulQA v7",
         "GSM8K Ph. 1",
         "TruthfulQA Ph. 1",
     ]
@@ -264,10 +264,10 @@ def make_fig2() -> None:
 def make_fig3() -> None:
     l1 = M["layer1_uncertainty"]
     specs = [
-        ("qwen_gsm8k_v6", "qwen2.5:3b GSM8K", C_BLUE, "-"),
+        ("qwen_gsm8k_v7", "qwen2.5:3b GSM8K", C_BLUE, "-"),
         ("llama2_gsm8k", "llama2:7b GSM8K", C_GREEN, "--"),
         ("llama2_tqa", "llama2:7b TruthfulQA", C_PURPLE, "-."),
-        ("qwen_tqa_v5", "qwen2.5:3b TruthfulQA", C_ORANGE, ":"),
+        ("qwen_tqa_v7", "qwen2.5:3b TruthfulQA", C_ORANGE, ":"),
     ]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.75))
@@ -296,10 +296,12 @@ def make_fig3() -> None:
         ax2.axhline(d["base_rate"], color=col, linestyle=":", linewidth=0.6, alpha=0.55)
         ax2.scatter([d["triage"]["recall"]], [d["triage"]["precision"]], color=col, s=22, zorder=5, edgecolor="white", linewidth=0.6)
 
-    # Put callout cleanly in open bottom-left region (0.04, 0.05) pointing to (0.875, 0.424)
+    # Callout in the open bottom-left region, pointing at the GSM8K operating point
+    tri = l1["qwen_gsm8k_v7"]["triage"]
     ax2.annotate(
-        "qwen2.5:3b GSM8K fast path:\n65/67 right (97.0%), recall 87.5%",
-        xy=(0.875, 0.424), xytext=(0.04, 0.05),
+        f"qwen2.5:3b GSM8K fast path:\n{tri['fast_path_correct']}/{tri['fast_path_n']} right "
+        f"({tri['fast_path_acc_pct']}%), recall {100 * tri['recall']:.1f}%",
+        xy=(tri["recall"], tri["precision"]), xytext=(0.04, 0.05),
         fontsize=6.2, color=C_BLUE,
         bbox=dict(boxstyle="round,pad=0.25", fc="#EEF4FB", ec=C_BLUE, lw=0.6, alpha=0.95),
         arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.8, connectionstyle="arc3,rad=-0.12"),
@@ -324,16 +326,19 @@ def make_fig3() -> None:
 # Fig 4: Route-Wise Latency & Token Cost vs Accuracy (3.38 in single-col)
 # -------------------------------------------------------------------------
 def make_fig4() -> None:
-    gc = M["compute_cost"]["qwen_gsm8k_v6"]
-    tc = M["compute_cost"]["qwen_tqa_v5"]
+    gc = M["compute_cost"]["qwen_gsm8k_v7"]
+    tc = M["compute_cost"]["qwen_tqa_v7"]
+    gp = M["paired_benchmarks"]["qwen_gsm8k_v7"]
+    tp = M["paired_benchmarks"]["qwen_tqa_v7_truthful"]
+    fast, l3, l2 = gc["routes"]["safe"], gc["routes"]["reasoning_uncertain"], tc["routes"]["knowledge_uncertain"]
 
     routes = [
-        ("GSM8K\nRaw Draft\n(N=100)", gc["raw_mean_s"], gc["raw_mean_tok"], 84.0, "#ADB5BD"),
-        ("GSM8K\nFast Path\n(N=67)", gc["routes"]["safe"]["mean_s"], gc["routes"]["safe"]["mean_tok"], 97.0, C_GREEN),
-        ("GSM8K\nLayer 3\n(N=32)", gc["routes"]["reasoning_uncertain"]["mean_s"], gc["routes"]["reasoning_uncertain"]["mean_tok"], 68.8, C_BLUE),
-        ("GSM8K\nOverall FW\n(N=100)", gc["fw_mean_s"], gc["fw_mean_tok"], 88.0, "#1D4E89"),
-        ("TQA\nRaw Draft\n(N=100)", tc["raw_mean_s"], tc["raw_mean_tok"], 66.0, "#CED4DA"),
-        ("TQA\nLayer 2\n(N=96)", tc["routes"]["knowledge_uncertain"]["mean_s"], tc["routes"]["knowledge_uncertain"]["mean_tok"], 62.5, C_ORANGE),
+        (f"GSM8K\nRaw Draft\n(N={gp['n']})", gc["raw_mean_s"], gc["raw_mean_tok"], gp["raw_pct"], "#ADB5BD"),
+        (f"GSM8K\nFast Path\n(N={fast['n']})", fast["mean_s"], fast["mean_tok"], fast["fw_acc_pct"], C_GREEN),
+        (f"GSM8K\nLayer 3\n(N={l3['n']})", l3["mean_s"], l3["mean_tok"], l3["fw_acc_pct"], C_BLUE),
+        (f"GSM8K\nOverall FW\n(N={gp['n']})", gc["fw_mean_s"], gc["fw_mean_tok"], gp["fw_pct"], "#1D4E89"),
+        (f"TQA\nRaw Draft\n(N={tp['n']})", tc["raw_mean_s"], tc["raw_mean_tok"], tp["raw_pct"], "#CED4DA"),
+        (f"TQA\nLayer 2\n(N={l2['n']})", l2["mean_s"], l2["mean_tok"], l2["fw_acc_pct"], C_ORANGE),
     ]
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.38, 3.4), sharex=True)
@@ -371,10 +376,12 @@ def make_fig4() -> None:
 # Fig 5: Difficulty Ladder, Dev Ablations & Error Taxonomy (7.0 in x 2.75 in)
 # -------------------------------------------------------------------------
 def make_fig5() -> None:
-    l1 = M["difficulty_ladder"]["v1"]["categories"]
-    l2 = M["difficulty_ladder"]["v2"]["categories"]
+    l1 = M["difficulty_ladder"]["v2"]["categories"]
+    l2 = M["difficulty_ladder"]["v3"]["categories"]
     dev = M["dev_iterations"]
-    misses = M["difficulty_ladder"]["v2_misses"]["counts"]
+    misses = M["difficulty_ladder"]["v3_misses"]["counts"]
+    n_miss = M["difficulty_ladder"]["v3_misses"]["total_misses"]
+    lad = M["difficulty_ladder"]["v3"]["ALL"]
 
     rungs = list(l2.keys())
     short_rungs = ["M-L1", "M-L2", "M-L3", "M-L4", "M-L5", "ARC-E", "ARC-C", "StratQA", "Fallacy", "Logic"]
@@ -391,9 +398,9 @@ def make_fig5() -> None:
     v1_c = [l1[r]["fw_correct"] for r in rungs]
     v2_c = [l2[r]["fw_correct"] for r in rungs]
 
-    ax1.bar(x - w, raw_c, w, label="Raw", color="#ADB5BD", edgecolor="#495057", linewidth=0.45)
-    ax1.bar(x, v1_c, w, label="v1 (512 tok)", color="#74A9CF", edgecolor="#2B5C8F", linewidth=0.45)
-    ax1.bar(x + w, v2_c, w, label="v2 (1024+Opt)", color=C_BLUE, edgecolor="#003B5C", linewidth=0.45)
+    ax1.bar(x - w, raw_c, w, label="Raw (v3)", color="#ADB5BD", edgecolor="#495057", linewidth=0.45)
+    ax1.bar(x, v1_c, w, label="v2", color="#74A9CF", edgecolor="#2B5C8F", linewidth=0.45)
+    ax1.bar(x + w, v2_c, w, label="v3 (final)", color=C_BLUE, edgecolor="#003B5C", linewidth=0.45)
 
     for xi, rc, vc in zip(x, raw_c, v2_c):
         if vc > rc:
@@ -412,7 +419,7 @@ def make_fig5() -> None:
     ax1.yaxis.grid(True)
     ax1.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.03), fontsize=5.6,
                columnspacing=0.7, handletextpad=0.35, frameon=True, facecolor="white", edgecolor="#DDDDDD")
-    ax1.set_title("(a) Ladder v2 (61→66/80)", pad=10)
+    ax1.set_title(f"(a) Ladder v3 ({lad['raw_correct']}→{lad['fw_correct']}/{lad['n']})", pad=10)
 
     # Panel (b): Dev Design Evolution (cleanly separated labels)
     stages = ["v1\n(N=20)", "v2\n(N=40)", "v3\n(N=40)", "v4\n(N=40)"]
@@ -441,7 +448,7 @@ def make_fig5() -> None:
     ax2.legend(loc="upper left", fontsize=5.8, frameon=True, facecolor="white", edgecolor="#DDDDDD")
     ax2.set_title("(b) Dev Ablations (*p=0.016)", pad=10)
 
-    # Panel (c): Ladder v2 14 Misses Failure Taxonomy
+    # Panel (c): Ladder v3 miss taxonomy
     miss_labels = [
         "Outvoted\nRight",
         "Fast-Path\nWrong",
@@ -458,11 +465,11 @@ def make_fig5() -> None:
     my = np.arange(len(miss_labels))[::-1]
     ax3.barh(my, miss_vals, height=0.56, color=miss_cols, edgecolor="#333333", linewidth=0.5)
     for yi, mv in zip(my, miss_vals):
-        ax3.text(mv + 0.18, yi, f"{mv} ({100*mv/14:.0f}%)", va="center", ha="left", fontsize=6.0, fontweight="bold")
+        ax3.text(mv + 0.18, yi, f"{mv} ({100*mv/n_miss:.0f}%)", va="center", ha="left", fontsize=6.0, fontweight="bold")
     ax3.set_yticks(my)
     ax3.set_yticklabels(miss_labels, fontsize=6.1)
-    ax3.set_xlim(0, 7.6)
-    ax3.set_xlabel("Misses (of 14)")
+    ax3.set_xlim(0, max(miss_vals) + 3.2)
+    ax3.set_xlabel(f"Misses (of {n_miss})")
     ax3.xaxis.grid(True)
     ax3.set_title("(c) Ladder Miss Taxonomy", pad=10)
 
