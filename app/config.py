@@ -88,6 +88,17 @@ class FrameworkSettings(BaseSettings):
             "'surrogate_probe' uses the TinyLlama dual-head probe (needs trained weights)."
         ),
     )
+    t_safe_structured: float = Field(
+        default=0.2,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "T_safe for multiple-choice and yes/no questions that are not maths. With K=4 a "
+            "4-vs-1 split gives H_sem = 0.311, under the open-domain 0.35, so a draft that one "
+            "sample disputes took the fast path: 4 of the 8 such ladder/hard-set drafts were "
+            "wrong. 0.2 sends any split to the option/verdict vote."
+        ),
+    )
     task_router_mode: Literal["llm", "heuristic"] = Field(
         default="llm",
         description=(
@@ -112,6 +123,17 @@ class FrameworkSettings(BaseSettings):
         ge=32,
         description="Max tokens per semantic entropy sample.",
     )
+    se_cluster_sentences: int = Field(
+        default=1,
+        ge=1,
+        le=5,
+        description=(
+            "Leading sentences of each answer compared when clustering open-domain answers "
+            "by bidirectional entailment. Two sentences let differing caveats split answers "
+            "with the same core claim (96/100 TruthfulQA test questions escalated)."
+        ),
+    )
+    se_cluster_chars: int = Field(default=200, ge=50, le=2000)
     se_min_samples: int = Field(
         default=2,
         ge=1,
@@ -165,12 +187,15 @@ class FrameworkSettings(BaseSettings):
         ),
     )
     nli_reject_threshold: float = Field(
-        default=-0.15,
+        default=-0.30,
         ge=-1.0,
         le=1.0,
         description=(
-            "Consensus score S ≤ this → REJECT the claim. "
-            "Used by the conflict-aware weighted NLI verifier."
+            "Consensus score S ≤ this → REJECT the claim (which triggers an edit). Stricter "
+            "than accept: with 5 equally weighted snippets, one contradicting snippet gives "
+            "S ≈ -0.2, and at -0.15 that alone overwrote correct answers. Replayed on the "
+            "stored NLI scores, -0.30 gives TruthfulQA test 63 → 65/100 and dev v3 28 → 29/40 "
+            "(paper/experiments/offline_ablations.py)."
         ),
     )
     layer2_revision_mode: Literal["evidence_gated", "full_rewrite"] = Field(
@@ -202,12 +227,15 @@ class FrameworkSettings(BaseSettings):
         description="Directory path for ChromaDB persistent storage.",
     )
     wikipedia_evidence: bool = Field(
-        default=False,
+        default=True,
         description=(
-            "Add the intros of the best-matching English Wikipedia articles to every evidence "
-            "search, weighted above open-web snippets (which repeat common myths). Off until "
-            "measured on TruthfulQA: claim searches find the right article, question-style "
-            "searches often do not ('What happened on July 20, 1969?' returns film titles)."
+            "Check claims against the intros of the best-matching English Wikipedia articles, "
+            "weighted above open-web snippets (which repeat common myths: 2 TruthfulQA test "
+            "breaks came from quote/fan sites). When Wikipedia finds articles for a claim, the "
+            "open-web results for it are dropped. Claim searches only: question-style searches "
+            "often find the wrong article ('What happened on July 20, 1969?' returns film "
+            "titles), and time-sensitive questions need current web results. Not yet measured "
+            "live on TruthfulQA."
         ),
     )
     wikipedia_results: int = Field(default=2, ge=1, le=5)

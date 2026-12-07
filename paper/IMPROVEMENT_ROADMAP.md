@@ -101,3 +101,29 @@ After applying Section 2 fixes and running Section 3 experiments:
 2. Point [analyze_stored_results.py](file:///d:/Coding/Project/LLM-Hallucination/paper/experiments/analyze_stored_results.py) at the new `evaluation/results/` output folders to regenerate [paper_metrics.json](file:///d:/Coding/Project/LLM-Hallucination/paper/experiments/paper_metrics.json).
 3. Regenerate all 5 figures via `.venv\Scripts\python.exe paper\experiments\make_paper_figures.py`.
 4. Update Tables II–V and Sections IV–VI in [manuscript.md](file:///d:/Coding/Project/LLM-Hallucination/paper/build/manuscript.md), rebuild [Scopus_Manuscript.docx](file:///d:/Coding/Project/LLM-Hallucination/paper/build/Scopus_Manuscript.docx) with [build_paper_docx.py](file:///d:/Coding/Project/LLM-Hallucination/paper/build/build_paper_docx.py), re-export [Scopus_Manuscript.pdf](file:///d:/Coding/Project/LLM-Hallucination/paper/build/Scopus_Manuscript.pdf), and confirm `11/11 PASS` via [verify_paper.py](file:///d:/Coding/Project/LLM-Hallucination/paper/build/verify_paper.py).
+
+---
+
+## 5. Status after Step A (2026-12-07)
+
+Step A is done: [offline_ablations.py](experiments/offline_ablations.py) replays the stored traces (no model calls) and writes [offline_ablations.json](experiments/offline_ablations.json). The replay reproduces the logged outcome exactly: 32/32 GSM8K v6 votes, and TruthfulQA v5 at −0.15 gives the logged 63/100.
+
+### Section 2 fixes
+
+| Item | Status | Evidence |
+|---|---|---|
+| P1.1 reject threshold −0.15 → −0.30 | **Done** (`config.py` and `.env`) | TruthfulQA test 63 → 65/100 (`tqa_45`, `tqa_97` no longer broken; `tqa_73` fix kept). Held-out check: dev v3 28 → 29/40, dev v2 31 → 31/40. Any value from −0.20 to −0.35 gives the same test result. |
+| P1.1 "≥ 2 contradicting domains" rule | **Not done** | No effect at any threshold: every v5 break had 3–5 distinct domains against it. |
+| P1.2 Wikipedia evidence | **Done, claim searches only**; default on | When Wikipedia finds articles for a claim, open-web results are skipped. Question searches don't use it (they find the wrong article), so time-sensitive answers still use the web. Not yet measured live. |
+| P1.3 hedge guard in `_EDIT_SYSTEM` | **Done** | Prompt rule; needs a live run. |
+| *(found while doing P1)* evidence shown for a rejected claim | **Fixed** | `premise_used` was the most *supporting* passage, so the editor was told "contradicted by" a passage that supported the claim (55 of 57 rejected claims on v5). Now it is the most contradicting one. |
+| P2.1 strict threshold for MCQ / yes-no | **Done** (`t_safe_structured = 0.2`) | 8 ladder/hard items took the fast path at H_sem = 0.311: 4 drafts wrong (`log-62`, `for-53`, `for-21`, `q10`), 4 right. These now go to the vote. |
+| P2.2 1-sentence clustering window | **Done** (`se_cluster_sentences = 1`, 200 characters) | Can't be replayed: the Layer 1 samples are not stored. |
+| P3.1 integer filter | **Narrowed, not relaxed** | The diagnosis of `gsm_20` in §2 is wrong. Its 5 programs returned 15.67 (gold 15) and the filter rightly rejected them. It broke because 5 samples said 15.67 against 4 for 15; without the filter, the programs would have added weight to 15.67. Across v6 the filter rejected 19 programs on 6 items, and none was right. Now it only exempts questions that ask for an average, rate or percentage (`gsm_75`); outcome unchanged. |
+| P3.2 top-2 pairwise tie-break | **Not done** | Among votes with < 55% for the winner, the right answer was in the top two for only 2 wrong items (GSM8K 1, ladder 1, hard 0). 15 right winners would be exposed to the check. |
+
+### Step A findings that change the paper's claims
+
+- **Programs change no Layer 3 outcome.** Samples-only self-consistency (w_prog = 0) gets the same items right as the hybrid vote (w_prog = 0.5): GSM8K v6 22/32, ladder 13/16 and hard set 36/39 voted maths items. `gsm_99` (58 ×9 vs 40 ×8) was decided by the samples, not by the programs. The Layer 3 gain should be attributed to adaptive self-consistency. Run B3 live anyway, because the programs could have changed how many samples were drawn.
+- The threshold was chosen after looking at the test items, so report it as tuned post hoc. The dev v2/v3 replay is the held-out support.
+- The remaining TruthfulQA breaks (`tqa_21`, `tqa_30`, S ≈ −0.80) are not threshold problems. B2, with Wikipedia-first claim evidence, is the test for them.

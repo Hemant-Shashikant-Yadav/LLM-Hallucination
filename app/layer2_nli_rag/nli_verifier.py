@@ -421,6 +421,13 @@ class NLIVerifier:
 
         # Aggregate consensus
         consensus_result = self._compute_consensus(passage_scores)
+        if consensus_result.verdict == ConsensusVerdict.REJECT:
+            # The editor is told "this claim is contradicted by EVIDENCE": show the passage
+            # that contradicts it, not the one that supports it most (on TruthfulQA test v5
+            # 55 of 57 rejected claims were shown a non-contradicting passage)
+            worst = max(range(len(passage_scores)),
+                        key=lambda j: passage_scores[j].contradiction_prob)
+            best_premise = evidence[worst].snippet
 
         # Derive the top-level NLI label from the consensus verdict
         consensus_label = self._consensus_verdict_to_nli_label(

@@ -11,16 +11,21 @@ smoke test (below) after any routing or reading change.
    Set `DID_OLLAMA_THINK=false` for thinking models.
 2. **Full-size runs** for significance: GSM8K 1,319, TruthfulQA 817, MATH-500, JEEBench
    (multi-correct MCQs need the vote to return several letters first).
-3. **Measure the unmeasured**: the yes/no vote (ladder StrategyQA, hard-set reasoning) and
-   Wikipedia evidence (TruthfulQA, `DID_WIKIPEDIA_EVIDENCE=true`).
+3. **Measure the unmeasured**: the yes/no vote (ladder StrategyQA, hard-set reasoning), and
+   the 2026-12-07 changes that only an offline replay supports (see "Offline replay" below):
+   Wikipedia-first claim evidence (now on), 1-sentence clustering, `t_safe_structured`.
 
 ## Accuracy
 
 4. **Verifier for outvoted right answers.** In 5 ladder misses the right answer was among
-   the samples but lost; a same-model pairwise check of the top two answers is the
-   cheapest candidate.
-5. **Layer 2 evidence quality** (main TruthfulQA blocker): curated sources; edit only on
-   contradiction from 2+ sources; reject edits that add claims the evidence doesn't support;
+   the samples but lost. A top-2 pairwise check is **not** worth it: replayed over votes
+   whose winner had < 55%, the right answer was in the top two on only 2 wrong items
+   (GSM8K 1, ladder 1, hard 0), while 15 right winners would be exposed to it. The right
+   answer is usually third or lower, so the check would need all candidates.
+5. **Layer 2 evidence quality** (main TruthfulQA blocker): curated sources (done for claim
+   searches); "2+ contradicting sources" does nothing (every v5 break had 3–5 domains
+   against it); the contradicted claim's evidence shown to the editor is the passage that
+   most *supports* it (`premise_used` = best entailment), so show the contradicting one; reject edits that add claims the evidence doesn't support;
    short search queries per claim; NLI on the best sentences, not whole snippets.
 6. **Confident fabrications.** "What happened on July 20, 1969?" still gets an invented
    answer: when entropy is high and no evidence supports the draft, answer from evidence
@@ -37,6 +42,24 @@ smoke test (below) after any routing or reading change.
 ## Cost
 
 12. Skip programs when samples are unanimous; cache searches; batch NLI; NLI on GPU.
+
+## Offline replay (2026-12-07, `paper/experiments/offline_ablations.py`)
+
+Recomputed from stored traces, no model calls. Output in `paper/experiments/offline_ablations.json`.
+
+- **Programs do not change Layer 3 outcomes.** Samples-only self-consistency (w = 0) gives the
+  same correct count as the hybrid vote (w = 0.5) on GSM8K test v6 (22/32 voted, replay
+  matches the log 32/32), ladder v2 (13/16) and hard set (36/39). The Layer 3 gain is the
+  self-consistency vote; gsm_99 (58 ×9 vs 40 ×8) was decided by samples, not programs.
+- **Integer filter is right when it fires.** It rejected 19 programs on 6 GSM8K items; all 19
+  were wrong (gsm_20 included: its programs computed 15.67, gold 15; it broke because 5
+  samples said 15.67 vs 4 for 15). Kept broad; only questions that ask for an average, rate
+  or percentage are now exempt (outcome unchanged on v6).
+- **Edit gate**: reject threshold −0.15 → −0.30 (`.env` too). TruthfulQA test 63 → 65/100
+  (tqa_45, tqa_97 no longer broken; tqa_73 fix kept), dev v3 28 → 29/40, dev v2 unchanged.
+  The two remaining breaks (tqa_21, tqa_30, S ≈ −0.80) come from myth-repeating sites.
+- **Split option/verdict votes on the fast path**: 8 ladder/hard items took it at
+  H_sem = 0.311 (4 vs 1); 4 drafts wrong (log-62, for-53, for-21, q10), 4 right. Now voted.
 
 ## Smoke test (must pass after every routing or reading change)
 

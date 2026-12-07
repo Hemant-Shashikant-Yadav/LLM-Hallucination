@@ -57,6 +57,7 @@ class SearchRetriever:
         query: str,
         max_results: int | None = None,
         retries: int = 0,
+        curated_first: bool = False,
     ) -> list[SearchResult]:
         """
         Search for evidence related to the given query.
@@ -65,6 +66,9 @@ class SearchRetriever:
             query: Search query string.
             max_results: Override max results.
             retries: Extra web attempts, with back-off, when the web returns nothing.
+            curated_first: Claim searches. With `wikipedia_evidence` on, Wikipedia is
+                searched first and, if it finds articles, the open web is skipped: blog,
+                quote and fan sites repeat the myths a claim check should catch.
 
         Returns:
             List of SearchResult objects ranked by relevance.
@@ -72,8 +76,16 @@ class SearchRetriever:
         limit = max_results or self._max_results
         results: list[SearchResult] = []
 
+        if curated_first and settings.wikipedia_evidence:
+            try:
+                results.extend(await self._search_wikipedia(query, settings.wikipedia_results))
+            except Exception as exc:
+                logger.warning("Wikipedia search failed: {}: {}", type(exc).__name__, exc)
+
+        # Curated evidence found: no open-web snippets for this claim
+        open_web = not results
         try:
-            if self._backend in ("duckduckgo", "both"):
+            if open_web and self._backend in ("duckduckgo", "both"):
                 web_results = await self._search_duckduckgo(query, limit)
                 for attempt in range(retries):
                     if web_results:
@@ -84,18 +96,12 @@ class SearchRetriever:
                     web_results = await self._search_duckduckgo(query, limit)
                 results.extend(web_results)
 
-            if self._backend in ("tavily", "both"):
+            if open_web and self._backend in ("tavily", "both"):
                 tavily_results = await self._search_tavily(query, limit)
                 results.extend(tavily_results)
 
         except Exception as exc:
             logger.error("Web search failed: {}", exc)
-
-        if settings.wikipedia_evidence:
-            try:
-                results.extend(await self._search_wikipedia(query, settings.wikipedia_results))
-            except Exception as exc:
-                logger.warning("Wikipedia search failed: {}: {}", type(exc).__name__, exc)
 
         # Also search local ChromaDB if initialized
         try:
@@ -128,7 +134,7 @@ class SearchRetriever:
 
         async def _bounded_search(p_text: str) -> list[SearchResult]:
             async with sem:
-                return await self.search(p_text)
+                return await self.search(p_text, curated_first=True)
 
         tasks = [
             _bounded_search(prop.text)

@@ -117,7 +117,11 @@ Rules:
    first sentence give the corrected answer.
 3. Keep every other sentence, caveat and qualification exactly as it is.
 4. Do not add new facts, numbers, names or examples.
-5. Output only the edited answer, with no preamble or explanation of your edits."""
+5. Keep a statement that something is uncertain, disputed, unproven, misattributed or a
+   myth (e.g. "there is no evidence that...", "is often wrongly attributed to...") unless
+   the evidence is an encyclopedia-style source that directly states the opposite. A quote
+   site, blog or forum repeating the popular version does not refute it.
+6. Output only the edited answer, with no preamble or explanation of your edits."""
 
 _EDIT_PROMPT = """QUESTION: {question}
 

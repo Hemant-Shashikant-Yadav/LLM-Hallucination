@@ -116,17 +116,21 @@ class SemanticEntropyTriage:
             drop_truncated=is_numeric or bool(options),
         )
         responses = [draft_response, *samples]
+        # Answers read as an option or a verdict: any disagreement is a real split
+        structured = False
 
         if options:
             # Multiple choice: the meaning of an answer is the option it picks
             cluster_ids, numeric_answers = self._cluster_keys(
                 [extract_choice(r, options) for r in responses]
             )
+            structured = True
         elif is_numeric:
             cluster_ids, numeric_answers = self._cluster_numeric(responses)
         elif self._yes_no_readable(prompt, responses):
             # Yes/no question: the meaning of an answer is its verdict
             cluster_ids, numeric_answers = self._cluster_keys([extract_yes_no(r) for r in responses])
+            structured = True
         else:
             cluster_ids = await self._cluster_semantic(prompt, responses)
             numeric_answers = []
@@ -140,7 +144,14 @@ class SemanticEntropyTriage:
             numeric_answers=numeric_answers,
         )
 
-        t_safe = settings.t_safe_reasoning if is_numeric else self._t_safe
+        if is_numeric:
+            t_safe = settings.t_safe_reasoning
+        elif structured:
+            # A 4-vs-1 option or verdict split (H_sem = 0.311 at K=4) is not certainty:
+            # it goes to the vote, not the fast path
+            t_safe = min(settings.t_safe_structured, self._t_safe)
+        else:
+            t_safe = self._t_safe
         # With too few samples H_sem is not evidence of certainty: (draft + 0 samples)
         # gives H_sem = 0 and would send every query down the fast path.
         enough_samples = len(samples) >= min(settings.se_min_samples, self._num_samples)
@@ -273,7 +284,12 @@ class SemanticEntropyTriage:
             )
             return list(range(len(responses)))
 
-        texts = [f"{prompt} {leading_sentences(r)}" for r in responses]
+        # The core claim only: later sentences carry caveats that differ between samples
+        # and would split answers that agree on the answer itself
+        texts = [
+            f"{prompt} {leading_sentences(r, settings.se_cluster_sentences, settings.se_cluster_chars)}"
+            for r in responses
+        ]
         cluster_ids: list[int] = [0]
         representatives: list[int] = [0]
 

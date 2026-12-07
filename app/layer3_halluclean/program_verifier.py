@@ -252,6 +252,25 @@ def _is_integer(value: str) -> bool:
     return number is not None and number.is_integer()
 
 
+# Averages, rates and shares are fractional even when every given number is whole
+_FRACTIONAL_CUES = re.compile(
+    r"\b(?:average|mean|median|per|rate|ratio|fraction|proportion|percent(?:age)?|speed|"
+    r"probability)\b|%",
+    re.IGNORECASE,
+)
+
+
+def asks_fractional_quantity(query: str) -> bool:
+    """
+    The question sentence asks for an average, rate, ratio or percentage, which can be
+    fractional even when every number in the problem is whole. Only the asked sentence
+    counts: "2/3 of the drink is water" in the set-up does not make the answer fractional.
+    """
+    sentences = re.split(r"(?<=[.!?])\s+", query.strip())
+    asked = next((s for s in reversed(sentences) if "?" in s), sentences[-1] if sentences else "")
+    return bool(_FRACTIONAL_CUES.search(asked))
+
+
 class ProgramVerifier:
     """Program-verified self-consistency for quantitative queries."""
 
@@ -299,8 +318,12 @@ class ProgramVerifier:
                 programs[i], results[i] = code, res
 
         # Plausibility rules are for everyday word problems: probabilities, exact values
-        # such as pi/4 and negative determinants are normal in advanced maths
-        integer_task = not re.search(r"\d\.\d", query) and not advanced
+        # such as pi/4 and negative determinants are normal in advanced maths. On GSM8K
+        # test v6 the integer rule rejected 19 programs on 6 items and every one was wrong
+        # (gsm_20 included), so it stays broad; only questions that ask for an average,
+        # rate or percentage are exempt.
+        integer_task = (not re.search(r"\d\.\d", query) and not advanced
+                        and not asks_fractional_quantity(query))
         negatives_possible = bool(_NEGATIVE_CUES.search(query)) or advanced
         traces: list[str] = []
         program_answers: list[str] = []

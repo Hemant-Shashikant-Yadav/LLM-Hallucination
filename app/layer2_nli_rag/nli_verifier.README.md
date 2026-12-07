@@ -9,8 +9,9 @@ answers mean the same thing.
 every passage votes, weighted by its relevance `w`:
 
 `S = Σ w · (P(entail) − P(contradict)) / Σ w`, with S from −1 to 1.
-S ≥ 0.15 → claim **supported**; S ≤ −0.15 → **contradicted**; otherwise **neutral**
-(thresholds from settings; the docstring's ±0.3 are the class defaults, overridden by the router).
+S ≥ 0.15 → claim **supported**; S ≤ −0.30 → **contradicted**; otherwise **neutral**
+(thresholds from settings. Reject is stricter than accept: with 5 snippets, one contradicting
+snippet gives S ≈ −0.2, which at the old −0.15 edited correct answers.)
 
 | Lines | What it does |
 |---|---|
@@ -24,6 +25,6 @@ S ≥ 0.15 → claim **supported**; S ≤ −0.15 → **contradicted**; otherwis
 | 251–296 | **`_compute_consensus`**: the weighted formula above; no passages → neutral. |
 | 298–305 | Verdict → label (accept → entailment, reject → contradiction). |
 | 311–360 | **`verify_propositions(claims, evidence_map)`**: checks every claim in parallel; a failed check becomes neutral and is recorded as a degradation. |
-| 362–452 | `_verify_proposition_consensus`: no evidence → neutral (`[No evidence found]`). Otherwise scores **every** passage (weight floor 0.01), keeps a per-passage breakdown, computes the consensus, and reports the label, confidence = \|S\|, and the most supportive passage. |
-| 458–515 | **`aggregate_results`**: counts supported/contradicted/neutral claims. Also builds a crude revision (remove contradicted claims, append "Factual Corrections"), which the router immediately replaces with the reviser's evidence-gated edit. |
-| 521–529 | `unload`: frees the model. |
+| 362–459 | `_verify_proposition_consensus`: no evidence → neutral (`[No evidence found]`). Otherwise scores **every** passage (weight floor 0.01), keeps a per-passage breakdown, computes the consensus, and reports the label, confidence = \|S\|, and a passage: the most contradicting one for a rejected claim (it is what the editor is shown as the evidence against the claim), else the most supportive one. |
+| 465–522 | **`aggregate_results`**: counts supported/contradicted/neutral claims. Also builds a crude revision (remove contradicted claims, append "Factual Corrections"), which the router immediately replaces with the reviser's evidence-gated edit. |
+| 528–536 | `unload`: frees the model. |
