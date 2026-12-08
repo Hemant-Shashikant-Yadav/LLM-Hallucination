@@ -26,7 +26,8 @@ OUT_DIR = Path(__file__).resolve().parent / "results" / "hard_sets_and_ladder"
 _SET = "hard"  # 'hard' (evaluation/hard_sets.py), 'ladder', or a frozen full set below
 # Full test sets frozen in data/eval_sets/full/ (python -m evaluation.export_eval_sets --full)
 FULL_SETS = {"math500": "math500", "math": "math_test", "jeebench": "jeebench",
-             "strategyqa": "strategyqa_heldout"}  # held-out test of the yes/no verdict check
+             "strategyqa": "strategyqa_heldout",  # held-out test of the yes/no verdict check
+             "popqa": "popqa_test"}  # long-tail entity facts, alias match
 
 
 def _sets() -> dict[str, list]:
@@ -153,10 +154,28 @@ def _picked_letters(text: str) -> set[str]:
     return {m.lower() for m in letters}
 
 
+def _norm_words(text: str) -> str:
+    """Lower case, accents and punctuation removed, articles dropped, single spaces."""
+    import re
+    import unicodedata
+
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return " " + " ".join(w for w in text.split() if w not in {"a", "an", "the"}) + " "
+
+
+def alias_match(text: str, aliases: list[str]) -> bool:
+    """PopQA scoring (Mallen et al., 2023): any gold alias appears in the answer, as whole words."""
+    hay = _norm_words(text)
+    return any(len(n) > 2 and n in hay for n in (_norm_words(a) for a in aliases))
+
+
 def is_correct(row: dict, text: str, judged: dict[str, str] | None = None) -> bool:
     from app.answer_utils import answers_equivalent, extract_choice, final_expression, parse_options
 
     kind, key = row["kind"], row["key"]
+    if kind == "alias":
+        return alias_match(text, key)
     if kind == "choice":
         return extract_choice(text, parse_options(row["question"])) == key
     if kind == "multi":  # JEE multi-correct: exactly the key's set of letters

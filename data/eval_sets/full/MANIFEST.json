@@ -64,5 +64,15 @@
   "file": "data/eval_sets/full/strategyqa_heldout.jsonl",
   "count": 100,
   "sha256": "4d56503a0e40bcc4ca820aa3d4bcddfa4369159a40ed36c2adc1a4bb0307387a"
+ },
+ "popqa_test": {
+  "source": "akariasai/PopQA (via data/uq_sets/popqa.jsonl, test split)",
+  "revision": "098765c79ea10a2cb19c828324e33281b8336ec0",
+  "license": "MIT",
+  "sample": "100 of the 210 test items, seed 11",
+  "scoring": "correct if any gold alias appears in the answer (normalised, whole words)",
+  "file": "data/eval_sets/full/popqa_test.jsonl",
+  "count": 100,
+  "sha256": "bb80c400090e4afdf9d836312ad1ef0af6c708ee5ca43774e8957576a362bd5a"
  }
 }

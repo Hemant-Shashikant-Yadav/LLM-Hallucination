@@ -95,7 +95,8 @@ def _from_scored_json(path: Path) -> dict[str, pd.DataFrame]:
     df = pd.DataFrame(rows).set_index("id")
     df["changed"] = df["answer"] != df["draft"]
     df["raw_tokens"] = float("nan")
-    return {path.stem.rsplit("_", 2)[0]: df[["raw_ok", "fw_ok", "layers", "changed", "tokens", "seconds",
+    # <set>_<tag>_scored: set names have no underscore, tags may (popqa_llama32_v8_scored)
+    return {path.stem.split("_", 1)[0]: df[["raw_ok", "fw_ok", "layers", "changed", "tokens", "seconds",
                                             "raw_tokens", "category"]]}
 
 

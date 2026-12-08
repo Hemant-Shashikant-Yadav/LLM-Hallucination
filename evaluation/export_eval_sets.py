@@ -9,6 +9,7 @@ used). The small sets written for this project are defined in code and listed th
 Usage:
   python -m evaluation.export_eval_sets             # everything
   python -m evaluation.export_eval_sets strategyqa  # only the held-out StrategyQA set
+  python -m evaluation.export_eval_sets popqa       # only the PopQA test sample
 """
 
 from __future__ import annotations
@@ -129,15 +130,46 @@ def export_strategyqa_heldout(manifest: dict) -> None:
                                         f"excluding the {len(ladder_ids)} ladder items"}, manifest)
 
 
+POPQA_N = 100
+POPQA_SEED = 11
+
+
+def export_popqa(manifest: dict) -> None:
+    """
+    100 PopQA test questions (long-tail entity facts, scored by alias match): a factual set
+    that, unlike TruthfulQA, is not built around popular misconceptions. Sampled from the
+    frozen 210-item test split of data/uq_sets/popqa.jsonl (5 popularity bins, seed 7).
+    """
+    import random
+
+    src = ROOT / "data" / "uq_sets" / "popqa.jsonl"
+    pool = [r for r in map(json.loads, src.read_text(encoding="utf-8").splitlines()) if r["split"] == "test"]
+    rows = [
+        {"id": r["id"], "subject": "PopQA", "question": r["question"], "kind": "alias",
+         "key": r["answers"], "prop": r["meta"]["prop"], "s_pop": r["meta"]["s_pop"],
+         "pop_bin": r["meta"]["pop_bin"]}
+        for r in random.Random(POPQA_SEED).sample(pool, POPQA_N)
+    ]
+    _write("popqa_test", rows,
+           {"source": "akariasai/PopQA (via data/uq_sets/popqa.jsonl, test split)",
+            "revision": "098765c79ea10a2cb19c828324e33281b8336ec0", "license": "MIT",
+            "sample": f"{POPQA_N} of the 210 test items, seed {POPQA_SEED}",
+            "scoring": "correct if any gold alias appears in the answer (normalised, whole words)"},
+           manifest)
+
+
 if __name__ == "__main__":
     import sys
 
-    if sys.argv[1:] == ["strategyqa"]:
+    one = {"strategyqa": ("strategyqa_heldout", export_strategyqa_heldout),
+           "popqa": ("popqa_test", export_popqa)}
+    if sys.argv[1:2] and sys.argv[1] in one:
         # Add just this set to the existing manifest (the others are unchanged)
+        name, export = one[sys.argv[1]]
         path = OUT / "MANIFEST.json"
         manifest = json.loads(path.read_text(encoding="utf-8"))
-        export_strategyqa_heldout(manifest)
+        export(manifest)
         path.write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
-        print(f"strategyqa_heldout {manifest['strategyqa_heldout']['count']} items")
+        print(f"{name} {manifest[name]['count']} items")
     else:
         main()
