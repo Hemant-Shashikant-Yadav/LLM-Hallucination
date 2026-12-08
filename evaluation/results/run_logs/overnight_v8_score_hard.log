@@ -1,0 +1,10 @@
+
+v4: category       n     raw  framework  fixed  broken  avg s
+    12th maths    20  19/20     20/20        1       0    145
+    JEE MCQ       15  14/15     14/15        0       0    135
+    real-life     15  12/15     14/15        2       0     63
+    reasoning     12   7/12      9/12        3       1     23
+    hard maths    12   8/12     10/12        2       0    248
+    ALL           74  60/74     67/74        8       1    123
+
+framework wrong: j05, r02, q05, q11, q12, h02, h12

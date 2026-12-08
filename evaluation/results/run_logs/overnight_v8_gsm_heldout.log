@@ -1,0 +1,204 @@
+[32m21:43:20.499[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m460[0m - [1mAPI healthy: {'t_safe': 0.35, 'triage_mode': 'semantic_entropy', 'se_num_samples': 4, 'judge_model': 'qwen2.5:3b', 'nli_confidence_threshold': 0.65, 'ollama_model': 'qwen2.5:3b', 'probe_model': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0', 'nli_model': 'cross-encoder/nli-deberta-v3-base', 'search_backend': 'duckduckgo', 'device': 'cpu', 'use_fp16': True}[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m21:43:24.974[0m | [1mINFO    [0m | [36m__main__[0m:[36mload_gsm8k[0m:[36m129[0m - [1mLoaded 200 GSM8K samples[0m
+[32m21:43:25.203[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[1/200] gsm8k: Jerome had 4 friends who came to visit him on a certain day. The first[0m
+[32m21:43:51.663[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[2/200] gsm8k: Solo has to read 4 pages from his Science textbook, 20 pages from his [0m
+[32m21:45:28.988[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[3/200] gsm8k: John likes to have a glass of water with breakfast, lunch and dinner. [0m
+[32m21:47:08.545[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[4/200] gsm8k: A fog bank rolls in from the ocean to cover a city. It takes 10 minute[0m
+[32m21:47:31.599[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[5/200] gsm8k: Poppy is solving a 1000-piece jigsaw puzzle. She places a quarter of t[0m
+[32m21:47:56.487[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[6/200] gsm8k: Cody eats three times as many cookies as Amir eats. If Amir eats 5 coo[0m
+[32m21:48:02.832[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[7/200] gsm8k: John has 3 boxes.  Each box is 5 inches by 6 inches by 4 inches.  The [0m
+[32m21:49:35.087[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[8/200] gsm8k: Frankie watches TV after he finishes his homework every night. On Mond[0m
+[32m21:50:09.648[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[9/200] gsm8k: Henry is making cookies for a local baking competition. He wants to ma[0m
+[32m21:52:05.145[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[10/200] gsm8k: A local gas station is selling gas for $3.00 a gallon.  An app company[0m
+[32m21:52:31.845[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[11/200] gsm8k: Marcell and Beatrice are having a contest to see who can eat the most [0m
+[32m21:52:58.369[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[12/200] gsm8k: Julia’s boat sprang a leak while she was out on the lake. The boat was[0m
+[32m21:55:07.980[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[13/200] gsm8k: A classroom has a whiteboard which is shared between the 4 teachers wh[0m
+[32m21:55:30.252[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[14/200] gsm8k: Ryan plants 2 flowers a day in his garden. After 15 days, how many flo[0m
+[32m21:55:40.405[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[15/200] gsm8k: Jamal's phone can hold 6 times more photographs than can Brittany's ph[0m
+[32m21:56:07.280[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[16/200] gsm8k: Sasha notices that prices for lumber have gone up 50% in the last few [0m
+[32m21:56:50.916[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[17/200] gsm8k: Katy makes coffee using teaspoons of sugar and cups of water in the ra[0m
+[32m21:57:12.378[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[18/200] gsm8k: John buys 2 pairs of shoes for each of his 3 children.  They cost $60 [0m
+[32m21:57:28.408[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[19/200] gsm8k: A customs officer at the main port of SeaSide clearances counted 2 con[0m
+[32m21:57:52.524[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[20/200] gsm8k: Adrien's total salary was 30 percent higher than Lylah's. Four years l[0m
+[32m22:00:44.661[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[21/200] gsm8k: Miguel uses 2 pads of paper a week for his drawing. If there are 30 sh[0m
+[32m22:01:03.155[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[22/200] gsm8k: Morisette and Kael were asked to bring fruits. Morisette brought 5 app[0m
+[32m22:01:30.143[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[23/200] gsm8k: Sadie slept 8 hours on Monday. For the next two days, she slept 2 hour[0m
+[32m22:03:29.234[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[24/200] gsm8k: Rosie can run 10 miles per hour for 3 hours. After that, she runs 5 mi[0m
+[32m22:04:06.221[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[25/200] gsm8k: Jennie is helping at her mom's office. She has a pile of 60 letters ne[0m
+[32m22:05:12.274[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[26/200] gsm8k: Julia was preparing for a dinner party at her house, where she intende[0m
+[32m22:05:33.214[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[27/200] gsm8k: Dylan needed chicken sausages and fish sausages to make sausage buns a[0m
+[32m22:05:50.338[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[28/200] gsm8k: After transferring to a new school, Amy made 20 more friends than Lily[0m
+[32m22:06:08.481[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[29/200] gsm8k: Well's mother sells watermelons, peppers, and oranges at the local sto[0m
+[32m22:06:44.945[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[30/200] gsm8k: A hospital sees 500 people a day.  Each patient is seen for an average[0m
+[32m22:09:36.826[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[31/200] gsm8k: Nissa hires 60 seasonal workers to play elves in her department store'[0m
+[32m22:09:53.499[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[32/200] gsm8k: The expenditure of Joseph in May was $500. In June, his expenditure wa[0m
+[32m22:10:09.980[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[33/200] gsm8k: Pam and Fred went to a carnival. Pam rode the roller coaster 2 times w[0m
+[32m22:10:45.876[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[34/200] gsm8k: On Monday, Walt walked 4 miles. Tuesday, he walked 6 times as many mil[0m
+[32m22:11:11.579[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[35/200] gsm8k: Tom gets 4 car washes a month.  If each car wash costs $15 how much do[0m
+[32m22:11:29.266[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[36/200] gsm8k: Brian's friend Bobby has 5 fewer than 3 times as many video games as B[0m
+[32m22:11:48.556[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[37/200] gsm8k: There are 27 unicorns left in the world.  One third of them are in the[0m
+[32m22:12:04.494[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[38/200] gsm8k: Rory orders 2 subs for $7.50 each, 2 bags of chips for $1.50 each and [0m
+[32m22:12:40.444[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[39/200] gsm8k: Mark took a test yesterday that consisted of 75 questions. He complete[0m
+[32m22:13:15.769[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[40/200] gsm8k: In a candy machine, there are 22 more than four times the number of pi[0m
+[32m22:13:35.929[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[41/200] gsm8k: Of the 20 available cars for rent, 12 are automatic cars, 4 are manual[0m
+[32m22:14:05.238[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[42/200] gsm8k: There are 700 bees in a hive. There are twice as many worker bees as b[0m
+[32m22:14:35.877[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[43/200] gsm8k: Jordan plays video games for 2 hours every day. He also has a part-tim[0m
+[32m22:14:58.530[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[44/200] gsm8k: John buys milk for 2 dollars, eggs for 3 dollars, light bulbs for 3 do[0m
+[32m22:17:02.956[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[45/200] gsm8k: Kim has started his own housekeeping business and is calculating how m[0m
+[32m22:17:36.202[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[46/200] gsm8k: John has 10 hectares of a pineapple field. There are 100 pineapples pe[0m
+[32m22:18:04.853[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[47/200] gsm8k: Johnny is picking up the toys on the floor of his room.  He'd dumped a[0m
+[32m22:18:25.434[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[48/200] gsm8k: Debra is monitoring a beehive to see how many bees come and go in a da[0m
+[32m22:21:02.564[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[49/200] gsm8k: Brittany and her mom go to the museum. The cost of admission is $12 fo[0m
+[32m22:21:18.076[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[50/200] gsm8k: Charlie has three times as many Facebook friends as Dorothy. James has[0m
+[32m22:21:40.419[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[51/200] gsm8k: Steve and Tim decide to see who can get home from school the fastest. [0m
+[32m22:22:19.787[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[52/200] gsm8k: Shawnda decides that her neighborhood kids could really use a bike inf[0m
+[32m22:23:08.137[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[53/200] gsm8k: Carl buys ten packs of cookies. Each pack of cookies has six cookies i[0m
+[32m22:23:26.819[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[54/200] gsm8k: Dave bought a large pack of french fries and ate fourteen before a hun[0m
+[32m22:26:05.528[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[55/200] gsm8k: On Mondays, Wednesdays, and Fridays, college student Kimo has three 1-[0m
+[32m22:27:45.289[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[56/200] gsm8k: Bill bakes 300 rolls, 120 chocolate croissants, and 60 baguettes every[0m
+[32m22:28:27.831[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[57/200] gsm8k: The zookeeper feeds all the apes in the zoo. He orders all the bananas[0m
+[32m22:28:50.578[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[58/200] gsm8k: Blake and Kelly are having a contest to see who can run the most in 15[0m
+[32m22:31:23.949[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[59/200] gsm8k: Raphael went to buy some school supplies. He bought 4 pens which cost [0m
+[32m22:31:44.864[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[60/200] gsm8k: Finn watches 11 tadpoles swimming in the pond.  Suddenly he sees 6 of [0m
+[32m22:31:57.492[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[61/200] gsm8k: A tank of water has a depth of 17 feet on Monday. On Tuesday, the tank[0m
+[32m22:32:16.480[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[62/200] gsm8k: Anakin and Locsin went to the beach today. Anakin caught 10 starfish, [0m
+[32m22:32:50.876[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[63/200] gsm8k: If a bag of marbles costs $20 and the price increases by 20% of the or[0m
+[32m22:36:04.365[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[64/200] gsm8k: In a room, there are various toys: 5 red cars, 3 action figures, and a[0m
+[32m22:36:32.933[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[65/200] gsm8k: Jackie is trying to decide whether to do her taxes herself or hire an [0m
+[32m22:37:43.527[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[66/200] gsm8k: For his 30th birthday, Elvira chose a new computer with many accessori[0m
+[32m22:38:06.085[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[67/200] gsm8k: Sandra's neighbor gives her a basket of 9 eggs every time she babysits[0m
+[32m22:39:32.711[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[68/200] gsm8k: Seth is twice as old as Brooke. In 2 years, the sum of their ages will[0m
+[32m22:39:58.236[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[69/200] gsm8k: Jimmy has $2 more than twice the money Ethel has. If Ethal has $8, how[0m
+[32m22:40:12.843[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[70/200] gsm8k: Pancho walks 20 miles a day. Except on weekends when he walks 10 miles[0m
+[32m22:40:33.836[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[71/200] gsm8k: The marching band is ordering new uniforms. Each uniform comes with a [0m
+[32m22:41:00.861[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[72/200] gsm8k: Jake is walking through the Museum of Entomology. He sees 80 spiders w[0m
+[32m22:41:26.441[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[73/200] gsm8k: There are four birds at the Caboose. Sally Two is three years older th[0m
+[32m22:43:15.038[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[74/200] gsm8k: Jessica is trying to figure out how much to pay on all her debts each [0m
+[32m22:44:32.980[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[75/200] gsm8k: Billy is peeling and cutting potatoes in preparation for making potato[0m
+[32m22:45:57.846[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[76/200] gsm8k: Juan and his brother Carlos are selling lemonade. For each gallon they[0m
+[32m22:46:53.538[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[77/200] gsm8k: In a race with 240 Asians, 80 were Japanese, and the rest were Chinese[0m
+[32m22:47:13.001[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[78/200] gsm8k: Zaid spends 1/4 of his salary on rent, 1/3 on car fuel and donates hal[0m
+[32m22:49:15.713[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[79/200] gsm8k: Rani has ten more crabs than Monic, who has 4 fewer crabs than Bo. If [0m
+[32m22:49:44.373[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[80/200] gsm8k: Lloyd earns $10 an hour on Math tutoring.  He tutored 5 hours for the [0m
+[32m22:50:07.909[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[81/200] gsm8k: Two candidates are running for class representative at Sarai's school.[0m
+[32m22:50:27.341[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[82/200] gsm8k: Sandra, the florist around the corner, is very unhappy with Fred's inc[0m
+[32m22:52:11.835[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[83/200] gsm8k: Jean is two years older than Mark.  Two years ago Mark was 5 years old[0m
+[32m22:52:37.554[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[84/200] gsm8k: Two track teams are competing against each other in a 4 by 400 meter r[0m
+[32m22:53:07.340[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[85/200] gsm8k: Jerry is rolling a six-sided die. How much more likely is it (expresse[0m
+[32m22:55:15.859[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[86/200] gsm8k: Jenna and her mother picked some apples from their apple farm. Jenna p[0m
+[32m22:55:29.093[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[87/200] gsm8k: Russell works at a pet store and is distributing straw among the roden[0m
+[32m22:59:11.506[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[88/200] gsm8k: Mandy owes Benedict $100. They agreed to have monthly interest of 2%. [0m
+[32m22:59:31.249[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[89/200] gsm8k: A trader buys some bags of wheat from a farmer at a rate of $20 per ba[0m
+[32m23:00:02.155[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[90/200] gsm8k: Three friends spent $20.25 on 3 tickets to the fair. They also spent $[0m
+[32m23:00:31.957[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[91/200] gsm8k: John collects peaches for 3 hours.  He can collect 2 peaches a minute.[0m
+[32m23:00:49.748[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[92/200] gsm8k: Ducks need to eat 3.5 pounds of insects each week to survive. If there[0m
+[32m23:01:10.642[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[93/200] gsm8k: Tom plants 10 trees a year.  Every year he also chops down 2 trees a y[0m
+[32m23:01:41.128[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[94/200] gsm8k: Sue lives in a fun neighborhood.  One weekend, the neighbors decided t[0m
+[32m23:03:16.634[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[95/200] gsm8k: Violetta wants to buy new crayons. She needs them in 5 different color[0m
+[32m23:03:28.550[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[96/200] gsm8k: A pen costs as much as a pencil and eraser combined. A pencil costs $1[0m
+[32m23:03:46.713[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[97/200] gsm8k: 200 pounds of carrots are to be distributed to 40 restaurants in a cer[0m
+[32m23:04:06.912[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[98/200] gsm8k: In the city of Soda, there are exactly 23786 inhabitants. They include[0m
+[32m23:04:28.054[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[99/200] gsm8k: Elaine initially had 20 Pokemon cards. After a month, she collected th[0m
+[32m23:06:32.486[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[100/200] gsm8k: Mark is a copy-editor. He edits an equal number of sentences each week[0m
+[32m23:08:24.814[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[101/200] gsm8k: Baldur gets water from a well. He gets 5 pails of water every morning [0m
+[32m23:08:46.270[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[102/200] gsm8k: John wins an award at work.  The award has a 1 time monetary reward of[0m
+[32m23:10:03.520[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[103/200] gsm8k: Josie grows grapes on her 10-acre farm.  Each acre produces 5 tons of [0m
+[32m23:10:24.028[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[104/200] gsm8k: Carl’s favorite food is cheese. He ate a sandwich every day this week [0m
+[32m23:12:35.388[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[105/200] gsm8k: Janet had 22 green pens and 10 yellow pens. Then she bought 6 bags of [0m
+[32m23:12:58.425[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[106/200] gsm8k: Brinley is in Mr. Bert's math class. Mr. Bert gives six tests each sem[0m
+[32m23:16:04.411[0m | [33m[1mWARNING [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m246[0m - [33m[1mgsm_205 / full_framework degraded (trace 32b8e2974357): ['layer3.plan: planner output unusable; using generic 3-step plan'][0m
+[32m23:16:04.426[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[107/200] gsm8k: Micheal loves riding a bike. He rode it at least 5 times a week and ma[0m
+[32m23:16:37.892[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[108/200] gsm8k: Joe's bag of Halloween candy has 25 chocolate bars and 80 candied appl[0m
+[32m23:17:06.361[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[109/200] gsm8k: Rose went to the store on Monday and bought 4 cakes. Tuesday she went [0m
+[32m23:17:28.473[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[110/200] gsm8k: Twenty dozen cups cost $1200 less than the total cost of half a dozen [0m
+[32m23:19:31.198[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[111/200] gsm8k: Sara wants to buy herself a new jacket and 2 pairs of shoes. The jacke[0m
+[32m23:21:37.817[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[112/200] gsm8k: Jerry has a flock of chickens. The red chickens produce 3 eggs a day, [0m
+[32m23:22:10.825[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[113/200] gsm8k: Gary likes to walk around the edge of the local park, which is a recta[0m
+[32m23:22:38.707[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[114/200] gsm8k: While at the dollar store, Sloane counts 100 customers entering the st[0m
+[32m23:23:03.175[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[115/200] gsm8k: Jerry has two pools, both with leaks emptying them out at 4 gallons/mi[0m
+[32m23:27:11.948[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[116/200] gsm8k: Lori wants to buy a $320.00 pair of shoes and a matching belt that is [0m
+[32m23:27:31.459[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[117/200] gsm8k: Janeth borrowed $2000 and promised to return it with an additional 10%[0m
+[32m23:27:58.050[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[118/200] gsm8k: There are 4 roses in the vase. There are 7 more dahlias than roses in [0m
+[32m23:28:13.900[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[119/200] gsm8k: Adrian's age is three times the age of Harriet, and Harriet is half th[0m
+[32m23:28:45.451[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[120/200] gsm8k: Four students scored a total of 251 points in a board game. Naomi scor[0m
+[32m23:29:14.337[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[121/200] gsm8k: It takes Carmen 10 minutes to finish a crossword puzzle and 5 minutes [0m
+[32m23:29:38.100[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[122/200] gsm8k: A water tank is filled with 120 liters of water. Celine used 90 liters[0m
+[32m23:29:58.097[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[123/200] gsm8k: Andy plants 90 geraniums and 40 fewer petunias that geraniums. How man[0m
+[32m23:30:14.821[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[124/200] gsm8k: A company spends $15000 on advertising for a year, and then spends a t[0m
+[32m23:30:33.684[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[125/200] gsm8k: Carlos and Benji are at the beach. Carlos rents a canoe for $30 an hou[0m
+[32m23:31:00.908[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[126/200] gsm8k: Andrew plans a road trip from New Jersey to Rochester. It takes 6 days[0m
+[32m23:31:20.526[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[127/200] gsm8k: James is counting his Pokemon cards. He has 30 fire type, 20 grass typ[0m
+[32m23:32:58.775[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[128/200] gsm8k: Chad ordered a build-your-own burrito for lunch.  The base burrito is [0m
+[32m23:33:24.549[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[129/200] gsm8k: Kalinda is working on a 360 piece puzzle with her mom. Kalinda can nor[0m
+[32m23:33:51.514[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[130/200] gsm8k: A watermelon farm produced 120 baby watermelons. Ashlyn went to the fa[0m
+[32m23:35:14.274[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[131/200] gsm8k: Mark buys a fleet of 12 cars for his company.  Each car sells for $20,[0m
+[32m23:35:48.850[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[132/200] gsm8k: Kylie and Robert enjoy going to the beach to collect shells. On Monday[0m
+[32m23:36:04.155[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[133/200] gsm8k: Dax went to their farm to pick some apples and found half as many bugs[0m
+[32m23:36:21.704[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[134/200] gsm8k: There are 36 penguins sunbathing in the snow.  One-third of them jump [0m
+[32m23:36:40.811[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[135/200] gsm8k: Steve decides to start eating more tomatoes and decides to grows his o[0m
+[32m23:38:31.041[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[136/200] gsm8k: John orders some pizzas to share with his friends.  There are 20 frien[0m
+[32m23:39:27.080[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[137/200] gsm8k: Ram uses a lot of pens. He discovered that he can save money by mixing[0m
+[32m23:41:25.761[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[138/200] gsm8k: Johnny took his allowance of $20 and added an extra $10 to it.  He the[0m
+[32m23:41:38.054[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[139/200] gsm8k: Mary is two years younger than Joan, who is five years older than Jess[0m
+[32m23:42:01.737[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[140/200] gsm8k: The number of students in a school hall was 1000. The hall had 3 entra[0m
+[32m23:42:27.633[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[141/200] gsm8k: James has 6 more candies than Robert. John has twice as many candies a[0m
+[32m23:42:49.500[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[142/200] gsm8k: Dolly has two books. Pandora has one. If both Dolly and Pandora read e[0m
+[32m23:44:38.097[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[143/200] gsm8k: Mike was a pen pal with 5 people.  He stopped being penpals with 2 of [0m
+[32m23:47:06.353[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[144/200] gsm8k: Jason has a phone plan of 1000 minutes per month. Every day he has a 1[0m
+[32m23:47:30.671[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[145/200] gsm8k: Griffin had 24 french fries, but Kyle took 5 of them.  Billy took twic[0m
+[32m23:48:03.600[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[146/200] gsm8k: There are 4 snails in one aquarium and 32 snails in another aquarium. [0m
+[32m23:49:26.474[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[147/200] gsm8k: Jeans makeup artist charges her $250 an hour.  She requires very expen[0m
+[32m23:50:05.824[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[148/200] gsm8k: Isabelle bought party supplies for her little sister’s birthday party.[0m
+[32m23:50:27.409[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[149/200] gsm8k: A chef bought 4 bags of onions. Each bag weighs 50 pounds. A pound of [0m
+[32m23:50:43.362[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[150/200] gsm8k: On Monday, Sue ate 4 times as many cookies as her sister. On Tuesday, [0m
+[32m23:52:59.250[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[151/200] gsm8k: Each class in a school has 20 students. There are 3 classes. The schoo[0m
+[32m23:54:47.506[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[152/200] gsm8k: Travis had 61 apps on his tablet. He deleted 9 apps he didn't use anym[0m
+[32m23:54:55.972[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[153/200] gsm8k: Last night Rick killed ten wolves and 15 cougars while hunting. Today [0m
+[32m23:56:20.427[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[154/200] gsm8k: Bill starts on the 3rd floor. He rides the elevator up to the floor th[0m
+[32m23:56:30.150[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[155/200] gsm8k: Shelly's 3 kids spent all day at the water park.  Mitchel went down th[0m
+[32m23:56:49.784[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[156/200] gsm8k: Ten stalls have 20 cows each. Mr. Sylas buys 40 cows and divides them [0m
+[32m23:57:14.208[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[157/200] gsm8k: Brady is counting the money in his piggy bank. He has 100 pennies, 40 [0m
+[32m23:57:49.038[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[158/200] gsm8k: Each solid 10-foot section of a redwood tree weighs 400 pounds. Termit[0m
+[32m23:58:25.521[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[159/200] gsm8k: Nancy is returning her overdue books to the library. She owes $0.50 ce[0m
+[32m23:58:42.557[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[160/200] gsm8k: Andrea has 8 more apples than Jamal and half as many bananas as Jamal.[0m
+[32m00:01:19.843[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[161/200] gsm8k: Two cups of flour are needed to make a dozen cookies. Carla is making [0m
+[32m00:01:45.432[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[162/200] gsm8k: There are 9,300 pennies in a cup. What is the total dollar amount in a[0m
+[32m00:02:12.262[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[163/200] gsm8k: Maddison has 5 boxes with 50 marbles in each box. Then she gets 20 mar[0m
+[32m00:02:27.451[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[164/200] gsm8k: There are 6 trees in Chris's yard.  Ferdinand has half the number of t[0m
+[32m00:02:46.974[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[165/200] gsm8k: Carmen has $100, Samantha has $25 more than Carmen, and Daisy has $50 [0m
+[32m00:03:10.243[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[166/200] gsm8k: Mrs. Cruz is looking for a house that will not go beyond her $400 000 [0m
+[32m00:03:41.679[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[167/200] gsm8k: Mr. Tan sold his house for $400 000. He paid the transfer fees that am[0m
+[32m00:05:14.198[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[168/200] gsm8k: It takes 20 minutes for the oil to heat up to 300 degrees.  It then ta[0m
+[32m00:06:53.293[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[169/200] gsm8k: A real estate agent has spent $5 on each newspaper ad and spent $75 on[0m
+[32m00:07:20.294[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[170/200] gsm8k: A juggler can juggle 16 balls.  Half of the balls are golf balls, and [0m
+[32m00:07:46.009[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[171/200] gsm8k: Mary buys 3 bags of M&Ms. The first bag has 300 M&Ms in it. The second[0m
+[32m00:08:09.279[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[172/200] gsm8k: John has 2 houses with 3 bedrooms each.  Each bedroom has 2 windows ea[0m
+[32m00:09:23.524[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[173/200] gsm8k: A mother goes shopping. She buys cocoa at $4.20, laundry at $9.45 and [0m
+[32m00:09:42.409[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[174/200] gsm8k: Terri is knitting a sweater with two sleeves, a collar, and a decorati[0m
+[32m00:11:45.293[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[175/200] gsm8k: It's April, and Mrs. Rylan has been busy on her farm planting differen[0m
+[32m00:12:11.714[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[176/200] gsm8k: Sean is practicing for his role in a theater production. He has to mem[0m
+[32m00:12:45.545[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[177/200] gsm8k: Carly had 80 cards, 2/5 of the cards had the letter A on them, 1/2 of [0m
+[32m00:13:21.603[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[178/200] gsm8k: It takes Matthew 3 minutes to dig a small hole for shrubs and 10 minut[0m
+[32m00:13:52.234[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[179/200] gsm8k: Mico and Marco wanted to get to know each other. They realized that th[0m
+[32m00:14:14.965[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[180/200] gsm8k: Ruby is 6 times older than Sam. In 9 years, Ruby will be 3 times as ol[0m
+[32m00:14:50.765[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[181/200] gsm8k: Peter purchased 20 popsicles at $0.25 each. He also purchased 4 ice cr[0m
+[32m00:15:13.114[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[182/200] gsm8k: A cobra, which has 70 spots, has twice as many spots as a mamba. If th[0m
+[32m00:15:48.313[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[183/200] gsm8k: Maddy is buying pizza for her cousin's soccer game. There are 12 team [0m
+[32m00:16:15.208[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[184/200] gsm8k: Katerina makes designer jewelry.  Her specialty is topaz necklaces.  S[0m
+[32m00:16:45.202[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[185/200] gsm8k: Alani's family decided that the children should write stories of any k[0m
+[32m00:17:16.698[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[186/200] gsm8k: If Ann is 9 years old and her brother is twice her age, how old will h[0m
+[32m00:17:21.971[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[187/200] gsm8k: Kelly has 5 quarters and 2 dimes. If she buys a can of pop for 55 cent[0m
+[32m00:17:40.627[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[188/200] gsm8k: A 76-star flag has three rows of 8 stars, two rows of 6 stars and the [0m
+[32m00:18:05.199[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[189/200] gsm8k: A landscaping company is delivering flagstones to a customer’s yard. E[0m
+[32m00:18:26.881[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[190/200] gsm8k: A car in the fast lane is traveling at 60 miles/hour. A car in the slo[0m
+[32m00:20:24.194[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[191/200] gsm8k: Ali is a superstar counter. He has won 22 medals for counting super fa[0m
+[32m00:20:50.199[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[192/200] gsm8k: 4 adults and 8 children are to share 8 packets of chocolate bars. Each[0m
+[32m00:21:14.466[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[193/200] gsm8k: Susan earns $5 every 10 minutes for an online task she does. If she wo[0m
+[32m00:22:47.143[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[194/200] gsm8k: Three friends: Mike, Jim, and Tony decided to play a game. After 3 rou[0m
+[32m00:23:16.370[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[195/200] gsm8k: Will buys 15 oranges. When he gets home, he asks his 2 sons to wash as[0m
+[32m00:23:38.198[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[196/200] gsm8k: Darren decides to do body exercises for a whole week. He does 100 push[0m
+[32m00:24:13.308[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[197/200] gsm8k: Each person in a certain household consumes 0.2 kg of rice every meal.[0m
+[32m00:26:18.276[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[198/200] gsm8k: Sam sells bread. He has a target of selling 120 crates of bread in a w[0m
+[32m00:26:39.703[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[199/200] gsm8k: Carmen goes to an auction to win an antique desk. She accepts the open[0m
+[32m00:29:14.345[0m | [1mINFO    [0m | [36m__main__[0m:[36mbenchmark_dataset[0m:[36m222[0m - [1m[200/200] gsm8k: John hires a driving service to get him to work each day.  His work is[0m

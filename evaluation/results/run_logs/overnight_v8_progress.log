@@ -1,0 +1,35 @@
+[2026-12-07 21:42:25] ollama ps before start:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[2026-12-07 21:43:15] server healthy
+NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b    357c53fb659c    2.2 GB    100% GPU     4096       llamacpp    9 minutes from now    
+[2026-12-07 21:43:15] START gsm_heldout
+[2026-12-08 00:31:11] END gsm_heldout (exit 0)
+[2026-12-08 00:31:11] START gsm_sc
+[2026-12-08 02:34:49] END gsm_sc (exit 0)
+[2026-12-08 02:34:49] START strategyqa
+[2026-12-08 03:26:37] END strategyqa (exit 0)
+[2026-12-08 03:26:37] START hard
+[2026-12-08 05:58:43] END hard (exit 0)
+[2026-12-08 05:58:43] START ladder
+[2026-12-08 07:42:59] END ladder (exit 0)
+[2026-12-08 07:42:59] START tqa
+[2026-12-08 08:49:36] END tqa (exit 0)
+[2026-12-08 08:49:36] START gsm_nofast
+[2026-12-08 19:19:35] END gsm_nofast (exit 0)
+[2026-12-08 19:19:35] stopping server; unloading the pipeline model
+[2026-12-08 19:19:35] START score_test_qwen3b_v8_gsm100_299
+[2026-12-08 19:19:49] END score_test_qwen3b_v8_gsm100_299 (exit 0)
+[2026-12-08 19:19:49] START score_test_qwen3b_v8_sc
+[2026-12-08 19:19:54] END score_test_qwen3b_v8_sc (exit 0)
+[2026-12-08 19:19:54] START score_test_qwen3b_v8_nofast
+[2026-12-08 19:19:59] END score_test_qwen3b_v8_nofast (exit 0)
+[2026-12-08 19:19:59] START score_tqa
+[2026-12-08 19:41:24] END score_tqa (exit 0)
+[2026-12-08 19:41:24] START score_strategyqa
+[2026-12-08 19:46:18] END score_strategyqa (exit 0)
+[2026-12-08 19:46:18] START score_hard
+[2026-12-08 19:46:21] END score_hard (exit 0)
+[2026-12-08 19:46:21] START score_ladder
+[2026-12-08 19:46:23] END score_ladder (exit 0)
+[2026-12-08 19:46:38] ALL DONE; comparison in evaluation/results/run_logs/overnight_v8_compare.log

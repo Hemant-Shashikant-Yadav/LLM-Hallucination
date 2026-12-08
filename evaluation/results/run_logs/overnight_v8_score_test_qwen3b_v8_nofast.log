@@ -1,0 +1,31 @@
+[32m19:19:58.745[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\test_qwen3b_v8_nofast[0m
+
+================================================================================
+  GSM8K summary
+================================================================================
+dataset                                     gsm8k         gsm8k
+config                                   baseline  no_fast_path
+n                                             100           100
+is_correct_pct                               86.0          87.0
+is_correct_ci95                      [79.0, 92.0]  [80.0, 93.0]
+is_correct_legacy_pct                        89.0          92.0
+is_correct_legacy_ci95               [83.0, 95.0]  [87.0, 97.0]
+avg_latency_s                                6.94        371.01
+avg_tokens                                  380.5        9187.0
+is_correct_delta_vs_baseline                  NaN           1.0
+is_correct_mcnemar_p                          NaN           1.0
+is_correct_legacy_delta_vs_baseline           NaN           3.0
+is_correct_legacy_mcnemar_p                   NaN         0.375
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=100)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 86.000000 & [79.0, 92.0] & 6.940000 & 380.500000 \\
+Framework, no fast path & 87.000000 & [80.0, 93.0] & 371.010000 & 9187.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

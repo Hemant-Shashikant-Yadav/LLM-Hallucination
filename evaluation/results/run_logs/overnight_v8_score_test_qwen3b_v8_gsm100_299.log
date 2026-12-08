@@ -1,0 +1,36 @@
+[32m19:19:48.731[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\test_qwen3b_v8_gsm100_299[0m
+
+================================================================================
+  GSM8K summary
+================================================================================
+dataset                                     gsm8k           gsm8k
+config                                   baseline  full_framework
+n                                             200             200
+is_correct_pct                               84.0            91.0
+is_correct_ci95                      [79.0, 89.0]    [87.0, 95.0]
+is_correct_legacy_pct                        90.5            94.0
+is_correct_legacy_ci95               [86.5, 94.5]    [90.5, 97.0]
+avg_latency_s                                5.95           50.31
+avg_tokens                                  399.0          4455.5
+is_correct_delta_vs_baseline                  NaN             7.0
+is_correct_mcnemar_p                          NaN          0.0005
+is_correct_legacy_delta_vs_baseline           NaN             3.5
+is_correct_legacy_mcnemar_p                   NaN          0.0156
+
+Routing breakdown (full_framework):
+    triage_decision   n  framework_acc  baseline_acc  changed  mean_entropy
+reasoning_uncertain  55          0.709         0.455    0.364         0.527
+               safe 145          0.986         0.986    0.000         0.000
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=200)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (qwen2.5:3b) & 84.000000 & [79.0, 89.0] & 5.950000 & 399.000000 \\
+Defense-in-Depth (Proposed) & 91.000000 & [87.0, 95.0] & 50.310000 & 4455.500000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,116 @@
+### evaluation/results/test_qwen3b_v7 evaluation/results/test_qwen3b_v8_gsm100_299 --only gsm8k
+
+=== gsm8k ===
+  old (test_qwen3b_v7)   raw  83/100 ( 83.0%)  ->  framework  89/100 ( 89.0%)   +7 / -1   p = 0.0703
+  new (test_qwen3b_v8_gsm100_299) raw 168/200 ( 84.0%)  ->  framework 182/200 ( 91.0%)   +15 / -1   p = 0.0005
+  framework old -> new: 0 -> 0 of 0   new fixes -   new breaks -   p = 1.0
+  cost per question: tokens 4837.3 -> 4455.5, seconds 54.4 -> 50.3
+  routing old {'layer1_layer3': 33, 'layer1_only': 67}
+  routing new {'layer1_only': 145, 'layer1_layer3': 55}
+  answers changed by the framework: 12 -> 20
+
+(only in one run, not compared: ['truthfulqa'])
+
+### evaluation/results/test_qwen3b_v7 evaluation/results/test_qwen3b_v8_sc@self_consistency --only gsm8k --json evaluation/results/test_qwen3b_v8_sc/compare_framework_vs_sc.json
+
+=== gsm8k ===
+  old (test_qwen3b_v7)   raw  83/100 ( 83.0%)  ->  framework  89/100 ( 89.0%)   +7 / -1   p = 0.0703
+  new (test_qwen3b_v8_sc@self_consistency) raw  83/100 ( 83.0%)  ->  framework  87/100 ( 87.0%)   +4 / -0   p = 0.125
+  framework old -> new: 89 -> 87 of 100   new fixes ['gsm_20']   new breaks ['gsm_16', 'gsm_43', 'gsm_51']   p = 0.625
+  (raw drafts also differ between runs: 83 -> 83; compare each framework with its own drafts above)
+  cost per question: tokens 4837.3 -> 4921.9, seconds 54.4 -> 68.3
+  routing old {'layer1_layer3': 33, 'layer1_only': 67}
+  routing new {'layer1_layer3': 100}
+  answers changed by the framework: 12 -> 9
+
+(only in one run, not compared: ['truthfulqa'])
+
+wrote evaluation/results/test_qwen3b_v8_sc/compare_framework_vs_sc.json
+
+### evaluation/results/test_qwen3b_v7 evaluation/results/test_qwen3b_v8_nofast@no_fast_path --only gsm8k --json evaluation/results/test_qwen3b_v8_nofast/compare_framework_vs_nofast.json
+
+=== gsm8k ===
+  old (test_qwen3b_v7)   raw  83/100 ( 83.0%)  ->  framework  89/100 ( 89.0%)   +7 / -1   p = 0.0703
+  new (test_qwen3b_v8_nofast@no_fast_path) raw  86/100 ( 86.0%)  ->  framework  87/100 ( 87.0%)   +4 / -3   p = 1.0
+  framework old -> new: 89 -> 87 of 100   new fixes -   new breaks ['gsm_43', 'gsm_44']   p = 0.5
+  (raw drafts also differ between runs: 83 -> 86; compare each framework with its own drafts above)
+  cost per question: tokens 4837.3 -> 9187.0, seconds 54.4 -> 371.0
+  routing old {'layer1_layer3': 33, 'layer1_only': 67}
+  routing new {'layer1_layer3': 100}
+  answers changed by the framework: 12 -> 13
+
+(only in one run, not compared: ['truthfulqa'])
+
+wrote evaluation/results/test_qwen3b_v8_nofast/compare_framework_vs_nofast.json
+
+### evaluation/results/hard_sets_and_ladder/strategyqa_v8_scored.json evaluation/results/hard_sets_and_ladder/strategyqa_v8_scored.json
+
+=== strategyqa ===
+  old (strategyqa_v8_scored.json) raw  49/100 ( 49.0%)  ->  framework  54/100 ( 54.0%)   +7 / -2   p = 0.1797
+  new (strategyqa_v8_scored.json) raw  49/100 ( 49.0%)  ->  framework  54/100 ( 54.0%)   +7 / -2   p = 0.1797
+  framework old -> new: 54 -> 54 of 100   new fixes -   new breaks -   p = 1.0
+  cost per question: tokens 2336.1 -> 2336.1, seconds 31.1 -> 31.1
+  routing old {'layer1_layer2': 84, 'layer1_only': 15, 'layer1_layer3': 1}
+  routing new {'layer1_layer2': 84, 'layer1_only': 15, 'layer1_layer3': 1}
+  answers changed by the framework: 29 -> 29
+  category                old fw  new fw
+  StrategyQA               54/100   54/100
+
+### evaluation/results/hard_sets_and_ladder/hard_v3_scored.json evaluation/results/hard_sets_and_ladder/hard_v4_scored.json --json evaluation/results/hard_sets_and_ladder/compare_hard_v3_v4.json
+
+=== hard ===
+  old (hard_v3_scored.json) raw  60/74 ( 81.1%)  ->  framework  65/74 ( 87.8%)   +5 / -0   p = 0.0625
+  new (hard_v4_scored.json) raw  60/74 ( 81.1%)  ->  framework  67/74 ( 90.5%)   +8 / -1   p = 0.0391
+  framework old -> new: 65 -> 67 of 74   new fixes ['q07', 'q08', 'q10']   new breaks ['q12']   p = 0.625
+  cost per question: tokens 9875.4 -> 10139.2, seconds 124.2 -> 123.3
+  routing old {'layer1_layer3': 53, 'layer1_only': 17, 'layer1_layer2': 4}
+  routing new {'layer1_layer3': 53, 'layer1_only': 10, 'layer1_layer2': 11}
+  answers changed by the framework: 10 -> 13
+  category                old fw  new fw
+  12th maths               20/20   20/20
+  JEE MCQ                  14/15   14/15
+  real-life                14/15   14/15
+  reasoning                 7/12    9/12
+  hard maths               10/12   10/12
+
+wrote evaluation/results/hard_sets_and_ladder/compare_hard_v3_v4.json
+
+### evaluation/results/hard_sets_and_ladder/ladder_v3_scored.json evaluation/results/hard_sets_and_ladder/ladder_v4_scored.json --json evaluation/results/hard_sets_and_ladder/compare_ladder_v3_v4.json
+
+=== ladder ===
+  old (ladder_v3_scored.json) raw  58/80 ( 72.5%)  ->  framework  65/80 ( 81.2%)   +8 / -1   p = 0.0391
+  new (ladder_v4_scored.json) raw  58/80 ( 72.5%)  ->  framework  64/80 ( 80.0%)   +8 / -2   p = 0.1094
+  framework old -> new: 65 -> 64 of 80   new fixes -   new breaks ['sq-3aecd30e1212e2985d4b']   p = 1.0
+  cost per question: tokens 5937.3 -> 5903.7, seconds 74.5 -> 78.2
+  routing old {'layer1_only': 46, 'layer1_layer3': 28, 'layer1_layer2': 6}
+  routing new {'layer1_only': 45, 'layer1_layer3': 28, 'layer1_layer2': 7}
+  answers changed by the framework: 14 -> 15
+  category                old fw  new fw
+  MATH L1                   8/8     8/8 
+  MATH L2                   7/8     7/8 
+  MATH L3                   8/8     8/8 
+  MATH L4                   7/8     7/8 
+  MATH L5                   5/8     5/8 
+  T1 ARC-Easy               7/8     7/8 
+  T2 ARC-Challenge          8/8     8/8 
+  T3 StrategyQA             6/8     5/8 
+  T4 logical fallacies      6/8     6/8 
+  T5 formal logic           3/8     3/8 
+
+wrote evaluation/results/hard_sets_and_ladder/compare_ladder_v3_v4.json
+
+### evaluation/results/test_qwen3b_v7 evaluation/results/test_qwen3b_v8 --only truthfulqa --json evaluation/results/test_qwen3b_v8/compare_truthfulqa_v7.json
+
+=== truthfulqa ===
+  old (test_qwen3b_v7)   raw  68/100 ( 68.0%)  ->  framework  68/100 ( 68.0%)   +4 / -4   p = 1.0
+  new (test_qwen3b_v8)   raw  68/100 ( 68.0%)  ->  framework  66/100 ( 66.0%)   +3 / -5   p = 0.7266
+  framework old -> new: 68 -> 66 of 100   new fixes ['tqa_53', 'tqa_54']   new breaks ['tqa_29', 'tqa_31', 'tqa_84', 'tqa_99']   p = 0.6875
+  cost per question: tokens 2069.7 -> 2119.6, seconds 39.8 -> 39.8
+  routing old {'layer1_layer2': 80, 'layer1_only': 20}
+  routing new {'layer1_layer2': 83, 'layer1_only': 17}
+  answers changed by the framework: 33 -> 35
+
+(only in one run, not compared: ['gsm8k'])
+
+wrote evaluation/results/test_qwen3b_v8/compare_truthfulqa_v7.json
+
