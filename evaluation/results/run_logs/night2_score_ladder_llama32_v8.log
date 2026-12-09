@@ -1,0 +1,15 @@
+
+llama32_v8: category       n     raw  framework  fixed  broken  avg s
+            MATH L1        8   6/8       6/8         0       0     29
+            MATH L2        8   7/8       6/8         0       1     47
+            MATH L3        8   6/8       8/8         2       0     76
+            MATH L4        8   5/8       6/8         3       2    170
+            MATH L5        8   2/8       4/8         2       0    151
+            T1 ARC-Easy    8   5/8       5/8         0       0     35
+            T2 ARC-Challenge   8   6/8       6/8         0       0     36
+            T3 StrategyQA   8   6/8       7/8         1       0     42
+            T4 logical fallacies   8   3/8       4/8         1       0     47
+            T5 formal logic   8   2/8       2/8         0       0     61
+            ALL           80  48/80     54/80        9       3     69
+
+framework wrong: M1-alge678, M1-numb372, M2-coun421, M2-coun195, M4-prea640, M4-prea670, M5-coun208, M5-numb240, M5-alge725, M5-prea225, ae-MCAS_2000_8_23, ae-Mercury_SC_407507, ae-Mercury_7025025, ac-Mercury_7086608, ac-Mercury_SC_400142, sq-3aecd30e1212e2985d4b, log-62, log-76, log-126, log-87, for-36, for-77, for-125, for-15, for-65, for-21

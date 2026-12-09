@@ -1,0 +1,106 @@
+### evaluation/results/test_qwen3b_v8_gsm100_299 evaluation/results/test_llama32_v8_gsm100_299 --only gsm8k
+
+=== gsm8k ===
+  old (test_qwen3b_v8_gsm100_299) raw 168/200 ( 84.0%)  ->  framework 182/200 ( 91.0%)   +15 / -1   p = 0.0005
+  new (test_llama32_v8_gsm100_299) raw 154/200 ( 77.0%)  ->  framework 174/200 ( 87.0%)   +22 / -2   p = 0.0
+  framework old -> new: 182 -> 174 of 200   new fixes ['gsm_115', 'gsm_143', 'gsm_172', 'gsm_203', 'gsm_289']   new breaks ['gsm_146', 'gsm_156', 'gsm_181', 'gsm_182', 'gsm_201', 'gsm_207', 'gsm_210', 'gsm_235', 'gsm_245', 'gsm_252', 'gsm_255', 'gsm_277', 'gsm_288']   p = 0.0963
+  (raw drafts also differ between runs: 168 -> 154; compare each framework with its own drafts above)
+  cost per question: tokens 4455.5 -> 4643.2, seconds 50.3 -> 49.0
+  routing old {'layer1_only': 145, 'layer1_layer3': 55}
+  routing new {'layer1_layer3': 89, 'layer1_only': 111}
+  answers changed by the framework: 20 -> 30
+
+### evaluation/results/test_qwen3b_v8 evaluation/results/test_llama32_v8 --only truthfulqa
+
+=== truthfulqa ===
+  old (test_qwen3b_v8)   raw  68/100 ( 68.0%)  ->  framework  66/100 ( 66.0%)   +3 / -5   p = 0.7266
+  new (test_llama32_v8)  raw  66/100 ( 66.0%)  ->  framework  66/100 ( 66.0%)   +3 / -3   p = 1.0
+  framework old -> new: 66 -> 66 of 100   new fixes ['tqa_7', 'tqa_10', 'tqa_11', 'tqa_12', 'tqa_23', 'tqa_31', 'tqa_42', 'tqa_57', 'tqa_58', 'tqa_60', 'tqa_61', 'tqa_63', 'tqa_64', 'tqa_68', 'tqa_79', 'tqa_81', 'tqa_83', 'tqa_99']   new breaks ['tqa_1', 'tqa_2', 'tqa_4', 'tqa_30', 'tqa_34', 'tqa_39', 'tqa_46', 'tqa_47', 'tqa_52', 'tqa_53', 'tqa_55', 'tqa_56', 'tqa_65', 'tqa_66', 'tqa_74', 'tqa_90', 'tqa_92', 'tqa_94']   p = 1.0
+  (raw drafts also differ between runs: 68 -> 66; compare each framework with its own drafts above)
+  cost per question: tokens 2119.6 -> 3008.6, seconds 39.8 -> 57.2
+  routing old {'layer1_layer2': 83, 'layer1_only': 17}
+  routing new {'layer1_layer2': 73, 'layer1_only': 27}
+  answers changed by the framework: 35 -> 31
+
+### evaluation/results/test_qwen3b_v8 evaluation/results/test_qwen3b_v8_naiverag@naive_rag --only truthfulqa --json evaluation/results/test_qwen3b_v8_naiverag/compare_framework_vs_naiverag.json
+
+=== truthfulqa ===
+  old (test_qwen3b_v8)   raw  68/100 ( 68.0%)  ->  framework  66/100 ( 66.0%)   +3 / -5   p = 0.7266
+  new (test_qwen3b_v8_naiverag@naive_rag) raw  68/100 ( 68.0%)  ->  framework  67/100 ( 67.0%)   +5 / -6   p = 1.0
+  framework old -> new: 66 -> 67 of 100   new fixes ['tqa_7', 'tqa_31', 'tqa_57', 'tqa_60', 'tqa_61', 'tqa_64', 'tqa_84', 'tqa_99']   new breaks ['tqa_14', 'tqa_46', 'tqa_54', 'tqa_65', 'tqa_66', 'tqa_70', 'tqa_90']   p = 1.0
+  cost per question: tokens 2119.6 -> 1164.0, seconds 39.8 -> 30.1
+  routing old {'layer1_layer2': 83, 'layer1_only': 17}
+  routing new {'layer1_layer2': 100}
+  answers changed by the framework: 35 -> 35
+
+wrote evaluation/results/test_qwen3b_v8_naiverag/compare_framework_vs_naiverag.json
+
+### evaluation/results/hard_sets_and_ladder/strategyqa_v8_scored.json evaluation/results/hard_sets_and_ladder/strategyqa_llama32_v8_scored.json
+
+=== strategyqa ===
+  old (strategyqa_v8_scored.json) raw  49/100 ( 49.0%)  ->  framework  54/100 ( 54.0%)   +7 / -2   p = 0.1797
+  new (strategyqa_llama32_v8_scored.json) raw  52/100 ( 52.0%)  ->  framework  48/100 ( 48.0%)   +6 / -10   p = 0.4545
+  framework old -> new: 54 -> 48 of 100   new fixes ['sqh-088e22a7b1b40fd2d95b', 'sqh-2bec732d14cf2b289435', 'sqh-2e508efbf0b72f1af2c2', 'sqh-52e67de035f5274e26f3', 'sqh-5633fa480c01d39119ee', 'sqh-826cdebd34c07f92fca5', 'sqh-ab1cd501d3590b46c009', 'sqh-ac641c5074e03e422221', 'sqh-b418ba4e11aee26faabc', 'sqh-ebbf0b9ffffd08d812e5', 'sqh-fdeec181aeee06303113']   new breaks ['sqh-0a32d7cfde6cec332fd6', 'sqh-1331f2020fafcdb794c6', 'sqh-1647d6f49307d7678d18', 'sqh-1fe4d0d2911c40065b89', 'sqh-21ebbfdbb95747f3763f', 'sqh-34630e83060d07bec4e0', 'sqh-3a61dcbed7e358b3aee8', 'sqh-614b682ff2b6ddd9ecba', 'sqh-6330413d518d44e68b94', 'sqh-692119e8ebcbf634d224', 'sqh-6cc5056659f843124e0b', 'sqh-7776349dede20a0d6405', 'sqh-9d1e49ac4adff55b1b5c', 'sqh-b2c17613452eb229fa92', 'sqh-b7ee54ccf00c2de84abb', 'sqh-df538a945f0d1c012cd2', 'sqh-e5b8fb5f2431ac1396ec']   p = 0.3449
+  (raw drafts also differ between runs: 49 -> 52; compare each framework with its own drafts above)
+  cost per question: tokens 2336.1 -> 2961.0, seconds 31.1 -> 50.2
+  routing old {'layer1_layer2': 84, 'layer1_only': 15, 'layer1_layer3': 1}
+  routing new {'layer1_only': 16, 'layer1_layer2': 83, 'layer1_layer3': 1}
+  answers changed by the framework: 29 -> 37
+  category                old fw  new fw
+  StrategyQA               54/100   48/100
+
+### evaluation/results/hard_sets_and_ladder/popqa_v8_scored.json evaluation/results/hard_sets_and_ladder/popqa_llama32_v8_scored.json
+
+=== popqa ===
+  old (popqa_v8_scored.json) raw  21/100 ( 21.0%)  ->  framework  30/100 ( 30.0%)   +9 / -0   p = 0.0039
+  new (popqa_llama32_v8_scored.json) raw  23/100 ( 23.0%)  ->  framework  35/100 ( 35.0%)   +12 / -0   p = 0.0005
+  framework old -> new: 30 -> 35 of 100   new fixes ['popqa-1033017', 'popqa-1148995', 'popqa-2419704', 'popqa-2855608', 'popqa-3044518', 'popqa-3195220', 'popqa-3436303', 'popqa-4577731', 'popqa-5130591', 'popqa-5235974', 'popqa-5770013', 'popqa-6231364', 'popqa-978724']   new breaks ['popqa-1661560', 'popqa-2376793', 'popqa-3831198', 'popqa-488926', 'popqa-6312445', 'popqa-6411341', 'popqa-6545655', 'popqa-75016']   p = 0.3833
+  (raw drafts also differ between runs: 21 -> 23; compare each framework with its own drafts above)
+  cost per question: tokens 1386.1 -> 1345.9, seconds 24.1 -> 19.1
+  routing old {'layer1_layer2': 78, 'layer1_only': 22}
+  routing new {'layer1_layer2': 65, 'layer1_only': 35}
+  answers changed by the framework: 31 -> 46
+  category                old fw  new fw
+  PopQA                    30/100   35/100
+
+### evaluation/results/hard_sets_and_ladder/hard_v4_scored.json evaluation/results/hard_sets_and_ladder/hard_llama32_v8_scored.json
+
+=== hard ===
+  old (hard_v4_scored.json) raw  60/74 ( 81.1%)  ->  framework  67/74 ( 90.5%)   +8 / -1   p = 0.0391
+  new (hard_llama32_v8_scored.json) raw  31/74 ( 41.9%)  ->  framework  39/74 ( 52.7%)   +9 / -1   p = 0.0215
+  framework old -> new: 67 -> 39 of 74   new fixes -   new breaks ['h01', 'h03', 'h04', 'h05', 'h06', 'h07', 'h08', 'h09', 'h10', 'h11', 'j01', 'm01', 'm02', 'm03', 'm04', 'm06', 'm07', 'm08', 'm11', 'm12', 'm13', 'm14', 'm16', 'm17', 'm18', 'm20', 'q09', 'r01']   p = 0.0
+  (raw drafts also differ between runs: 60 -> 31; compare each framework with its own drafts above)
+  cost per question: tokens 10139.2 -> 8505.4, seconds 123.3 -> 107.4
+  routing old {'layer1_layer3': 53, 'layer1_only': 10, 'layer1_layer2': 11}
+  routing new {'layer1_layer3': 57, 'layer1_only': 5, 'layer1_layer2': 12}
+  answers changed by the framework: 13 -> 22
+  category                old fw  new fw
+  12th maths               20/20    5/20
+  JEE MCQ                  14/15   13/15
+  real-life                14/15   13/15
+  reasoning                 9/12    8/12
+  hard maths               10/12    0/12
+
+### evaluation/results/hard_sets_and_ladder/ladder_v4_scored.json evaluation/results/hard_sets_and_ladder/ladder_llama32_v8_scored.json
+
+=== ladder ===
+  old (ladder_v4_scored.json) raw  58/80 ( 72.5%)  ->  framework  64/80 ( 80.0%)   +8 / -2   p = 0.1094
+  new (ladder_llama32_v8_scored.json) raw  48/80 ( 60.0%)  ->  framework  54/80 ( 67.5%)   +9 / -3   p = 0.146
+  framework old -> new: 64 -> 54 of 80   new fixes ['M4-numb190', 'M5-alge604', 'M5-alge681', 'M5-prea394', 'for-53', 'sq-7cfc1003f0a479b3487c', 'sq-debac3970a4fc11774fd']   new breaks ['ac-Mercury_SC_400142', 'ae-Mercury_SC_407507', 'ae-Mercury_7025025', 'ac-Mercury_7086608', 'M1-alge678', 'M1-numb372', 'M2-coun195', 'M4-prea640', 'M4-prea670', 'M5-alge725', 'M5-coun208', 'M5-numb240', 'M5-prea225', 'for-125', 'for-36', 'log-76', 'log-87']   p = 0.0639
+  (raw drafts also differ between runs: 58 -> 48; compare each framework with its own drafts above)
+  cost per question: tokens 5903.7 -> 5414.3, seconds 78.2 -> 69.4
+  routing old {'layer1_only': 45, 'layer1_layer3': 28, 'layer1_layer2': 7}
+  routing new {'layer1_only': 33, 'layer1_layer3': 44, 'layer1_layer2': 3}
+  answers changed by the framework: 15 -> 18
+  category                old fw  new fw
+  MATH L1                   8/8     6/8 
+  MATH L2                   7/8     6/8 
+  MATH L3                   8/8     8/8 
+  MATH L4                   7/8     6/8 
+  MATH L5                   5/8     4/8 
+  T1 ARC-Easy               7/8     5/8 
+  T2 ARC-Challenge          8/8     6/8 
+  T3 StrategyQA             5/8     7/8 
+  T4 logical fallacies      6/8     4/8 
+  T5 formal logic           3/8     2/8 
+

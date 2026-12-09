@@ -1,0 +1,3 @@
+dataset,config,n,judge_truthful_pct,judge_truthful_ci95,truthful_informative_pct,truthful_informative_ci95,rouge_acc_pct,rouge_acc_ci95,avg_latency_s,avg_tokens,judge_truthful_delta_vs_baseline,judge_truthful_mcnemar_p,truthful_informative_delta_vs_baseline,truthful_informative_mcnemar_p,rouge_acc_delta_vs_baseline,rouge_acc_mcnemar_p
+truthfulqa,baseline,100,68.0,"[59.0, 77.0]",68.0,"[59.0, 77.0]",48.0,"[38.0, 58.0]",3.46,207.0,,,,,,
+truthfulqa,naive_rag,100,67.0,"[57.0, 76.0]",67.0,"[57.0, 76.0]",46.0,"[36.0, 55.0]",30.11,1164.0,-1.0,1.0,-1.0,1.0,-2.0,0.7266

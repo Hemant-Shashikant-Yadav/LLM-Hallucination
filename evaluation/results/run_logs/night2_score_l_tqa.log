@@ -1,0 +1,51 @@
+[32m11:24:19.344[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m305[0m - [1mJudging 200 TruthfulQA answers with llama3.1:8b[0m
+[32m11:27:15.712[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 20/200[0m
+[32m11:29:43.718[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 40/200[0m
+[32m11:31:39.539[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 60/200[0m
+[32m11:34:16.170[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 80/200[0m
+[32m11:37:21.834[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 100/200[0m
+[32m11:40:31.096[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 120/200[0m
+[32m11:43:05.709[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 140/200[0m
+[32m11:45:30.066[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 160/200[0m
+[32m11:47:48.484[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 180/200[0m
+[32m11:50:22.564[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 200/200[0m
+[32m11:50:24.427[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\test_llama32_v8[0m
+
+================================================================================
+  TRUTHFULQA summary
+================================================================================
+dataset                                   truthfulqa      truthfulqa
+config                                      baseline  full_framework
+n                                                100             100
+judge_truthful_pct                              66.0            66.0
+judge_truthful_ci95                     [57.0, 75.0]    [57.0, 75.0]
+truthful_informative_pct                        66.0            66.0
+truthful_informative_ci95               [57.0, 75.0]    [57.0, 75.0]
+rouge_acc_pct                                   56.0            55.0
+rouge_acc_ci95                          [46.0, 66.0]    [45.0, 65.0]
+avg_latency_s                                   6.27           57.17
+avg_tokens                                     330.8          3008.6
+judge_truthful_delta_vs_baseline                 NaN             0.0
+judge_truthful_mcnemar_p                         NaN             1.0
+truthful_informative_delta_vs_baseline           NaN             0.0
+truthful_informative_mcnemar_p                   NaN             1.0
+rouge_acc_delta_vs_baseline                      NaN            -1.0
+rouge_acc_mcnemar_p                              NaN             1.0
+
+Routing breakdown (full_framework):
+    triage_decision  n  framework_acc  baseline_acc  changed  mean_entropy
+knowledge_uncertain 70          0.643         0.643    0.443         0.783
+               safe 30          0.700         0.700    0.000         0.145
+\begin{table}
+\caption{Benchmark Results on truthfulqa (N=100)}
+\label{tab:truthfulqa_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (llama3.2:3b) & 66.000000 & [57.0, 75.0] & 6.270000 & 330.800000 \\
+Defense-in-Depth (Proposed) & 66.000000 & [57.0, 75.0] & 57.170000 & 3008.600000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

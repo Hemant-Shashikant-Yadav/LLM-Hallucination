@@ -1,0 +1,10 @@
+
+llama32_v8: category       n     raw  framework  fixed  broken  avg s
+            12th maths    20   4/20      5/20        1       0    126
+            JEE MCQ       15   9/15     13/15        4       0    138
+            real-life     15  10/15     13/15        3       0     69
+            reasoning     12   8/12      8/12        1       1     27
+            hard maths    12   0/12      0/12        0       0    167
+            ALL           74  31/74     39/74        9       1    107
+
+framework wrong: m01, m02, m03, m04, m06, m07, m08, m11, m12, m13, m14, m16, m17, m18, m20, j01, j05, r01, r02, q05, q09, q11, q12, h01, h02, h03, h04, h05, h06, h07, h08, h09, h10, h11, h12

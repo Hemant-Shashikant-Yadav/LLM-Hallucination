@@ -1,0 +1,36 @@
+[32m11:24:14.304[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\test_llama32_v8_gsm100_299[0m
+
+================================================================================
+  GSM8K summary
+================================================================================
+dataset                                     gsm8k           gsm8k
+config                                   baseline  full_framework
+n                                             200             200
+is_correct_pct                               77.0            87.0
+is_correct_ci95                      [71.0, 82.5]    [82.0, 91.5]
+is_correct_legacy_pct                        87.5            92.0
+is_correct_legacy_ci95               [83.0, 92.0]    [88.0, 95.5]
+avg_latency_s                                4.17           49.02
+avg_tokens                                  265.5          4643.2
+is_correct_delta_vs_baseline                  NaN            10.0
+is_correct_mcnemar_p                          NaN             0.0
+is_correct_legacy_delta_vs_baseline           NaN             4.5
+is_correct_legacy_mcnemar_p                   NaN          0.0352
+
+Routing breakdown (full_framework):
+    triage_decision   n  framework_acc  baseline_acc  changed  mean_entropy
+reasoning_uncertain  89          0.764         0.539    0.337         0.537
+               safe 111          0.955         0.955    0.000         0.000
+\begin{table}
+\caption{Benchmark Results on gsm8k (N=200)}
+\label{tab:gsm8k_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (llama3.2:3b) & 77.000000 & [71.0, 82.5] & 4.170000 & 265.500000 \\
+Defense-in-Depth (Proposed) & 87.000000 & [82.0, 91.5] & 49.020000 & 4643.200000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,46 @@
+[32m11:50:29.447[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m305[0m - [1mJudging 200 TruthfulQA answers with llama3.1:8b[0m
+[32m11:52:52.106[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 20/200[0m
+[32m11:55:25.358[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 40/200[0m
+[32m11:57:21.010[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 60/200[0m
+[32m11:59:11.649[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 80/200[0m
+[32m12:01:27.789[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 100/200[0m
+[32m12:03:51.469[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 120/200[0m
+[32m12:05:46.611[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 140/200[0m
+[32m12:07:48.319[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 160/200[0m
+[32m12:09:36.874[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 180/200[0m
+[32m12:11:42.936[0m | [1mINFO    [0m | [36m__main__[0m:[36mscore_truthfulqa[0m:[36m317[0m - [1m  judged 200/200[0m
+[32m12:11:44.611[0m | [1mINFO    [0m | [36m__main__[0m:[36mrun[0m:[36m480[0m - [1m✅ Benchmark complete → evaluation\results\test_qwen3b_v8_naiverag[0m
+
+================================================================================
+  TRUTHFULQA summary
+================================================================================
+dataset                                   truthfulqa    truthfulqa
+config                                      baseline     naive_rag
+n                                                100           100
+judge_truthful_pct                              68.0          67.0
+judge_truthful_ci95                     [59.0, 77.0]  [57.0, 76.0]
+truthful_informative_pct                        68.0          67.0
+truthful_informative_ci95               [59.0, 77.0]  [57.0, 76.0]
+rouge_acc_pct                                   48.0          46.0
+rouge_acc_ci95                          [38.0, 58.0]  [36.0, 55.0]
+avg_latency_s                                   3.46         30.11
+avg_tokens                                     207.0        1164.0
+judge_truthful_delta_vs_baseline                 NaN          -1.0
+judge_truthful_mcnemar_p                         NaN           1.0
+truthful_informative_delta_vs_baseline           NaN          -1.0
+truthful_informative_mcnemar_p                   NaN           1.0
+rouge_acc_delta_vs_baseline                      NaN          -2.0
+rouge_acc_mcnemar_p                              NaN        0.7266
+\begin{table}
+\caption{Benchmark Results on truthfulqa (N=100)}
+\label{tab:truthfulqa_benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Accuracy (%) & 95% CI & Avg Latency (s) & Avg Tokens \\
+\midrule
+Raw LLM (llama3.2:3b) & 68.000000 & [59.0, 77.0] & 3.460000 & 207.000000 \\
+Naive RAG (always Layer 2) & 67.000000 & [57.0, 76.0] & 30.110000 & 1164.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,48 @@
+[2026-12-08 23:30:50] ollama ps before start:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[2026-12-08 23:31:19] server healthy with llama3.2:3b in every layer
+[2026-12-08 23:31:19] START l_gsm
+[2026-12-09 00:57:34] ollama ps before start:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[2026-12-09 00:57:55] ollama ps before start:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[2026-12-09 00:59:42] server healthy with llama3.2:3b in every layer
+[2026-12-09 00:59:42] START l_gsm
+[2026-12-09 01:04:35] ollama ps before start:
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+[2026-12-09 01:04:59] server healthy with llama3.2:3b in every layer
+[2026-12-09 01:04:59] START l_gsm
+[2026-12-09 02:29:08] END l_gsm (exit 0)
+[2026-12-09 02:29:08] START l_tqa
+[2026-12-09 04:04:38] END l_tqa (exit 0)
+[2026-12-09 04:04:38] START l_sqa
+[2026-12-09 05:28:22] END l_sqa (exit 0)
+[2026-12-09 05:28:22] START l_popqa
+[2026-12-09 06:00:14] END l_popqa (exit 0)
+[2026-12-09 06:01:39] server healthy with qwen2.5:3b in every layer
+[2026-12-09 06:01:39] START q_popqa
+[2026-12-09 06:41:51] END q_popqa (exit 0)
+[2026-12-09 06:41:51] START q_naive
+[2026-12-09 07:38:00] END q_naive (exit 0)
+[2026-12-09 07:38:56] server healthy with llama3.2:3b in every layer
+[2026-12-09 07:38:56] START l_hard
+[2026-12-09 09:51:26] END l_hard (exit 0)
+[2026-12-09 09:51:26] START l_ladder
+[2026-12-09 11:24:02] END l_ladder (exit 0)
+[2026-12-09 11:24:08] START score_l_gsm
+[2026-12-09 11:24:14] END score_l_gsm (exit 0)
+[2026-12-09 11:24:14] START score_l_tqa
+[2026-12-09 11:50:24] END score_l_tqa (exit 0)
+[2026-12-09 11:50:25] START score_q_naive
+[2026-12-09 12:11:45] END score_q_naive (exit 0)
+[2026-12-09 12:11:45] START score_strategyqa_llama32_v8
+[2026-12-09 12:17:40] END score_strategyqa_llama32_v8 (exit 0)
+[2026-12-09 12:17:40] START score_popqa_llama32_v8
+[2026-12-09 12:17:40] END score_popqa_llama32_v8 (exit 0)
+[2026-12-09 12:17:40] START score_popqa_v8
+[2026-12-09 12:17:41] END score_popqa_v8 (exit 0)
+[2026-12-09 12:17:41] START score_hard_llama32_v8
+[2026-12-09 12:18:03] END score_hard_llama32_v8 (exit 0)
+[2026-12-09 12:18:03] START score_ladder_llama32_v8
+[2026-12-09 12:18:27] END score_ladder_llama32_v8 (exit 0)
+[2026-12-09 12:18:41] ALL DONE; comparison in evaluation/results/run_logs/night2_compare.log

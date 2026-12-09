@@ -1,0 +1,6 @@
+
+llama32_v8: category       n     raw  framework  fixed  broken  avg s
+            PopQA        100  23/100    35/100      12       0     19
+            ALL          100  23/100    35/100      12       0     19
+
+framework wrong: popqa-5736456, popqa-3237099, popqa-805475, popqa-3776765, popqa-4535507, popqa-4798826, popqa-967077, popqa-5959348, popqa-5546992, popqa-3047606, popqa-343037, popqa-3028114, popqa-488926, popqa-1661560, popqa-75016, popqa-6411341, popqa-3637128, popqa-4522734, popqa-4729181, popqa-5988773, popqa-6325542, popqa-5816873, popqa-1146036, popqa-6312445, popqa-4651204, popqa-2376793, popqa-1348390, popqa-908441, popqa-2766398, popqa-3831198, popqa-3114748, popqa-6015532, popqa-3783747, popqa-5846837, popqa-4625104, popqa-6048422, popqa-5025675, popqa-2395376, popqa-658832, popqa-3935731, popqa-918650, popqa-5962528, popqa-3776549, popqa-3237207, popqa-5785486, popqa-3553978, popqa-5946894, popqa-1319275, popqa-3094122, popqa-1570238, popqa-976797, popqa-5526462, popqa-347090, popqa-2091182, popqa-708259, popqa-6545655, popqa-5370728, popqa-1830536, popqa-4033357, popqa-2269457, popqa-2817129, popqa-75263, popqa-1596354, popqa-243709, popqa-4532127
