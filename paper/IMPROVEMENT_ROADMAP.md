@@ -166,3 +166,18 @@ What this settles and what it doesn't:
 | P1 | Layer 2 claim coverage | Not started; TruthfulQA stays a documented negative result unless this is done. |
 
 Overnight: `bash evaluation/run_overnight.sh` (see the script header for the order and times).
+
+## 8. Results of the v8 runs and the second model (2026-12-09)
+
+| §-ref | Item | Result |
+|---|---|---|
+| B1 | Held-out test | **Done**: GSM8K 100–299, qwen2.5:3b 84.0 → 91.0% (+15/−1, p = 0.0005). |
+| B5 | Second model family | **Done**: llama3.2:3b in every layer, thresholds unchanged. GSM8K held-out 77.0 → 87.0% (+22/−2), Hard +9/−1, Ladder +9/−3; pooled +40/−6 (p = 3.1e-7). |
+| B3 | Self-consistency / no fast path | **Done**: 87% / 87% vs framework 89% on GSM8K 0–99 (not significant); framework 20% faster than SC, 6.8× faster than no fast path. |
+| new | Non-adversarial factual QA | **Done**: PopQA, qwen +9/−0, llama +12/−0 (pooled p = 9.5e-7). Layer 2's first positive result. |
+| new | Naive RAG on TruthfulQA | **Done**: 67% vs framework 66%; triage adds nothing on TruthfulQA. |
+| new | Verdict check held-out test | **Mixed**: StrategyQA qwen +7/−2, llama +6/−10; TruthfulQA −2 (tqa_31). Reported as a limitation. |
+| — | Human labels | Open: `tqa_v7_sheet.csv` needs ~2 h of labelling by a person. |
+| P1 | Layer 2 claim coverage | Open; TruthfulQA stays flat for both models. |
+
+The paper (`paper/build/`) now reports v8 as the final configuration, with llama3.2:3b and PopQA in Table II and the baselines and verdict check in Table IV.

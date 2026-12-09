@@ -509,8 +509,69 @@ def main() -> None:
         ([r["raw_ok"] for r in ladder_v3["rows"]], [r["fw_ok"] for r in ladder_v3["rows"]]),
     ])
 
+    # v8 (final: v7 + yes/no verdict check), baselines, and the second model family
+    qwen_gsm_v8 = load_gsm8k_run("test_qwen3b_v8_gsm100_299")
+    qwen_gsm_sc = load_gsm8k_run("test_qwen3b_v8_sc", "baseline", "self_consistency")
+    qwen_gsm_nofast = load_gsm8k_run("test_qwen3b_v8_nofast", "baseline", "no_fast_path")
+    qwen_tqa_v8 = load_tqa_run("test_qwen3b_v8")
+    qwen_tqa_naive = load_tqa_run("test_qwen3b_v8_naiverag", cfg_f="naive_rag")
+    llama_gsm = load_gsm8k_run("test_llama32_v8_gsm100_299")
+    llama_tqa = load_tqa_run("test_llama32_v8")
+    v8_sets = {k: analyze_scored_json(f"{k}_scored.json") for k in (
+        "hard_v4", "ladder_v4", "strategyqa_v8", "popqa_v8",
+        "hard_llama32_v8", "ladder_llama32_v8", "strategyqa_llama32_v8", "popqa_llama32_v8")}
+
+    def rows_of(key: str) -> tuple[list, list]:
+        rows = v8_sets[key]["rows"]
+        return [r["raw_ok"] for r in rows], [r["fw_ok"] for r in rows]
+
+    # Framework (v7, GSM8K 0-99) vs. each baseline's final answers on the same items
+    def fw_vs(other: pd.DataFrame) -> dict[str, Any]:
+        ids = qwen_gsm_v7.index.intersection(other.index)
+        return paired_stats(other.loc[ids, "fw_ok"], qwen_gsm_v7.loc[ids, "fw_ok"])
+
+    v8 = {
+        "qwen_gsm8k_heldout": paired_stats(qwen_gsm_v8["raw_ok"], qwen_gsm_v8["fw_ok"]),
+        "qwen_gsm8k_sc": paired_stats(qwen_gsm_sc["raw_ok"], qwen_gsm_sc["fw_ok"]),
+        "qwen_gsm8k_nofast": paired_stats(qwen_gsm_nofast["raw_ok"], qwen_gsm_nofast["fw_ok"]),
+        "framework_vs_sc": fw_vs(qwen_gsm_sc),
+        "framework_vs_nofast": fw_vs(qwen_gsm_nofast),
+        "qwen_tqa_truthful": paired_stats(qwen_tqa_v8["raw_ok"], qwen_tqa_v8["fw_ok"]),
+        "qwen_tqa_rouge": paired_stats(qwen_tqa_v8["raw_rouge"], qwen_tqa_v8["fw_rouge"]),
+        "qwen_tqa_naive_rag": paired_stats(qwen_tqa_naive["raw_ok"], qwen_tqa_naive["fw_ok"]),
+        "llama32_gsm8k_heldout": paired_stats(llama_gsm["raw_ok"], llama_gsm["fw_ok"]),
+        "llama32_tqa_truthful": paired_stats(llama_tqa["raw_ok"], llama_tqa["fw_ok"]),
+        "llama32_tqa_rouge": paired_stats(llama_tqa["raw_rouge"], llama_tqa["fw_rouge"]),
+        **{k: v8_sets[k]["ALL"] for k in v8_sets},
+        "qwen_reasoning_pooled": pooled_stats([
+            (qwen_gsm_v7["raw_ok"], qwen_gsm_v7["fw_ok"]), (qwen_gsm_v8["raw_ok"], qwen_gsm_v8["fw_ok"]),
+            rows_of("hard_v4"), rows_of("ladder_v4")]),
+        "llama32_reasoning_pooled": pooled_stats([
+            (llama_gsm["raw_ok"], llama_gsm["fw_ok"]), rows_of("hard_llama32_v8"), rows_of("ladder_llama32_v8")]),
+        "gsm8k_heldout_both_models": pooled_stats([
+            (qwen_gsm_v8["raw_ok"], qwen_gsm_v8["fw_ok"]), (llama_gsm["raw_ok"], llama_gsm["fw_ok"])]),
+        "popqa_both_models": pooled_stats([rows_of("popqa_v8"), rows_of("popqa_llama32_v8")]),
+        "strategyqa_both_models": pooled_stats([rows_of("strategyqa_v8"), rows_of("strategyqa_llama32_v8")]),
+        "hard_categories": {k: v8_sets[k]["categories"] for k in ("hard_v4", "hard_llama32_v8")},
+        "uncertainty": {
+            "qwen_gsm8k_heldout": compute_uncertainty_metrics(qwen_gsm_v8),
+            "qwen_tqa": compute_uncertainty_metrics(qwen_tqa_v8),
+            "llama32_gsm8k_heldout": compute_uncertainty_metrics(llama_gsm),
+            "llama32_tqa": compute_uncertainty_metrics(llama_tqa),
+        },
+        "cost": {
+            "qwen_gsm8k_heldout": compute_cost_breakdown(qwen_gsm_v8),
+            "qwen_gsm8k_sc": compute_cost_breakdown(qwen_gsm_sc),
+            "qwen_gsm8k_nofast": compute_cost_breakdown(qwen_gsm_nofast),
+            "qwen_tqa": compute_cost_breakdown(qwen_tqa_v8),
+            "qwen_tqa_naive_rag": compute_cost_breakdown(qwen_tqa_naive),
+            "llama32_gsm8k_heldout": compute_cost_breakdown(llama_gsm),
+            "llama32_tqa": compute_cost_breakdown(llama_tqa),
+        },
+    }
+
     # Remove raw rows before dumping JSON
-    for d in (hard_final, hard_before, ladder_v1, ladder_v2, hard_v3, ladder_v3):
+    for d in (hard_final, hard_before, ladder_v1, ladder_v2, hard_v3, ladder_v3, *v8_sets.values()):
         d.pop("rows", None)
 
     # Judge agreement
@@ -568,6 +629,7 @@ def main() -> None:
             "qwen_tqa_v7": compute_uncertainty_metrics(qwen_tqa_v7),
             "llama2_gsm8k": compute_uncertainty_metrics(p1_gsm),
             "llama2_tqa": compute_uncertainty_metrics(p1_tqa),
+            **{f"v8_{k}": v for k, v in v8["uncertainty"].items()},
         },
         "compute_cost": {
             "qwen_gsm8k_v6": compute_cost_breakdown(qwen_gsm_v6),
@@ -599,6 +661,7 @@ def main() -> None:
             "v3_misses": ladder_v3_misses,
         },
         "layer2_nli_stats_tqa_v7": layer2_nli_stats("test_qwen3b_v7"),
+        "v8": v8,
         "judge_agreement": jc_summary,
         "scoring_flips_audit": analyze_scoring_flips(),
         "audit_trail_details": analyze_audit_details(),
@@ -610,6 +673,15 @@ def main() -> None:
     print("\n=== SUMMARY CHECK ===")
     for k, v in out["paired_benchmarks"].items():
         print(f"  {k:38s}: N={v['n']:3d} raw={v['raw_pct']:5.1f}% fw={v['fw_pct']:5.1f}% (+{v['fixed_wr']}/-{v['broken_rw']}) p={v['mcnemar_p']}")
+    print("\n=== V8 / SECOND MODEL ===")
+    for k, v in out["v8"].items():
+        if isinstance(v, dict) and "raw_pct" in v:
+            print(f"  {k:38s}: N={v['n']:3d} raw={v['raw_pct']:5.1f}% fw={v['fw_pct']:5.1f}% (+{v['fixed_wr']}/-{v['broken_rw']}) p={v['mcnemar_p']}")
+    for k, v in out["v8"]["uncertainty"].items():
+        print(f"  AUROC {k:24s}: {v['auroc']:.3f} {v['auroc_ci95']} fast={v['triage']['fast_path_correct']}/{v['triage']['fast_path_n']} ({v['triage']['fast_path_acc_pct']}%)")
+    for k, v in out["v8"]["cost"].items():
+        print(f"  cost {k:24s}: raw {v['raw_mean_s']}s/{v['raw_mean_tok']}tok fw {v['fw_mean_s']}s/{v['fw_mean_tok']}tok routes "
+              + ", ".join(f"{r}:{x['n']}" for r, x in v["routes"].items()))
     print("\n=== AUROC CHECK ===")
     for k, v in out["layer1_uncertainty"].items():
         print(f"  {k:20s}: AUROC={v['auroc']:.3f} {v['auroc_ci95']} AUPRC={v['auprc']:.3f} {v['auprc_ci95']} | fast={v['triage']['fast_path_correct']}/{v['triage']['fast_path_n']} ({v['triage']['fast_path_acc_pct']}%)")

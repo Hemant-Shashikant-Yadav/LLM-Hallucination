@@ -110,6 +110,39 @@ Comparison: `evaluation/results/run_logs/2026-12-07_v7_compare.log`. Framework v
 - Not done: a second 3B model (needs `ollama pull llama3.2:3b`), Layer 2 claim coverage
   (TruthfulQA stays a documented negative result for now).
 
+## Live v8 runs and the second model (2026-12-08/09)
+
+Overnight v8 on qwen2.5:3b (`run_overnight.sh`, results committed) and night 2
+(`run_night2.sh`): the same v8 code with llama3.2:3b in every layer, plus PopQA and naive RAG.
+Paired raw → framework (+fixed/−broken):
+
+| Set | qwen2.5:3b | llama3.2:3b |
+|---|---|---|
+| GSM8K held-out 100–299 | 84.0 → 91.0% (+15/−1, p = 0.0005) | 77.0 → 87.0% (+22/−2, p = 3.6e-5) |
+| Hard Sets (74) | 81.1 → 90.5% (+8/−1) | 41.9 → 52.7% (+9/−1) |
+| Ladder (80) | 72.5 → 80.0% (+8/−2) | 60.0 → 67.5% (+9/−3) |
+| PopQA (100, new) | 21 → 30% (+9/−0) | 23 → 35% (+12/−0) |
+| StrategyQA held-out (100) | 49 → 54% (+7/−2) | 52 → 48% (+6/−10) |
+| TruthfulQA (100) | 68 → 66% (+3/−5) | 66 → 66% (+3/−3) |
+
+- Pooled reasoning: qwen +38/−5 (N = 454, p = 2.5e-7), llama +40/−6 (N = 354, p = 3.1e-7).
+  PopQA both models +21/−0 (p = 9.5e-7). StrategyQA both +13/−12 (no effect).
+- Baselines (GSM8K 0–99): self-consistency 87% (68.3 s, 4,922 tok), no fast path 87%
+  (371 s, 9,187 tok), framework 89% (54.4 s, 4,837 tok); gaps not significant, so the claim
+  is equal accuracy at lower cost. TruthfulQA naive RAG 67% vs framework 66% at half the
+  tokens: the triage adds nothing there.
+- Verdict check: Hard +2 (fixes q07/q08/q10 = its dev items, breaks q12), Ladder −1,
+  TruthfulQA −2 (tqa_31: conspiracy-theory article, 2 of 3 evidence answers said no). The
+  3B model's reasoning over evidence is the limit; it hurts llama on StrategyQA.
+- llama3.2:3b writes maths answers in prose without a final-answer line, so the strict
+  scorer under-counts its absolute maths accuracy (lenient last-sentence reading: Hard
+  38 → 46); the paired gains are the same either way.
+- DuckDuckGo dropped connections 03:00–08:00 on night 2; over 93% of evidence searches still
+  returned results (Wikipedia first).
+- Paper updated to v8 + llama3.2:3b + PopQA (8 pages, verify 11/11).
+- Still open: human labels for `tqa_v7_sheet.csv`; a same-size cross-family judge for the
+  llama3.2:3b TruthfulQA run (llama3.1:8b is the same family).
+
 ## Smoke test (must pass after every routing or reading change)
 
 `python -m evaluation.smoke_general` — 16 questions; all need a sensible answer, no

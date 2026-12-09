@@ -112,7 +112,7 @@ def make_fig1() -> None:
 
     ax.text(
         51, 49.8,
-        r"One-Model Constraint: Single SLM ($\mathcal{M}_\theta$: qwen2.5:3b / llama2:7b) serves all pipeline roles; judge $\mathcal{J}_\phi$ offline only",
+        r"One-Model Constraint: Single SLM ($\mathcal{M}_\theta$: qwen2.5:3b or llama3.2:3b) serves all pipeline roles; judge $\mathcal{J}_\phi$ offline only",
         ha="center", va="center", fontsize=6.8, style="italic", color="#2B2B2B",
         bbox=dict(boxstyle="round,pad=0.32", fc="#EEF4FB", ec="#B8CDE6", lw=0.7),
     )
@@ -129,7 +129,7 @@ def make_fig1() -> None:
 
     # Four downstream routes shifted right so arrows & labels have generous room (x=60.5..86.5)
     box(60.5, 38.2, 26.0, 8.2, "Fast Path (Layer 1 Only)",
-        "$H_{\\mathrm{sem}} < T_{\\mathrm{safe}}$ & draft in majority\n(67% GSM8K; 97.0% accuracy)",
+        "$H_{\\mathrm{sem}} < T_{\\mathrm{safe}}$ & draft in majority\n(72.5% GSM8K; 98.6% accuracy)",
         fc="#E9F7EF", ec=C_GREEN, title_c="#006B4E")
     arrow(43.2, 36.0, 60.5, 42.3, "SAFE", lx=52.5, ly=41.5, color=C_GREEN, rad=-0.10)
 
@@ -139,7 +139,7 @@ def make_fig1() -> None:
     arrow(45.8, 30.8, 60.5, 31.7, "MCQ / YN", lx=53.2, ly=33.0, color=C_PURPLE)
 
     box(60.5, 14.4, 26.0, 10.8, "Layer 2: NLI-RAG",
-        "$\\leq 6$ APs + DDG Web ($w=0.7$)\nDeBERTa-v3 Consensus $S(a)$\nContradiction-only edit / Fresh",
+        "$\\leq 6$ APs + Wikipedia-first evidence\nDeBERTa-v3 Consensus $S(a)$\nContradiction-only edit / Fresh",
         fc="#FFF4E6", ec=C_ORANGE, lw=1.1, title_c="#B24A00")
     arrow(45.8, 24.5, 60.5, 19.8, "KNOWLEDGE\n/ TIME", lx=53.0, ly=21.2, color=C_ORANGE)
 
@@ -168,14 +168,15 @@ def make_fig2() -> None:
     hs = M["hard_sets"]["v3"]["ALL"]
     ld = M["difficulty_ladder"]["v3"]["ALL"]
 
+    v8 = M["v8"]
     entries = [
-        ("GSM8K Test v7\n(Qwen, N=100)", pb["qwen_gsm8k_v7"]),
-        ("GSM8K Dev v3\n(Qwen, N=40)", dev["v3_gsm8k"]),
-        ("Hard Sets v3\n(Qwen, N=74)", hs),
-        ("Diff. Ladder v3\n(Qwen, N=80)", ld),
-        ("TruthfulQA v7\n(Qwen, N=100)", pb["qwen_tqa_v7_truthful"]),
-        ("GSM8K Ph. 1\n(Llama2, N=100)", pb["phase1_llama2_gsm8k"]),
-        ("TruthfulQA Ph. 1\n(Llama2, N=100)", pb["phase1_llama2_tqa_truthful"]),
+        ("GSM8K held-out\n(Qwen, N=200)", v8["qwen_gsm8k_heldout"]),
+        ("Hard Sets\n(Qwen, N=74)", v8["hard_v4"]),
+        ("Diff. Ladder\n(Qwen, N=80)", v8["ladder_v4"]),
+        ("PopQA\n(Qwen, N=100)", v8["popqa_v8"]),
+        ("TruthfulQA\n(Qwen, N=100)", v8["qwen_tqa_truthful"]),
+        ("GSM8K held-out\n(Llama3.2, N=200)", v8["llama32_gsm8k_heldout"]),
+        ("PopQA\n(Llama3.2, N=100)", v8["popqa_llama32_v8"]),
     ]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.95), gridspec_kw={"width_ratios": [1.38, 1.0]})
@@ -208,8 +209,8 @@ def make_fig2() -> None:
                  fontsize=6.2, color="white", fontweight="bold")
 
     ax1.axvline(4.5, color="#888888", linestyle="--", linewidth=0.7)
-    ax1.text(2.0, 108.5, "Phase 2: qwen2.5:3b", ha="center", fontsize=6.7, style="italic", color="#333333")
-    ax1.text(5.5, 108.5, "Phase 1: llama2:7b", ha="center", fontsize=6.7, style="italic", color="#333333")
+    ax1.text(2.0, 108.5, "qwen2.5:3b (every layer)", ha="center", fontsize=6.7, style="italic", color="#333333")
+    ax1.text(5.5, 108.5, "llama3.2:3b", ha="center", fontsize=6.7, style="italic", color="#333333")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, rotation=24, ha="right", fontsize=6.4)
     ax1.set_ylabel("Accuracy / Truthfulness (%)")
@@ -225,22 +226,15 @@ def make_fig2() -> None:
     fixed = np.array([e[1]["fixed_wr"] for e in entries])
     broken = np.array([e[1]["broken_rw"] for e in entries])
     pvals = [e[1]["mcnemar_p"] for e in entries]
-    short_lbls = [
-        "GSM8K Test v7",
-        "GSM8K Dev v3",
-        "Hard Sets v3",
-        "Diff. Ladder v3",
-        "TruthfulQA v7",
-        "GSM8K Ph. 1",
-        "TruthfulQA Ph. 1",
-    ]
+    short_lbls = [e[0].split("\n")[0] + (" (L3.2)" if "Llama3.2" in e[0] else " (Q2.5)") for e in entries]
 
     ax2.barh(y, fixed, height=0.60, color=C_GREEN, edgecolor="#006B4E", linewidth=0.5, label="Fixed (W→R)")
     ax2.barh(y, -broken, height=0.60, color=C_ORANGE, edgecolor="#993D00", linewidth=0.5, label="Broken (R→W)")
     ax2.axvline(0, color=C_DARK, linewidth=0.8)
 
     for yi, fx, bk, pv in zip(y, fixed, broken, pvals):
-        txt = f"+{fx} (p={pv:.3f})" if pv < 0.05 else f"+{fx}"
+        ptxt = "p<0.001" if pv < 0.001 else f"p={pv:.3f}"
+        txt = f"+{fx} ({ptxt})" if pv < 0.05 else f"+{fx}"
         ax2.text(fx + 0.7, yi, txt, va="center", ha="left", fontsize=6.5,
                  color="#006B4E", fontweight="bold" if pv < 0.05 else "normal")
         if bk > 0:
@@ -248,10 +242,10 @@ def make_fig2() -> None:
 
     ax2.set_yticks(y)
     ax2.set_yticklabels(short_lbls, fontsize=6.6)
-    ax2.set_xlim(-13.5, 44)
+    ax2.set_xlim(-8, 54)
     ax2.set_xlabel("Discordant Question Count")
     ax2.xaxis.grid(True)
-    ax2.legend(loc="upper right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#DDDDDD")
+    ax2.legend(loc="center right", fontsize=6.4, frameon=True, facecolor="white", edgecolor="#DDDDDD")
     ax2.set_title("(b) Paired Discordant Transitions", pad=10)
 
     fig.tight_layout(w_pad=1.5)
@@ -264,10 +258,10 @@ def make_fig2() -> None:
 def make_fig3() -> None:
     l1 = M["layer1_uncertainty"]
     specs = [
-        ("qwen_gsm8k_v7", "qwen2.5:3b GSM8K", C_BLUE, "-"),
-        ("llama2_gsm8k", "llama2:7b GSM8K", C_GREEN, "--"),
-        ("llama2_tqa", "llama2:7b TruthfulQA", C_PURPLE, "-."),
-        ("qwen_tqa_v7", "qwen2.5:3b TruthfulQA", C_ORANGE, ":"),
+        ("v8_qwen_gsm8k_heldout", "qwen2.5:3b GSM8K", C_BLUE, "-"),
+        ("v8_llama32_gsm8k_heldout", "llama3.2:3b GSM8K", C_GREEN, "--"),
+        ("v8_llama32_tqa", "llama3.2:3b TruthfulQA", C_PURPLE, "-."),
+        ("v8_qwen_tqa", "qwen2.5:3b TruthfulQA", C_ORANGE, ":"),
     ]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.75))
@@ -297,7 +291,7 @@ def make_fig3() -> None:
         ax2.scatter([d["triage"]["recall"]], [d["triage"]["precision"]], color=col, s=22, zorder=5, edgecolor="white", linewidth=0.6)
 
     # Callout in the open bottom-left region, pointing at the GSM8K operating point
-    tri = l1["qwen_gsm8k_v7"]["triage"]
+    tri = l1["v8_qwen_gsm8k_heldout"]["triage"]
     ax2.annotate(
         f"qwen2.5:3b GSM8K fast path:\n{tri['fast_path_correct']}/{tri['fast_path_n']} right "
         f"({tri['fast_path_acc_pct']}%), recall {100 * tri['recall']:.1f}%",
@@ -326,10 +320,10 @@ def make_fig3() -> None:
 # Fig 4: Route-Wise Latency & Token Cost vs Accuracy (3.38 in single-col)
 # -------------------------------------------------------------------------
 def make_fig4() -> None:
-    gc = M["compute_cost"]["qwen_gsm8k_v7"]
-    tc = M["compute_cost"]["qwen_tqa_v7"]
-    gp = M["paired_benchmarks"]["qwen_gsm8k_v7"]
-    tp = M["paired_benchmarks"]["qwen_tqa_v7_truthful"]
+    gc = M["v8"]["cost"]["qwen_gsm8k_heldout"]
+    tc = M["v8"]["cost"]["qwen_tqa"]
+    gp = M["v8"]["qwen_gsm8k_heldout"]
+    tp = M["v8"]["qwen_tqa_truthful"]
     fast, l3, l2 = gc["routes"]["safe"], gc["routes"]["reasoning_uncertain"], tc["routes"]["knowledge_uncertain"]
 
     routes = [

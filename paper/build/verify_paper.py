@@ -1,7 +1,7 @@
 """
 Programmatic verification of the Scopus IEEE conference manuscript:
 checks build integrity, template cleanup, forbidden names, [TODO] markers,
-leftover Markdown/LaTeX, sequential citations [1]..[30], figures/tables/equations,
+leftover Markdown/LaTeX, sequential citations [1]..[31], figures/tables/equations,
 PDF page count (target 6-8), and ground-truth metric consistency against paper_metrics.json.
 
 Outputs: paper/build/verification_report.md
@@ -133,12 +133,12 @@ def main() -> int:
     check("Every figure, table, equation, and algorithm cited in prose", all(prose_checks),
           f"figs={prose_checks[0]}, tabs={prose_checks[1]}, eqs={prose_checks[2]}, alg={prose_checks[3]}")
 
-    # 6. Citations [1]..[30] sequential order & 100% coverage
+    # 6. Citations [1]..[31] sequential order & 100% coverage
     n_refs = manifest.get("references_count", 0)
     uncited = manifest.get("uncited_references", [])
     cite_nums = sorted({int(x) for x in re.findall(r"\[(\d{1,2})\]", body_txt)})
-    cites_ok = (n_refs == 30 and not uncited and cite_nums == list(range(1, 31)))
-    check("Citations [1]..[30] sequential with zero uncited entries", cites_ok,
+    cites_ok = (n_refs == 31 and not uncited and cite_nums == list(range(1, 32)))
+    check("Citations [1]..[31] sequential with zero uncited entries", cites_ok,
           f"refs={n_refs}, uncited={uncited}, unique_cites={len(cite_nums)}")
 
     # 7. Abstract word count check (150-250 words)
@@ -150,20 +150,25 @@ def main() -> int:
     pb = metrics["paired_benchmarks"]
     dev = metrics["dev_iterations"]
     l1 = metrics["layer1_uncertainty"]
-    cc = metrics["compute_cost"]["qwen_gsm8k_v7"]
+    v8 = metrics["v8"]
+    cc = v8["cost"]["qwen_gsm8k_heldout"]
     expected_tokens = [
-        f"{pb['qwen_gsm8k_v7']['raw_pct']:.1f}",
+        f"{v8['qwen_gsm8k_heldout']['raw_pct']:.1f}",
+        f"{v8['qwen_gsm8k_heldout']['fw_pct']:.1f}",
+        f"{v8['llama32_gsm8k_heldout']['raw_pct']:.1f}",
+        f"{v8['llama32_gsm8k_heldout']['fw_pct']:.1f}",
+        f"{v8['qwen_reasoning_pooled']['fw_pct']:.1f}",
+        f"{v8['popqa_both_models']['raw_pct']:.1f}",
+        f"{v8['popqa_both_models']['fw_pct']:.1f}",
         f"{pb['qwen_gsm8k_v7']['fw_pct']:.1f}",
-        f"{pb['qwen_reasoning_pooled_v7']['fw_pct']:.1f}",
         f"{dev['v3_gsm8k']['fw_pct']:.1f}",
-        f"{pb['qwen_tqa_v7_truthful']['raw_pct']:.1f}",
-        f"{pb['qwen_tqa_v5_truthful']['raw_pct']:.1f}",
         f"{pb['qwen_tqa_v5_truthful']['fw_pct']:.1f}",
         f"{pb['phase1_llama2_tqa_truthful']['raw_pct']:.1f}",
         f"{pb['phase1_llama2_tqa_truthful']['fw_pct']:.1f}",
+        f"{l1['v8_qwen_gsm8k_heldout']['auroc']:.3f}",
+        f"{l1['v8_llama32_gsm8k_heldout']['auroc']:.3f}",
+        f"{l1['v8_qwen_tqa']['auroc']:.3f}",
         f"{l1['qwen_gsm8k_v7']['auroc']:.3f}",
-        f"{l1['qwen_tqa_v7']['auroc']:.3f}",
-        f"{l1['llama2_gsm8k']['auroc']:.3f}",
         f"{l1['llama2_tqa']['auroc']:.3f}",
         f"{cc['fw_mean_s']:.2f}",
         f"{cc['routes']['safe']['fw_acc_pct']:.1f}",

@@ -114,7 +114,7 @@
       "Acknowledgment"
     ]
   ],
-  "references_count": 30,
+  "references_count": 31,
   "reference_order": [
     "qwen2024qwen25",
     "touvron2023llama2",
@@ -140,12 +140,13 @@
     "zhao2025halluclean",
     "toh2024prove",
     "chen2024selfdebug",
+    "dubey2024llama3",
     "cobbe2021gsm8k",
     "hendrycks2021math",
     "clark2018arc",
     "geva2021strategyqa",
     "hendrycks2021mmlu",
-    "dubey2024llama3"
+    "mallen2023popqa"
   ],
   "uncited_references": []
 }
